@@ -1,5 +1,5 @@
 -- StarterPlayerScripts/HUDController
--- Базовый верхний HUD (фаза раунда, таймер, роль игрока) — готов для ПК и мобильных
+-- Верхний HUD (фаза раунда, таймер, роль, MM2 % шанс Защитника / бюджет ловушек)
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -8,7 +8,6 @@ local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local RoundStateChanged = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("RoundStateChanged")
 
--- Создаём аккуратный ScreenGui
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "LeftAloneHUD"
 screenGui.ResetOnSpawn = false
@@ -19,10 +18,15 @@ local topBar = Instance.new("Frame")
 topBar.Name = "TopBar"
 topBar.AnchorPoint = Vector2.new(0.5, 0)
 topBar.Position = UDim2.new(0.5, 0, 0, 12)
-topBar.Size = UDim2.new(0, 420, 0, 68)
+topBar.Size = UDim2.new(0.42, 0, 0, 74)
 topBar.BackgroundColor3 = Color3.fromRGB(17, 24, 39)
-topBar.BackgroundTransparency = 0.15
+topBar.BackgroundTransparency = 0.14
 topBar.Parent = screenGui
+
+local sizeConstraint = Instance.new("UISizeConstraint")
+sizeConstraint.MinSize = Vector2.new(300, 68)
+sizeConstraint.MaxSize = Vector2.new(480, 78)
+sizeConstraint.Parent = topBar
 
 local corner = Instance.new("UICorner")
 corner.CornerRadius = UDim.new(0, 14)
@@ -37,9 +41,9 @@ local phaseLabel = Instance.new("TextLabel")
 phaseLabel.Name = "PhaseLabel"
 phaseLabel.BackgroundTransparency = 1
 phaseLabel.Position = UDim2.new(0, 14, 0, 6)
-phaseLabel.Size = UDim2.new(0.65, -14, 0, 26)
+phaseLabel.Size = UDim2.new(0.7, -14, 0, 24)
 phaseLabel.Font = Enum.Font.GothamBold
-phaseLabel.TextSize = 18
+phaseLabel.TextSize = 17
 phaseLabel.TextXAlignment = Enum.TextXAlignment.Left
 phaseLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
 phaseLabel.Text = "ЛОББИ"
@@ -48,24 +52,35 @@ phaseLabel.Parent = topBar
 local timerLabel = Instance.new("TextLabel")
 timerLabel.Name = "TimerLabel"
 timerLabel.BackgroundTransparency = 1
-timerLabel.Position = UDim2.new(0.65, 0, 0, 6)
-timerLabel.Size = UDim2.new(0.35, -14, 0, 26)
+timerLabel.Position = UDim2.new(0.7, 0, 0, 6)
+timerLabel.Size = UDim2.new(0.3, -14, 0, 24)
 timerLabel.Font = Enum.Font.GothamBlack
-timerLabel.TextSize = 20
+timerLabel.TextSize = 19
 timerLabel.TextXAlignment = Enum.TextXAlignment.Right
 timerLabel.TextColor3 = Color3.fromRGB(250, 204, 21)
 timerLabel.Text = "00:00"
 timerLabel.Parent = topBar
 
+local subLabel = Instance.new("TextLabel")
+subLabel.Name = "SubLabel"
+subLabel.BackgroundTransparency = 1
+subLabel.Position = UDim2.new(0, 14, 0, 30)
+subLabel.Size = UDim2.new(1, -28, 0, 18)
+subLabel.Font = Enum.Font.GothamBold
+subLabel.TextSize = 12
+subLabel.TextXAlignment = Enum.TextXAlignment.Left
+subLabel.TextColor3 = Color3.fromRGB(52, 211, 153)
+subLabel.Text = "Шанс Защитника: 100%"
+subLabel.Parent = topBar
+
 local msgLabel = Instance.new("TextLabel")
 msgLabel.Name = "MessageLabel"
 msgLabel.BackgroundTransparency = 1
-msgLabel.Position = UDim2.new(0, 14, 0, 34)
-msgLabel.Size = UDim2.new(1, -28, 0, 26)
+msgLabel.Position = UDim2.new(0, 14, 0, 48)
+msgLabel.Size = UDim2.new(1, -28, 0, 22)
 msgLabel.Font = Enum.Font.Gotham
-msgLabel.TextSize = 13
-msgLabel.TextScaled = false
-msgLabel.TextWrapped = true
+msgLabel.TextSize = 12
+msgLabel.TextTruncate = Enum.TextTruncate.AtEnd
 msgLabel.TextXAlignment = Enum.TextXAlignment.Left
 msgLabel.TextColor3 = Color3.fromRGB(203, 213, 225)
 msgLabel.Text = "Подключение к раунду..."
@@ -96,4 +111,12 @@ RoundStateChanged.OnClientEvent:Connect(function(data)
 	timerLabel.Text = formatTime(data.timeLeft or 0)
 	msgLabel.Text = data.message or ""
 	stroke.Color = PHASE_COLORS[data.phase] or Color3.fromRGB(59, 130, 246)
+
+	if data.role == "Defender" then
+		subLabel.TextColor3 = Color3.fromRGB(250, 204, 21)
+		subLabel.Text = string.format("Бюджет ловушек: %d $", data.trapBudget or 0)
+	else
+		subLabel.TextColor3 = Color3.fromRGB(52, 211, 153)
+		subLabel.Text = string.format("Шанс стать Защитником: %d%%", data.defenderChance or 0)
+	end
 end)

@@ -17,6 +17,12 @@
         "VoteEntryPoint": {
           "$className": "RemoteEvent"
         },
+        "SelectGadget": {
+          "$className": "RemoteEvent"
+        },
+        "VanVoteUpdated": {
+          "$className": "RemoteEvent"
+        },
         "PlaceTrap": {
           "$className": "RemoteEvent"
         }

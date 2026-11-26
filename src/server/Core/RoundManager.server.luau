@@ -1,5 +1,6 @@
 -- ServerScriptService/Core/RoundManager
--- Этап 1 (Lead Dev): Главный цикл раунда Lobby -> Prep -> Invasion -> End
+-- Этап 1 + Этап 2 (Lead Dev):
+-- Цикл раунда + MM2 % шанса роли + Фаза фургона (голосование за вход и выбор гаджета) + Автобаланс
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -8,12 +9,23 @@ local RunService = game:GetService("RunService")
 local GameConfig = require(ReplicatedStorage.Shared.GameConfig)
 local Remotes = ReplicatedStorage.Remotes
 local RoundStateChanged = Remotes.RoundStateChanged
+local VoteEntryPoint = Remotes.VoteEntryPoint
+local SelectGadget = Remotes.SelectGadget
+local VanVoteUpdated = Remotes.VanVoteUpdated
 
 local currentPhase = GameConfig.Phases.Lobby
 local currentDefender: Player? = nil
 local roundEndedReason: string? = nil
 
--- Инициализация игрока: leaderstats + шанс роли (MM2-система)
+-- Голосование Воров в фургоне: [Player] = entryId
+local entryVotes: { [Player]: string } = {}
+
+local validEntries: { [string]: string } = {}
+for _, e in ipairs(GameConfig.EntryPoints) do
+	validEntries[e.Id] = e.Label
+end
+
+-- Инициализация игрока: leaderstats + MM2 вес роли + выбранный гаджет
 local function setupPlayer(player: Player)
 	local ls = Instance.new("Folder")
 	ls.Name = "leaderstats"
@@ -32,13 +44,100 @@ local function setupPlayer(player: Player)
 	player:SetAttribute("Role", "Lobby")
 	player:SetAttribute("DefenderWeight", 1)
 	player:SetAttribute("TrapBudget", 0)
+	player:SetAttribute("SelectedGadget", "Crowbar")
 end
 
 Players.PlayerAdded:Connect(setupPlayer)
+Players.PlayerRemoving:Connect(function(player)
+	entryVotes[player] = nil
+end)
 for _, p in ipairs(Players:GetPlayers()) do
 	if not p:FindFirstChild("leaderstats") then
 		setupPlayer(p)
 	end
+end
+
+-- Подсчёт точного % шанса стать Защитником (как в Murder Mystery 2)
+local function getDefenderChancePercent(targetPlayer: Player): number
+	local list = Players:GetPlayers()
+	if #list == 0 then return 100 end
+	local totalWeight = 0
+	for _, p in ipairs(list) do
+		totalWeight += (p:GetAttribute("DefenderWeight") or 1)
+	end
+	if totalWeight <= 0 then return 100 end
+	local myWeight = targetPlayer:GetAttribute("DefenderWeight") or 1
+	return math.floor((myWeight / totalWeight) * 100 + 0.5)
+end
+
+local function broadcastVanVotes()
+	local counts: { [string]: number } = {}
+	for _, e in ipairs(GameConfig.EntryPoints) do
+		counts[e.Id] = 0
+	end
+	for voter, entryId in pairs(entryVotes) do
+		if voter.Parent and counts[entryId] ~= nil then
+			counts[entryId] += 1
+		end
+	end
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p:GetAttribute("Role") == "Thief" then
+			VanVoteUpdated:FireClient(p, {
+				counts = counts,
+				myVote = entryVotes[p],
+				myGadget = p:GetAttribute("SelectedGadget") or "Crowbar",
+			})
+		end
+	end
+end
+
+-- Серверная обработка голосования за вход (анти-чит валидация)
+VoteEntryPoint.OnServerEvent:Connect(function(player: Player, entryId: any)
+	if currentPhase ~= GameConfig.Phases.Prep then return end
+	if player:GetAttribute("Role") ~= "Thief" then return end
+	if typeof(entryId) ~= "string" or not validEntries[entryId] then return end
+
+	entryVotes[player] = entryId
+	broadcastVanVotes()
+end)
+
+-- Серверная обработка выбора гаджета в фургоне
+SelectGadget.OnServerEvent:Connect(function(player: Player, gadgetId: any)
+	if currentPhase ~= GameConfig.Phases.Prep then return end
+	if player:GetAttribute("Role") ~= "Thief" then return end
+	if typeof(gadgetId) ~= "string" or not GameConfig.Gadgets[gadgetId] then return end
+
+	player:SetAttribute("SelectedGadget", gadgetId)
+	broadcastVanVotes()
+end)
+
+local function resolveWinningEntry(): string
+	local counts: { [string]: number } = {}
+	for _, e in ipairs(GameConfig.EntryPoints) do
+		counts[e.Id] = 0
+	end
+	for voter, entryId in pairs(entryVotes) do
+		if voter.Parent and counts[entryId] ~= nil then
+			counts[entryId] += 1
+		end
+	end
+
+	local bestScore = -1
+	local winners = {}
+	for _, e in ipairs(GameConfig.EntryPoints) do
+		local c = counts[e.Id]
+		if c > bestScore then
+			bestScore = c
+			winners = { e.Id }
+		elseif c == bestScore then
+			table.insert(winners, e.Id)
+		end
+	end
+
+	if bestScore <= 0 then
+		return "FrontDoor"
+	end
+	return winners[math.random(1, #winners)]
 end
 
 local function broadcastState(phase: string, timeLeft: number, message: string)
@@ -53,8 +152,20 @@ local function broadcastState(phase: string, timeLeft: number, message: string)
 			timeLeft = timeLeft,
 			role = player:GetAttribute("Role") or "Lobby",
 			defenderName = currentDefender and currentDefender.Name or "",
+			defenderChance = getDefenderChancePercent(player),
+			trapBudget = player:GetAttribute("TrapBudget") or 0,
 			message = message,
 		})
+	end
+end
+
+local function applyCharacterStats(player: Player, maxHealth: number, walkSpeed: number)
+	local char = player.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if hum then
+		hum.MaxHealth = maxHealth
+		hum.Health = maxHealth
+		hum.WalkSpeed = walkSpeed
 	end
 end
 
@@ -74,7 +185,7 @@ local function getSpawns()
 	return map:FindFirstChild("Spawns")
 end
 
--- Взвешенный выбор Защитника (как в Murder Mystery 2)
+-- Взвешенный выбор Защитника (MM2)
 local function pickDefender(playerList: { Player }): Player
 	local totalWeight = 0
 	for _, p in ipairs(playerList) do
@@ -145,12 +256,15 @@ task.spawn(function()
 		-- 1. LOBBY
 		currentDefender = nil
 		roundEndedReason = nil
+		table.clear(entryVotes)
+
 		local spawns = getSpawns()
 		local lobbySpawn = spawns and spawns:FindFirstChild("LobbySpawn")
 
 		for _, p in ipairs(Players:GetPlayers()) do
 			p:SetAttribute("Role", "Lobby")
 			p:SetAttribute("TrapBudget", 0)
+			applyCharacterStats(p, 100, 16)
 			if lobbySpawn and lobbySpawn:IsA("BasePart") then
 				teleportPlayer(p, lobbySpawn)
 			end
@@ -184,37 +298,43 @@ task.spawn(function()
 		for _, p in ipairs(participants) do
 			if p == currentDefender then
 				p:SetAttribute("Role", "Defender")
-				p:SetAttribute("DefenderWeight", 1) -- сброс веса
+				p:SetAttribute("DefenderWeight", 1)
 				p:SetAttribute("TrapBudget", scaling.DefenderTrapBudget)
+				applyCharacterStats(p, scaling.DefenderMaxHealth, scaling.DefenderWalkSpeed)
 				if defSpawn and defSpawn:IsA("BasePart") then
 					teleportPlayer(p, defSpawn)
 				end
 			else
 				p:SetAttribute("Role", "Thief")
 				p:SetAttribute("DefenderWeight", (p:GetAttribute("DefenderWeight") or 1) + 1)
+				p:SetAttribute("SelectedGadget", p:GetAttribute("SelectedGadget") or "Crowbar")
+				applyCharacterStats(p, scaling.ThiefMaxHealth, scaling.ThiefWalkSpeed)
 				if vanSpawn and vanSpawn:IsA("BasePart") then
 					teleportPlayer(p, vanSpawn)
 				end
 			end
 		end
 
+		broadcastVanVotes()
 		runCountdown(
 			GameConfig.Phases.Prep,
 			GameConfig.Durations.PrepDuration,
-			"Подготовка: Защитник ставит ловушки, Воры едут в фургоне!"
+			"Подготовка: Защитник ставит ловушки, Воры голосуют за вход в фургоне!"
 		)
 
-		-- 3. INVASION PHASE (180 сек)
+		-- 3. INVASION PHASE (180 сек) — Телепорт Воров на победившую точку входа
+		local winningEntryId = resolveWinningEntry()
+		local winningLabel = validEntries[winningEntryId] or "Парадная дверь"
 		local entrySpawns = spawns and spawns:FindFirstChild("EntrySpawns")
-		local defaultEntry = entrySpawns and entrySpawns:FindFirstChild("FrontDoor")
+		local targetEntryPart = (entrySpawns and entrySpawns:FindFirstChild(winningEntryId))
+			or (entrySpawns and entrySpawns:FindFirstChild("FrontDoor"))
 
 		for _, p in ipairs(participants) do
-			if p.Parent and p:GetAttribute("Role") == "Thief" and defaultEntry and defaultEntry:IsA("BasePart") then
-				teleportPlayer(p, defaultEntry)
+			if p.Parent and p:GetAttribute("Role") == "Thief" and targetEntryPart and targetEntryPart:IsA("BasePart") then
+				teleportPlayer(p, targetEntryPart)
 			end
 		end
 
-		-- Следим за поимкой / смертью Защитника
 		local defenderDeathConn: RBXScriptConnection? = nil
 		if currentDefender and currentDefender.Character then
 			local hum = currentDefender.Character:FindFirstChildOfClass("Humanoid")
@@ -230,7 +350,7 @@ task.spawn(function()
 		runCountdown(
 			GameConfig.Phases.Invasion,
 			GameConfig.Durations.InvasionDuration,
-			"ШТУРМ! Защитник бежит к тарзанке на чердаке, Воры ловят его!",
+			string.format("ШТУРМ через «%s»! Защитник бежит к тарзанке на чердаке!", winningLabel),
 			function()
 				if roundEndedReason ~= nil then return true end
 				if not currentDefender or not currentDefender.Parent then

@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Blender backups & temp files
+*.blend1
+*.blend2
+*.blend@
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Roblox / Rojo local build outputs
+*.rbxl.lock
+*.rbxlx.lock
+build.rbxl
+build.rbxlx

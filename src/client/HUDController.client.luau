@@ -1,5 +1,5 @@
 -- StarterPlayerScripts/HUDController
--- Верхний HUD (фаза раунда, таймер, роль, MM2 % шанс Защитника / бюджет ловушек)
+-- Верхний HUD (фаза раунда, таймер, роль, мгновенный бюджет закупки / MM2 % шанс)
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -86,12 +86,7 @@ msgLabel.TextColor3 = Color3.fromRGB(203, 213, 225)
 msgLabel.Text = "Подключение к раунду..."
 msgLabel.Parent = topBar
 
-local ROLE_NAMES = {
-	Defender = "ЗАЩИТНИК",
-	Thief = "ВОР",
-	Lobby = "ЛОББИ",
-}
-
+local ROLE_NAMES = { Defender = "ЗАЩИТНИК", Thief = "ВОР", Lobby = "ЛОББИ" }
 local PHASE_COLORS = {
 	Lobby = Color3.fromRGB(59, 130, 246),
 	Prep = Color3.fromRGB(245, 158, 11),
@@ -99,24 +94,34 @@ local PHASE_COLORS = {
 	End = Color3.fromRGB(34, 197, 94),
 }
 
+local lastData = { phase = "Lobby", role = "Lobby", defenderChance = 100 }
+
+local function refreshSubLabel()
+	local budget = player:GetAttribute("ShopBudget") or 0
+	if lastData.phase == "Prep" then
+		subLabel.TextColor3 = Color3.fromRGB(250, 204, 21)
+		subLabel.Text = string.format("Бюджет закупки: %d $  (подходи к полкам!)", budget)
+	elseif lastData.role == "Defender" then
+		subLabel.TextColor3 = Color3.fromRGB(250, 204, 21)
+		subLabel.Text = string.format("Остаток бюджета: %d $", budget)
+	else
+		subLabel.TextColor3 = Color3.fromRGB(52, 211, 153)
+		subLabel.Text = string.format("Шанс стать Защитником: %d%%", lastData.defenderChance or 0)
+	end
+end
+
+player:GetAttributeChangedSignal("ShopBudget"):Connect(refreshSubLabel)
+
 local function formatTime(sec: number)
-	local m = math.floor(sec / 60)
-	local s = sec % 60
-	return string.format("%02d:%02d", m, s)
+	return string.format("%02d:%02d", math.floor(sec / 60), sec % 60)
 end
 
 RoundStateChanged.OnClientEvent:Connect(function(data)
+	lastData = data
 	local roleRu = ROLE_NAMES[data.role] or "ЛОББИ"
 	phaseLabel.Text = string.format("%s  |  %s", string.upper(data.phase), roleRu)
 	timerLabel.Text = formatTime(data.timeLeft or 0)
 	msgLabel.Text = data.message or ""
 	stroke.Color = PHASE_COLORS[data.phase] or Color3.fromRGB(59, 130, 246)
-
-	if data.role == "Defender" then
-		subLabel.TextColor3 = Color3.fromRGB(250, 204, 21)
-		subLabel.Text = string.format("Бюджет ловушек: %d $", data.trapBudget or 0)
-	else
-		subLabel.TextColor3 = Color3.fromRGB(52, 211, 153)
-		subLabel.Text = string.format("Шанс стать Защитником: %d%%", data.defenderChance or 0)
-	end
+	refreshSubLabel()
 end)

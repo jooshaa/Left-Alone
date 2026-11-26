@@ -11,15 +11,13 @@ GameConfig.Phases = {
 }
 
 GameConfig.Durations = {
-	LobbyWait = 6,          -- секунд ожидания перед стартом раунда
-	PrepDuration = 25,      -- фаза расстановки ловушек / поездки воров в фургоне
+	LobbyWait = 6,
+	PrepDuration = 30,      -- 30 сек на закупку в магазине (Защитник и Воры в разных комнатах)
 	InvasionDuration = 180, -- 3 минуты на штурм дома
-	EndDuration = 7,        -- показ итогов раунда
+	EndDuration = 7,
 }
 
--- Старт уже от 2 игроков (решает ловушку "ждём 10 человек")
 GameConfig.MinPlayers = 2
--- В Studio позволяет тестировать цикл в одиночку (1 игрок = Защитник)
 GameConfig.StudioSoloTest = true
 
 GameConfig.EntryPoints = {
@@ -29,34 +27,41 @@ GameConfig.EntryPoints = {
 	{ Id = "Chimney", Label = "Дымоход / Задний" },
 }
 
--- 3 стартовых гаджета Воров (выбирают в фургоне во время фазы Prep)
-GameConfig.Gadgets = {
-	Crowbar = { Id = "Crowbar", Name = "Лом", Desc = "Взлом дверей x2 быстрее" },
-	HardHat = { Id = "HardHat", Name = "Каска-щит", Desc = "Блок 1 удара сверху" },
-	SmokeBomb = { Id = "SmokeBomb", Name = "Дымовая шашка", Desc = "Сбивает обзор Защитнику" },
+-- Товары в Магазине Защитника (6 базовых ловушек)
+GameConfig.DefenderShopItems = {
+	PaintCan = { Id = "PaintCan", Name = "Банка краски", Cost = 50, SlotType = "Stairs", Color = Color3.fromRGB(220, 38, 38), Desc = "Сбивает воров с лестницы" },
+	MiniToys = { Id = "MiniToys", Name = "Маленькие игрушки", Cost = 30, SlotType = "Floor", Color = Color3.fromRGB(59, 130, 246), Desc = "Воры падают в ragdoll" },
+	FanFeathers = { Id = "FanFeathers", Name = "Вентилятор и пух", Cost = 45, SlotType = "Door", Color = Color3.fromRGB(241, 245, 249), Desc = "Ослепляет и сдувает пухом" },
+	MiniFirecrackers = { Id = "MiniFirecrackers", Name = "Мини-петарды", Cost = 40, SlotType = "Floor", Color = Color3.fromRGB(249, 115, 22), Desc = "Взрыв и паника на 3 сек" },
+	SuperGlue = { Id = "SuperGlue", Name = "Суперклей", Cost = 35, SlotType = "Floor", Color = Color3.fromRGB(250, 204, 21), Desc = "Приклеивает вора на 4 сек" },
+	Nails = { Id = "Nails", Name = "Гвозди", Cost = 35, SlotType = "Floor", Color = Color3.fromRGB(148, 163, 184), Desc = "Урон и замедление воров" },
 }
 
--- Автобаланс бюджета, HP и скорости под количество воров (1..9)
+-- Товары в Магазине Воров (4 стартовых инструмента)
+GameConfig.ThiefShopItems = {
+	Crowbar = { Id = "Crowbar", Name = "Лом", Cost = 40, Color = Color3.fromRGB(185, 28, 28), Desc = "Взлом дверей x2 быстрее" },
+	Screwdriver = { Id = "Screwdriver", Name = "Отвёртка", Cost = 35, Color = Color3.fromRGB(234, 179, 8), Desc = "Обезвреживает ловушки" },
+	Bandage = { Id = "Bandage", Name = "Бинт", Cost = 30, Color = Color3.fromRGB(248, 250, 252), Desc = "Лечит +45 HP при ранении" },
+	HardHat = { Id = "HardHat", Name = "Каска-щит", Cost = 50, Color = Color3.fromRGB(250, 204, 21), Desc = "Блок 1 удара сверху" },
+}
+
+-- Обратная совместимость для UI фургона
+GameConfig.Gadgets = GameConfig.ThiefShopItems
+GameConfig.Traps = GameConfig.DefenderShopItems
+
+-- Автобаланс бюджета закупки, HP и скорости под количество воров (1..9)
 function GameConfig.GetScaling(thiefCount: number)
 	local clamped = math.clamp(thiefCount, 1, 9)
 	return {
-		DefenderTrapBudget = 150 + clamped * 40, -- больше воров -> больше монет на ловушки
-		MaxTrapsPlaced = 4 + math.ceil(clamped * 0.6),
-		DefenderMaxHealth = 100 + clamped * 15,  -- Защитник чуть живучее против толпы
+		DefenderShopBudget = 200 + clamped * 40,
+		ThiefShopBudget = 110,
+		MaxTrapsPlaced = 5 + math.ceil(clamped * 0.6),
+		DefenderMaxHealth = 100 + clamped * 15,
 		ThiefMaxHealth = math.max(65, 110 - clamped * 5),
 		ThiefWalkSpeed = 16,
 		DefenderWalkSpeed = 17.5,
 	}
 end
-
--- Базовый реестр ловушек (Этап 1-2 для Бекзода)
-GameConfig.Traps = {
-	PaintCan = { Name = "Банка краски", SlotType = "Stairs", Cost = 50, Cooldown = 10 },
-	IcePatch = { Name = "Лёд", SlotType = "Floor", Cost = 35, Cooldown = 6 },
-	ToyCars = { Name = "Машинки", SlotType = "Floor", Cost = 30, Cooldown = 5 },
-	SuperGlue = { Name = "Суперклей", SlotType = "Floor", Cost = 40, Cooldown = 8 },
-	DoorTorch = { Name = "Горелка на двери", SlotType = "Door", Cost = 45, Cooldown = 9 },
-}
 
 GameConfig.Rewards = {
 	DefenderWinCoins = 100,

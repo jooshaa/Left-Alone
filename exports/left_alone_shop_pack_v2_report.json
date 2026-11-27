@@ -1,0 +1,125 @@
+{
+  "assets": [
+    {
+      "name": "Shop_ChristmasTree",
+      "triangles": 2864,
+      "materials": [
+        "Red_Gloss",
+        "Gold_Metal",
+        "Wood_Dark",
+        "Pine_Green",
+        "Blue_Tank",
+        "White_Paper"
+      ]
+    },
+    {
+      "name": "Shop_CashRegister",
+      "triangles": 444,
+      "materials": [
+        "Dark_Metal",
+        "Steel",
+        "POS_Screen",
+        "White_Paper",
+        "Rubber",
+        "Red_Gloss"
+      ]
+    },
+    {
+      "name": "Shop_WoodenCrate",
+      "triangles": 852,
+      "materials": [
+        "Wood_Dark",
+        "Wood_Warm"
+      ]
+    },
+    {
+      "name": "Shop_PendantLamp",
+      "triangles": 476,
+      "materials": [
+        "Dark_Metal",
+        "Rubber",
+        "Brass",
+        "Warm_Bulb"
+      ]
+    },
+    {
+      "name": "Prop_IceStairs",
+      "triangles": 160,
+      "materials": [
+        "Ice_Blue"
+      ]
+    },
+    {
+      "name": "Prop_DoorTorch",
+      "triangles": 640,
+      "materials": [
+        "Blue_Tank",
+        "Brass",
+        "Rubber",
+        "Steel"
+      ]
+    },
+    {
+      "name": "Prop_SpringGlove",
+      "triangles": 1084,
+      "materials": [
+        "Dark_Metal",
+        "Steel",
+        "White_Paper",
+        "Red_Gloss"
+      ]
+    },
+    {
+      "name": "Prop_FallingIron",
+      "triangles": 252,
+      "materials": [
+        "Steel",
+        "Dark_Metal",
+        "Wood_Warm"
+      ]
+    },
+    {
+      "name": "Prop_SpikedBoots",
+      "triangles": 464,
+      "materials": [
+        "Rubber",
+        "Wood_Dark",
+        "Steel"
+      ]
+    },
+    {
+      "name": "Prop_FireExtinguisher",
+      "triangles": 796,
+      "materials": [
+        "Red_Gloss",
+        "White_Paper",
+        "Brass",
+        "Dark_Metal",
+        "Rubber"
+      ]
+    },
+    {
+      "name": "Prop_SmokeBomb",
+      "triangles": 424,
+      "materials": [
+        "Dark_Metal",
+        "Blue_Tank",
+        "Steel",
+        "Gold_Metal"
+      ]
+    },
+    {
+      "name": "Prop_GrappleHook",
+      "triangles": 1124,
+      "materials": [
+        "Rope_Tan",
+        "Dark_Metal",
+        "Steel"
+      ]
+    }
+  ],
+  "total_triangles": 9580,
+  "max_triangles": 2864,
+  "glb_bytes": 217140,
+  "glb_sha256": "35a4ef006f81fd44b124a342cef187c4f4073da830f17d98501f626237449242"
+}

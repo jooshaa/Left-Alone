@@ -10,6 +10,22 @@ local PropModelFactory = require(script.Parent.PropModelFactory)
 
 local lastBuyAt: { [Player]: number } = {}
 
+local function ensureStudioBudget(player: Player)
+	if RunService:IsStudio() then
+		local cur = player:GetAttribute("ShopBudget") or 0
+		if cur < 1000 then
+			player:SetAttribute("ShopBudget", 9999)
+		end
+	end
+end
+
+Players.PlayerAdded:Connect(function(p)
+	task.defer(ensureStudioBudget, p)
+end)
+for _, p in ipairs(Players:GetPlayers()) do
+	ensureStudioBudget(p)
+end
+
 Players.PlayerRemoving:Connect(function(p)
 	lastBuyAt[p] = nil
 end)
@@ -29,7 +45,6 @@ local function giveItemTool(player: Player, itemData, shopRole: string)
 	end
 
 	PropModelFactory.AttachBlenderVisualToTool(tool, itemData.Id, itemData.Color)
-
 	tool.Parent = backpack
 end
 
@@ -47,23 +62,23 @@ local function hookShopStand(stand: Instance)
 
 	prompt.Triggered:Connect(function(player: Player)
 		local now = os.clock()
-		if lastBuyAt[player] and (now - lastBuyAt[player]) < 0.35 then
+		if lastBuyAt[player] and (now - lastBuyAt[player]) < 0.25 then
 			return
 		end
 		lastBuyAt[player] = now
 
 		local phase = workspace:GetAttribute("RoundPhase") or "Lobby"
 		local role = player:GetAttribute("Role") or "Lobby"
+		local inStudio = RunService:IsStudio()
 
-		local isStudioPreview = RunService:IsStudio() and phase == GameConfig.Phases.Lobby
-		if not isStudioPreview then
+		if not inStudio then
 			if phase ~= GameConfig.Phases.Prep then return end
 			if role ~= shopRole then return end
 		end
 
 		local budget = player:GetAttribute("ShopBudget") or 0
-		if isStudioPreview and budget < itemData.Cost then
-			budget = 300
+		if inStudio and budget < itemData.Cost then
+			budget = 9999
 		end
 		if budget < itemData.Cost then
 			return

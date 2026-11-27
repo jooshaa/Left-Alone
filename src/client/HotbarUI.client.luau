@@ -77,8 +77,9 @@ local function populateViewport(vp: ViewportFrame, tool: Tool)
 	else
 		local handle = tool:FindFirstChild("Handle")
 		if handle and handle:IsA("BasePart") then
-			clone = handle:Clone()
-			(clone :: BasePart).Anchored = true
+			local partClone = handle:Clone()
+			partClone.Anchored = true
+			clone = partClone
 		end
 	end
 
@@ -90,9 +91,11 @@ local function populateViewport(vp: ViewportFrame, tool: Tool)
 		cf, size = clone:GetBoundingBox()
 		clone:PivotTo(clone:GetPivot() + (Vector3.new(0, 0, 0) - cf.Position))
 		cf, size = clone:GetBoundingBox()
+	elseif clone:IsA("BasePart") then
+		clone.CFrame = CFrame.new(0, 0, 0)
+		cf, size = CFrame.new(0, 0, 0), clone.Size
 	else
-		(clone :: BasePart).CFrame = CFrame.new(0, 0, 0)
-		cf, size = CFrame.new(0, 0, 0), (clone :: BasePart).Size
+		return
 	end
 
 	local maxDim = math.max(size.X, size.Y, size.Z, 0.5)

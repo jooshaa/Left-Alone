@@ -83,24 +83,24 @@ local STYLE_MAP = {
 }
 
 local HAND_TUNING = {
-	PaintCan         = { scale = 2.4, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, -0.4, 0) },
-	MiniToys         = { scale = 2.2, rot = Vector3.new(0, 90, 0),   offset = Vector3.new(0, 0.1, 0) },
-	FanFeathers      = { scale = 2.0, rot = Vector3.new(0, 180, 0),  offset = Vector3.new(0, 0.2, 0) },
-	MiniFirecrackers = { scale = 2.4, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, 0.15, 0) },
-	SuperGlue        = { scale = 2.5, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, 0.15, 0) },
-	Nails            = { scale = 2.2, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, 0.1, 0) },
-	IceStairs        = { scale = 2.1, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, 0.1, 0) },
-	DoorTorch        = { scale = 2.5, rot = Vector3.new(0, 90, 0),   offset = Vector3.new(0, 0.2, 0) },
-	SpringGlove      = { scale = 2.4, rot = Vector3.new(0, 90, 0),   offset = Vector3.new(0, 0.05, 0.3) },
-	FallingIron      = { scale = 2.4, rot = Vector3.new(0, 90, 0),   offset = Vector3.new(0, -0.15, 0) },
-	Crowbar          = { scale = 2.7, rot = Vector3.new(0, 90, 90),  offset = Vector3.new(0, 0.35, -0.2) },
-	Screwdriver      = { scale = 2.6, rot = Vector3.new(0, 90, 0),   offset = Vector3.new(0, 0.05, -0.35) },
-	Bandage          = { scale = 2.3, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, 0.1, 0) },
-	HardHat          = { scale = 2.5, rot = Vector3.new(0, 180, 0),  offset = Vector3.new(0, 0.15, 0) },
-	SpikedBoots      = { scale = 2.2, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, 0.1, 0) },
-	FireExtinguisher = { scale = 2.4, rot = Vector3.new(0, 90, 0),   offset = Vector3.new(0, 0.1, 0) },
-	SmokeBomb        = { scale = 2.6, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, 0.15, 0) },
-	GrappleHook      = { scale = 2.3, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, 0.15, 0) },
+	PaintCan         = { scale = 2.0, rot = Vector3.new(0, 0, 0),    mode = "hang",  extra = Vector3.new(0, -0.35, -0.25) },
+	MiniToys         = { scale = 1.9, rot = Vector3.new(0, 90, 0),   mode = "carry", extra = Vector3.new(0, 0.15, -0.35) },
+	FanFeathers      = { scale = 1.7, rot = Vector3.new(0, 180, 0),  mode = "carry", extra = Vector3.new(0, 0.2, -0.45) },
+	MiniFirecrackers = { scale = 2.1, rot = Vector3.new(0, 0, 0),    mode = "carry", extra = Vector3.new(0, 0.15, -0.35) },
+	SuperGlue        = { scale = 2.1, rot = Vector3.new(0, 0, 0),    mode = "carry", extra = Vector3.new(0, 0.15, -0.3) },
+	Nails            = { scale = 1.9, rot = Vector3.new(0, 0, 0),    mode = "carry", extra = Vector3.new(0, 0.15, -0.35) },
+	IceStairs        = { scale = 1.8, rot = Vector3.new(0, 0, 0),    mode = "carry", extra = Vector3.new(0, 0.15, -0.4) },
+	DoorTorch        = { scale = 2.1, rot = Vector3.new(0, -90, 0),  mode = "carry", extra = Vector3.new(0, 0.15, -0.35) },
+	SpringGlove      = { scale = 2.0, rot = Vector3.new(0, 90, 0),   mode = "carry", extra = Vector3.new(0, 0.1, -0.45) },
+	FallingIron      = { scale = 2.0, rot = Vector3.new(0, 90, 0),   mode = "carry", extra = Vector3.new(0, 0.1, -0.35) },
+	Crowbar          = { scale = 2.3, rot = Vector3.new(0, 90, 0),   mode = "grip",  extra = Vector3.new(0, 0.3, -0.55) },
+	Screwdriver      = { scale = 2.2, rot = Vector3.new(0, 90, 0),   mode = "grip",  extra = Vector3.new(0, 0.1, -0.55) },
+	Bandage          = { scale = 1.9, rot = Vector3.new(0, 0, 0),    mode = "carry", extra = Vector3.new(0, 0.15, -0.35) },
+	HardHat          = { scale = 2.0, rot = Vector3.new(0, 180, 0),  mode = "carry", extra = Vector3.new(0, 0.15, -0.4) },
+	SpikedBoots      = { scale = 1.8, rot = Vector3.new(0, 180, 0),  mode = "carry", extra = Vector3.new(0, 0.18, -0.42) },
+	FireExtinguisher = { scale = 2.0, rot = Vector3.new(0, 90, 0),   mode = "carry", extra = Vector3.new(0, 0.15, -0.38) },
+	SmokeBomb        = { scale = 2.2, rot = Vector3.new(0, 0, 0),    mode = "carry", extra = Vector3.new(0, 0.15, -0.3) },
+	GrappleHook      = { scale = 2.0, rot = Vector3.new(0, 0, 0),    mode = "carry", extra = Vector3.new(0, 0.15, -0.4) },
 }
 
 local function findSourceModel(itemId: string): Model?
@@ -152,16 +152,27 @@ function PropModelFactory.AttachBlenderVisualToTool(tool: Tool, itemId: string, 
 	end
 
 	handle.Transparency = 1
-	local tune = HAND_TUNING[itemId] or { scale = 2.4, rot = Vector3.new(0, 0, 0), offset = Vector3.new(0, 0.1, 0) }
+	local tune = HAND_TUNING[itemId] or { scale = 2.0, rot = Vector3.new(0, 0, 0), mode = "carry", extra = Vector3.new(0, 0.15, -0.35) }
 	local clone = src:Clone()
 	clone.Name = "VisualModel"
 	styleMeshes(clone, false)
 	clone:ScaleTo(tune.scale)
 
 	local rotCF = CFrame.Angles(math.rad(tune.rot.X), math.rad(tune.rot.Y), math.rad(tune.rot.Z))
-	clone:PivotTo(handle.CFrame * CFrame.new(tune.offset) * rotCF)
-	local cf, _ = clone:GetBoundingBox()
-	clone:PivotTo(clone:GetPivot() + ((handle.CFrame * CFrame.new(tune.offset)).Position - cf.Position))
+	clone:PivotTo(handle.CFrame * rotCF)
+	local cf, size = clone:GetBoundingBox()
+
+	local targetLocalPos
+	if tune.mode == "hang" then
+		targetLocalPos = Vector3.new(tune.extra.X, -size.Y * 0.42 + tune.extra.Y, tune.extra.Z)
+	elseif tune.mode == "grip" then
+		targetLocalPos = Vector3.new(tune.extra.X, tune.extra.Y, -size.Z * 0.25 + tune.extra.Z)
+	else
+		targetLocalPos = Vector3.new(tune.extra.X, size.Y * 0.45 + tune.extra.Y, -size.Z * 0.35 + tune.extra.Z)
+	end
+
+	local targetWorldPos = handle.CFrame:PointToWorldSpace(targetLocalPos)
+	clone:PivotTo(clone:GetPivot() + (targetWorldPos - cf.Position))
 
 	for _, d in ipairs(clone:GetDescendants()) do
 		if d:IsA("BasePart") then

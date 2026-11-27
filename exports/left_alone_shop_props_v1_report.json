@@ -1,0 +1,162 @@
+{
+  "props": [
+    {
+      "name": "Prop_PaintCan",
+      "triangles": 1892,
+      "dimensions_m": [
+        0.47,
+        0.454,
+        0.662
+      ],
+      "materials": [
+        "Steel_Brushed",
+        "Chrome",
+        "Red_Matte",
+        "White_Clean",
+        "Paint_Red",
+        "Wood_Handle"
+      ]
+    },
+    {
+      "name": "Prop_MiniToys",
+      "triangles": 1748,
+      "dimensions_m": [
+        0.61,
+        0.413,
+        0.208
+      ],
+      "materials": [
+        "Blue_Toy",
+        "Paint_Red",
+        "Glass_Blue",
+        "Rubber_Black",
+        "Chrome",
+        "Green_Toy",
+        "Yellow_Safety"
+      ]
+    },
+    {
+      "name": "Prop_FanFeathers",
+      "triangles": 1912,
+      "dimensions_m": [
+        0.739,
+        0.425,
+        0.515
+      ],
+      "materials": [
+        "Metal_Dark",
+        "Steel_Brushed",
+        "Chrome",
+        "White_Fabric",
+        "White_Clean"
+      ]
+    },
+    {
+      "name": "Prop_MiniFirecrackers",
+      "triangles": 1640,
+      "dimensions_m": [
+        0.315,
+        0.296,
+        0.522
+      ],
+      "materials": [
+        "Red_Matte",
+        "Yellow_Safety",
+        "Rubber_Black",
+        "Cardboard",
+        "Spark_Glow"
+      ]
+    },
+    {
+      "name": "Prop_SuperGlue",
+      "triangles": 340,
+      "dimensions_m": [
+        0.246,
+        0.15,
+        0.55
+      ],
+      "materials": [
+        "Yellow_Safety",
+        "White_Clean",
+        "Red_Matte",
+        "Paint_Red"
+      ]
+    },
+    {
+      "name": "Prop_Nails",
+      "triangles": 640,
+      "dimensions_m": [
+        0.38,
+        0.472,
+        0.359
+      ],
+      "materials": [
+        "Cardboard",
+        "Metal_Dark",
+        "Chrome",
+        "Steel_Brushed"
+      ]
+    },
+    {
+      "name": "Prop_Crowbar",
+      "triangles": 300,
+      "dimensions_m": [
+        0.718,
+        0.1,
+        0.261
+      ],
+      "materials": [
+        "Red_Matte",
+        "Steel_Brushed",
+        "Metal_Dark"
+      ]
+    },
+    {
+      "name": "Prop_Screwdriver",
+      "triangles": 404,
+      "dimensions_m": [
+        0.652,
+        0.11,
+        0.11
+      ],
+      "materials": [
+        "Yellow_Safety",
+        "Rubber_Black",
+        "Chrome",
+        "Steel_Brushed"
+      ]
+    },
+    {
+      "name": "Prop_Bandage",
+      "triangles": 400,
+      "dimensions_m": [
+        0.553,
+        0.272,
+        0.18
+      ],
+      "materials": [
+        "White_Clean",
+        "Red_Matte",
+        "White_Fabric",
+        "Cardboard"
+      ]
+    },
+    {
+      "name": "Prop_HardHat",
+      "triangles": 600,
+      "dimensions_m": [
+        0.5,
+        0.527,
+        0.252
+      ],
+      "materials": [
+        "Yellow_Safety",
+        "Rubber_Black"
+      ]
+    }
+  ],
+  "total_triangles": 9876,
+  "max_triangles": 1912,
+  "glb_bytes": 209292,
+  "glb_sha256": "32de41ff5217ea4c884ffa4dd565f94c1f7f25f8000dd1bdd7a6612490bd06d5"
+}

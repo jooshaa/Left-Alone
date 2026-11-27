@@ -122,7 +122,6 @@ local function styleMeshes(model: Model, anchored: boolean)
 			d.CastShadow = false
 			d.Massless = not anchored
 			if d:IsA("MeshPart") then
-				d.RenderFidelity = Enum.RenderFidelity.Performance
 				local st = STYLE_MAP[d.Name]
 				if st then
 					d.Color = st[1]

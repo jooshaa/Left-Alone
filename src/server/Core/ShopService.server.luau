@@ -84,8 +84,8 @@ local function hookShopStand(stand: Instance)
 			return
 		end
 
-		player:SetAttribute("ShopBudget", budget - itemData.Cost)
 		giveItemTool(player, itemData, shopRole)
+		player:SetAttribute("ShopBudget", budget - itemData.Cost)
 	end)
 end
 

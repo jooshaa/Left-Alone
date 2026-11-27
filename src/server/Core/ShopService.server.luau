@@ -1,11 +1,12 @@
 -- ServerScriptService/Core/ShopService
--- Серверная логика физического магазина (отдельно для Защитника и отдельно для Воров)
+-- Серверная логика физического магазина: выдаёт РЕАЛЬНУЮ 3D Blender-модель в руку (Tool)!
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local GameConfig = require(ReplicatedStorage.Shared.GameConfig)
+local PropModelFactory = require(script.Parent.PropModelFactory)
 
 local lastBuyAt: { [Player]: number } = {}
 
@@ -13,7 +14,6 @@ Players.PlayerRemoving:Connect(function(p)
 	lastBuyAt[p] = nil
 end)
 
--- Создаём наглядный Tool в хотбаре игрока (дальше Бекзод повесит на них логику использования)
 local function giveItemTool(player: Player, itemData, shopRole: string)
 	local backpack = player:FindFirstChildOfClass("Backpack")
 	if not backpack then return end
@@ -28,13 +28,7 @@ local function giveItemTool(player: Player, itemData, shopRole: string)
 		tool:SetAttribute("SlotType", itemData.SlotType)
 	end
 
-	local handle = Instance.new("Part")
-	handle.Name = "Handle"
-	handle.Size = Vector3.new(1.2, 1.2, 1.2)
-	handle.Color = itemData.Color or Color3.fromRGB(200, 200, 200)
-	handle.Material = Enum.Material.SmoothPlastic
-	handle.CanCollide = false
-	handle.Parent = tool
+	PropModelFactory.AttachBlenderVisualToTool(tool, itemData.Id, itemData.Color)
 
 	tool.Parent = backpack
 end
@@ -43,7 +37,7 @@ local function hookShopStand(stand: Instance)
 	local prompt = stand:FindFirstChildOfClass("ProximityPrompt")
 	if not prompt then return end
 
-	local shopRole = stand:GetAttribute("ShopRole") -- "Defender" | "Thief"
+	local shopRole = stand:GetAttribute("ShopRole")
 	local itemId = stand:GetAttribute("ItemId")
 	if typeof(shopRole) ~= "string" or typeof(itemId) ~= "string" then return end
 
@@ -61,7 +55,6 @@ local function hookShopStand(stand: Instance)
 		local phase = workspace:GetAttribute("RoundPhase") or "Lobby"
 		local role = player:GetAttribute("Role") or "Lobby"
 
-		-- В Studio позволяем тестить покупки и в Лобби (если игрок зашёл осмотреть оба магазина)
 		local isStudioPreview = RunService:IsStudio() and phase == GameConfig.Phases.Lobby
 		if not isStudioPreview then
 			if phase ~= GameConfig.Phases.Prep then return end
@@ -72,7 +65,6 @@ local function hookShopStand(stand: Instance)
 		if isStudioPreview and budget < itemData.Cost then
 			budget = 300
 		end
-
 		if budget < itemData.Cost then
 			return
 		end
@@ -82,16 +74,22 @@ local function hookShopStand(stand: Instance)
 	end)
 end
 
--- Подключаем все стенды в Workspace.Map.Shops
+local hookedStands: { [Instance]: boolean } = {}
+local function tryHookStand(desc: Instance)
+	if hookedStands[desc] then return end
+	if desc:GetAttribute("ItemId") == nil then return end
+	hookedStands[desc] = true
+	hookShopStand(desc)
+end
+
 task.spawn(function()
-	local map = workspace:WaitForChild("Map", 15)
+	local map = workspace:WaitForChild("Map", 20)
 	if not map then return end
-	local shops = map:WaitForChild("Shops", 15)
+	local shops = map:WaitForChild("Shops", 20)
 	if not shops then return end
 
+	shops.DescendantAdded:Connect(tryHookStand)
 	for _, desc in ipairs(shops:GetDescendants()) do
-		if desc:GetAttribute("ItemId") ~= nil then
-			hookShopStand(desc)
-		end
+		tryHookStand(desc)
 	end
 end)

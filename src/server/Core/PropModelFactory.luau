@@ -1,0 +1,232 @@
+-- ServerScriptService/Core/PropModelFactory
+-- Клонирует реальные PBR Blender 3D-модели (из LeftAlone_ShopProps_v1 и LeftAlone_ShopPack_v2)
+-- как в руку игрока (Tool с WeldConstraint и удобным хватом), так и на слот ловушки в доме!
+
+local ServerStorage = game:GetService("ServerStorage")
+
+local PropModelFactory = {}
+
+local STYLE_MAP = {
+	-- Pack v1
+	Prop_PaintCan_Mesh  = { Color3.fromRGB(190, 198, 208), Enum.Material.Metal },
+	Prop_PaintCan_Mesh2 = { Color3.fromRGB(220, 226, 232), Enum.Material.Metal },
+	Prop_PaintCan_Mesh3 = { Color3.fromRGB(210, 36, 36),   Enum.Material.SmoothPlastic },
+	Prop_PaintCan_Mesh4 = { Color3.fromRGB(242, 244, 248), Enum.Material.SmoothPlastic },
+	Prop_PaintCan_Mesh5 = { Color3.fromRGB(228, 28, 28),   Enum.Material.Glass },
+	Prop_PaintCan_Mesh6 = { Color3.fromRGB(130, 82, 46),   Enum.Material.Wood },
+	Prop_MiniToys_Mesh  = { Color3.fromRGB(37, 99, 235),   Enum.Material.SmoothPlastic },
+	Prop_MiniToys_Mesh2 = { Color3.fromRGB(220, 38, 38),   Enum.Material.SmoothPlastic },
+	Prop_MiniToys_Mesh3 = { Color3.fromRGB(147, 197, 253), Enum.Material.Glass },
+	Prop_MiniToys_Mesh4 = { Color3.fromRGB(28, 28, 32),    Enum.Material.Rubber },
+	Prop_MiniToys_Mesh5 = { Color3.fromRGB(215, 222, 230), Enum.Material.Metal },
+	Prop_MiniToys_Mesh6 = { Color3.fromRGB(34, 197, 94),   Enum.Material.Glass },
+	Prop_MiniToys_Mesh7 = { Color3.fromRGB(250, 204, 21),  Enum.Material.Glass },
+	Prop_FanFeathers_Mesh  = { Color3.fromRGB(45, 52, 64),    Enum.Material.Metal },
+	Prop_FanFeathers_Mesh2 = { Color3.fromRGB(185, 194, 204), Enum.Material.Metal },
+	Prop_FanFeathers_Mesh3 = { Color3.fromRGB(225, 230, 236), Enum.Material.Metal },
+	Prop_FanFeathers_Mesh4 = { Color3.fromRGB(242, 240, 234), Enum.Material.Fabric },
+	Prop_FanFeathers_Mesh5 = { Color3.fromRGB(250, 250, 252), Enum.Material.Fabric },
+	Prop_MiniFirecrackers_Mesh  = { Color3.fromRGB(215, 38, 38),  Enum.Material.SmoothPlastic },
+	Prop_MiniFirecrackers_Mesh2 = { Color3.fromRGB(245, 194, 22), Enum.Material.SmoothPlastic },
+	Prop_MiniFirecrackers_Mesh3 = { Color3.fromRGB(28, 30, 36),   Enum.Material.Rubber },
+	Prop_MiniFirecrackers_Mesh4 = { Color3.fromRGB(168, 118, 72), Enum.Material.Fabric },
+	Prop_MiniFirecrackers_Mesh5 = { Color3.fromRGB(255, 212, 64), Enum.Material.Neon },
+	Prop_SuperGlue_Mesh  = { Color3.fromRGB(245, 192, 18), Enum.Material.SmoothPlastic },
+	Prop_SuperGlue_Mesh2 = { Color3.fromRGB(244, 246, 250),Enum.Material.SmoothPlastic },
+	Prop_SuperGlue_Mesh3 = { Color3.fromRGB(215, 36, 36),  Enum.Material.SmoothPlastic },
+	Prop_SuperGlue_Mesh4 = { Color3.fromRGB(230, 32, 32),  Enum.Material.SmoothPlastic },
+	Prop_Nails_Mesh  = { Color3.fromRGB(166, 114, 66), Enum.Material.Cardboard },
+	Prop_Nails_Mesh2 = { Color3.fromRGB(40, 44, 52),   Enum.Material.Metal },
+	Prop_Nails_Mesh3 = { Color3.fromRGB(220, 226, 234),Enum.Material.Metal },
+	Prop_Nails_Mesh4 = { Color3.fromRGB(178, 186, 196),Enum.Material.Metal },
+	Prop_Crowbar_Mesh  = { Color3.fromRGB(198, 34, 34),   Enum.Material.Metal },
+	Prop_Crowbar_Mesh2 = { Color3.fromRGB(195, 202, 212), Enum.Material.Metal },
+	Prop_Crowbar_Mesh3 = { Color3.fromRGB(38, 44, 54),    Enum.Material.Metal },
+	Prop_Screwdriver_Mesh  = { Color3.fromRGB(245, 190, 18),  Enum.Material.SmoothPlastic },
+	Prop_Screwdriver_Mesh2 = { Color3.fromRGB(28, 30, 36),    Enum.Material.Rubber },
+	Prop_Screwdriver_Mesh3 = { Color3.fromRGB(224, 230, 238), Enum.Material.Metal },
+	Prop_Screwdriver_Mesh4 = { Color3.fromRGB(178, 186, 196), Enum.Material.Metal },
+	Prop_Bandage_Mesh  = { Color3.fromRGB(244, 246, 250), Enum.Material.SmoothPlastic },
+	Prop_Bandage_Mesh2 = { Color3.fromRGB(218, 34, 34),   Enum.Material.SmoothPlastic },
+	Prop_Bandage_Mesh3 = { Color3.fromRGB(240, 238, 232), Enum.Material.Fabric },
+	Prop_Bandage_Mesh4 = { Color3.fromRGB(160, 114, 72),  Enum.Material.Cardboard },
+	Prop_HardHat_Mesh  = { Color3.fromRGB(246, 194, 18), Enum.Material.SmoothPlastic },
+	Prop_HardHat_Mesh2 = { Color3.fromRGB(30, 32, 38),   Enum.Material.Rubber },
+	-- Pack v2
+	Prop_IceStairs_Mesh  = { Color3.fromRGB(148, 218, 252), Enum.Material.Ice },
+	Prop_DoorTorch_Mesh  = { Color3.fromRGB(37, 99, 235),   Enum.Material.Metal },
+	Prop_DoorTorch_Mesh2 = { Color3.fromRGB(205, 152, 56),  Enum.Material.Metal },
+	Prop_DoorTorch_Mesh3 = { Color3.fromRGB(26, 28, 32),    Enum.Material.Rubber },
+	Prop_DoorTorch_Mesh4 = { Color3.fromRGB(195, 204, 214), Enum.Material.Metal },
+	Prop_SpringGlove_Mesh  = { Color3.fromRGB(36, 42, 52),    Enum.Material.Metal },
+	Prop_SpringGlove_Mesh2 = { Color3.fromRGB(202, 210, 220), Enum.Material.Metal },
+	Prop_SpringGlove_Mesh3 = { Color3.fromRGB(242, 244, 248), Enum.Material.Fabric },
+	Prop_SpringGlove_Mesh4 = { Color3.fromRGB(215, 34, 34),   Enum.Material.SmoothPlastic },
+	Prop_FallingIron_Mesh  = { Color3.fromRGB(200, 208, 218), Enum.Material.Metal },
+	Prop_FallingIron_Mesh2 = { Color3.fromRGB(38, 42, 50),    Enum.Material.Metal },
+	Prop_FallingIron_Mesh3 = { Color3.fromRGB(136, 86, 48),   Enum.Material.Wood },
+	Prop_SpikedBoots_Mesh  = { Color3.fromRGB(24, 26, 30),    Enum.Material.Rubber },
+	Prop_SpikedBoots_Mesh2 = { Color3.fromRGB(92, 58, 34),    Enum.Material.Leather },
+	Prop_SpikedBoots_Mesh3 = { Color3.fromRGB(210, 218, 228), Enum.Material.Metal },
+	Prop_FireExtinguisher_Mesh  = { Color3.fromRGB(215, 34, 34),   Enum.Material.Metal },
+	Prop_FireExtinguisher_Mesh2 = { Color3.fromRGB(244, 246, 250), Enum.Material.SmoothPlastic },
+	Prop_FireExtinguisher_Mesh3 = { Color3.fromRGB(205, 152, 56),  Enum.Material.Metal },
+	Prop_FireExtinguisher_Mesh4 = { Color3.fromRGB(34, 38, 46),    Enum.Material.Metal },
+	Prop_FireExtinguisher_Mesh5 = { Color3.fromRGB(22, 24, 28),    Enum.Material.Rubber },
+	Prop_SmokeBomb_Mesh  = { Color3.fromRGB(40, 44, 52),    Enum.Material.Metal },
+	Prop_SmokeBomb_Mesh2 = { Color3.fromRGB(124, 58, 237),  Enum.Material.SmoothPlastic },
+	Prop_SmokeBomb_Mesh3 = { Color3.fromRGB(196, 204, 214), Enum.Material.Metal },
+	Prop_SmokeBomb_Mesh4 = { Color3.fromRGB(242, 190, 32),  Enum.Material.Metal },
+	Prop_GrappleHook_Mesh  = { Color3.fromRGB(168, 134, 84),  Enum.Material.Fabric },
+	Prop_GrappleHook_Mesh2 = { Color3.fromRGB(40, 44, 52),    Enum.Material.Metal },
+	Prop_GrappleHook_Mesh3 = { Color3.fromRGB(206, 214, 224), Enum.Material.Metal },
+}
+
+local HAND_TUNING = {
+	PaintCan         = { scale = 2.4, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, -0.4, 0) },
+	MiniToys         = { scale = 2.2, rot = Vector3.new(0, 90, 0),   offset = Vector3.new(0, 0.1, 0) },
+	FanFeathers      = { scale = 2.0, rot = Vector3.new(0, 180, 0),  offset = Vector3.new(0, 0.2, 0) },
+	MiniFirecrackers = { scale = 2.4, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, 0.15, 0) },
+	SuperGlue        = { scale = 2.5, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, 0.15, 0) },
+	Nails            = { scale = 2.2, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, 0.1, 0) },
+	IceStairs        = { scale = 2.1, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, 0.1, 0) },
+	DoorTorch        = { scale = 2.5, rot = Vector3.new(0, 90, 0),   offset = Vector3.new(0, 0.2, 0) },
+	SpringGlove      = { scale = 2.4, rot = Vector3.new(0, 90, 0),   offset = Vector3.new(0, 0.05, 0.3) },
+	FallingIron      = { scale = 2.4, rot = Vector3.new(0, 90, 0),   offset = Vector3.new(0, -0.15, 0) },
+	Crowbar          = { scale = 2.7, rot = Vector3.new(0, 90, 90),  offset = Vector3.new(0, 0.35, -0.2) },
+	Screwdriver      = { scale = 2.6, rot = Vector3.new(0, 90, 0),   offset = Vector3.new(0, 0.05, -0.35) },
+	Bandage          = { scale = 2.3, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, 0.1, 0) },
+	HardHat          = { scale = 2.5, rot = Vector3.new(0, 180, 0),  offset = Vector3.new(0, 0.15, 0) },
+	SpikedBoots      = { scale = 2.2, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, 0.1, 0) },
+	FireExtinguisher = { scale = 2.4, rot = Vector3.new(0, 90, 0),   offset = Vector3.new(0, 0.1, 0) },
+	SmokeBomb        = { scale = 2.6, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, 0.15, 0) },
+	GrappleHook      = { scale = 2.3, rot = Vector3.new(0, 0, 0),    offset = Vector3.new(0, 0.15, 0) },
+}
+
+local function findSourceModel(itemId: string): Model?
+	local modelName = "Prop_" .. itemId
+	local pkg2 = ServerStorage:FindFirstChild("LeftAlone_ShopPack_v2")
+	local pkg1 = ServerStorage:FindFirstChild("LeftAlone_ShopProps_v1")
+	local src = (pkg2 and pkg2:FindFirstChild(modelName)) or (pkg1 and pkg1:FindFirstChild(modelName))
+	if src and src:IsA("Model") then return src end
+	return nil
+end
+
+local function styleMeshes(model: Model, anchored: boolean)
+	for _, d in ipairs(model:GetDescendants()) do
+		if d:IsA("BasePart") then
+			d.Anchored = anchored
+			d.CanCollide = false
+			d.CanTouch = false
+			d.CanQuery = false
+			d.CastShadow = false
+			d.Massless = not anchored
+			if d:IsA("MeshPart") then
+				d.RenderFidelity = Enum.RenderFidelity.Performance
+				local st = STYLE_MAP[d.Name]
+				if st then
+					d.Color = st[1]
+					d.Material = st[2]
+				end
+			end
+		end
+	end
+end
+
+function PropModelFactory.AttachBlenderVisualToTool(tool: Tool, itemId: string, fallbackColor: Color3?): BasePart
+	local handle = Instance.new("Part")
+	handle.Name = "Handle"
+	handle.Size = Vector3.new(0.45, 0.45, 0.45)
+	handle.CanCollide = false
+	handle.CanTouch = false
+	handle.CanQuery = false
+	handle.CastShadow = false
+	handle.Massless = true
+	handle.Parent = tool
+
+	local src = findSourceModel(itemId)
+	if not src then
+		handle.Size = Vector3.new(1.0, 1.0, 1.0)
+		handle.Color = fallbackColor or Color3.fromRGB(200, 200, 200)
+		handle.Material = Enum.Material.SmoothPlastic
+		return handle
+	end
+
+	handle.Transparency = 1
+	local tune = HAND_TUNING[itemId] or { scale = 2.4, rot = Vector3.new(0, 0, 0), offset = Vector3.new(0, 0.1, 0) }
+	local clone = src:Clone()
+	clone.Name = "VisualModel"
+	styleMeshes(clone, false)
+	clone:ScaleTo(tune.scale)
+
+	local rotCF = CFrame.Angles(math.rad(tune.rot.X), math.rad(tune.rot.Y), math.rad(tune.rot.Z))
+	clone:PivotTo(handle.CFrame * CFrame.new(tune.offset) * rotCF)
+	local cf, _ = clone:GetBoundingBox()
+	clone:PivotTo(clone:GetPivot() + ((handle.CFrame * CFrame.new(tune.offset)).Position - cf.Position))
+
+	for _, d in ipairs(clone:GetDescendants()) do
+		if d:IsA("BasePart") then
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0 = handle
+			weld.Part1 = d
+			weld.Parent = d
+		end
+	end
+
+	clone.Parent = tool
+	return handle
+end
+
+function PropModelFactory.SpawnPlacedTrapVisual(slot: BasePart, trapId: string, parentModel: Model): BasePart
+	local anchor = Instance.new("Part")
+	anchor.Name = "Visual"
+	anchor.Size = Vector3.new(1.2, 1.2, 1.2)
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CanTouch = false
+	anchor.CanQuery = false
+	anchor.CastShadow = false
+
+	local yLift = if (trapId == "PaintCan" or trapId == "FallingIron") then 4.5 else 0.25
+	anchor.CFrame = slot.CFrame * CFrame.new(0, yLift, 0)
+	anchor.Parent = parentModel
+
+	local src = findSourceModel(trapId)
+	if not src then
+		anchor.Transparency = 0
+		return anchor
+	end
+
+	anchor.Transparency = 1
+	local clone = src:Clone()
+	clone.Name = "TrapMesh"
+	styleMeshes(clone, true)
+	clone:ScaleTo(3.8)
+
+	local cf, size = clone:GetBoundingBox()
+	local targetCenter = Vector3.new(
+		slot.Position.X,
+		slot.Position.Y + (slot.Size.Y * 0.5) + yLift + (size.Y * 0.5),
+		slot.Position.Z
+	)
+	clone:PivotTo(clone:GetPivot() + (targetCenter - cf.Position))
+	clone.Parent = parentModel
+
+	if trapId == "PaintCan" or trapId == "FallingIron" then
+		local rope = Instance.new("Part")
+		rope.Name = "TrapRope"
+		rope.Size = Vector3.new(0.14, 7.5, 0.14)
+		rope.Position = targetCenter + Vector3.new(0, size.Y * 0.5 + 3.5, 0)
+		rope.Color = Color3.fromRGB(168, 134, 84)
+		rope.Material = Enum.Material.Fabric
+		rope.Anchored = true
+		rope.CanCollide = false
+		rope.CanQuery = false
+		rope.CastShadow = false
+		rope.Parent = parentModel
+	end
+
+	return anchor
+end
+
+return PropModelFactory

@@ -1,0 +1,37 @@
+{
+  "models": {
+    "Prop_FanFeathers_v3": {
+      "tris": 2244,
+      "dims": [
+        1.125,
+        0.753,
+        1.744
+      ]
+    },
+    "Prop_MiniToys_v3": {
+      "tris": 1272,
+      "dims": [
+        1.062,
+        0.953,
+        0.225
+      ]
+    },
+    "Prop_DoorTorch_v3": {
+      "tris": 604,
+      "dims": [
+        0.32,
+        0.677,
+        0.969
+      ]
+    },
+    "Prop_SpringGlove_v3": {
+      "tris": 3408,
+      "dims": [
+        0.443,
+        1.047,
+        0.42
+      ]
+    }
+  },
+  "total_tris": 7528
+}

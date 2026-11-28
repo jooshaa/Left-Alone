@@ -28,7 +28,7 @@ camGui.Parent = playerGui
 local camBtn = Instance.new("TextButton")
 camBtn.Name = "ToggleFPBtn"
 camBtn.AnchorPoint = Vector2.new(1, 0)
-camBtn.Position = UDim2.new(1, -16, 0, 122)
+camBtn.Position = UDim2.new(1, -16, 0, 174)
 camBtn.Size = UDim2.new(0, 122, 0, 36)
 camBtn.BackgroundColor3 = Color3.fromRGB(18, 24, 34)
 camBtn.BackgroundTransparency = 0.18
@@ -81,13 +81,8 @@ local function updateFirstPersonBody(char: Model)
 	for _, part in ipairs(char:GetDescendants()) do
 		if part:IsA("BasePart") then
 			local n = part.Name
-			if n == "Head" or part:FindFirstAncestorOfClass("Accessory") then
+			if n == "Head" or n == "UpperTorso" or n == "LowerTorso" or part:FindFirstAncestorOfClass("Accessory") then
 				part.LocalTransparencyModifier = 1
-			elseif n == "LeftUpperLeg" or n == "LeftLowerLeg" or n == "LeftFoot"
-				or n == "RightUpperLeg" or n == "RightLowerLeg" or n == "RightFoot"
-				or n == "LowerTorso" or n == "UpperTorso"
-			then
-				part.LocalTransparencyModifier = 0
 			end
 		end
 	end

@@ -1,0 +1,32 @@
+{
+  "01 House shell": {
+    "source_objects": 208,
+    "export_meshes": 38,
+    "triangles": 3488,
+    "max_export_mesh_triangles": 336
+  },
+  "02 Joinery and fixtures": {
+    "source_objects": 590,
+    "export_meshes": 32,
+    "triangles": 23852,
+    "max_export_mesh_triangles": 2928
+  },
+  "03 Interior and circulation": {
+    "source_objects": 82,
+    "export_meshes": 17,
+    "triangles": 7128,
+    "max_export_mesh_triangles": 1632
+  },
+  "04 Yard and snow": {
+    "source_objects": 33,
+    "export_meshes": 20,
+    "triangles": 13284,
+    "max_export_mesh_triangles": 4752
+  },
+  "05 Holiday decoration": {
+    "source_objects": 178,
+    "export_meshes": 47,
+    "triangles": 76558,
+    "max_export_mesh_triangles": 9468
+  }
+}

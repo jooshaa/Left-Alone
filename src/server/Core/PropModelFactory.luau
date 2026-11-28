@@ -187,7 +187,78 @@ function PropModelFactory.AttachBlenderVisualToTool(tool: Tool, itemId: string, 
 	return handle
 end
 
-function PropModelFactory.SpawnPlacedTrapVisual(slot: BasePart, trapId: string, parentModel: Model): BasePart
+-- Индивидуальные настройки каждой ловушки при установке в доме:
+-- масштаб, высота над полом, поворот и фирменные детали (лужа клея, корка льда, пламя горелки, стойка перчатки, верёвка).
+local PLACED_TUNING = {
+	FanFeathers      = { scale = 5.4, yLift = 0.05, rotY = 180, accent = "FanBreeze" },
+	MiniToys         = { scale = 1.65, yLift = 0.04, rotY = 0,  accent = nil },
+	Nails            = { scale = 2.0, yLift = 0.04, rotY = 0,   accent = nil },
+	SuperGlue        = { scale = 2.2, yLift = 0.05, rotY = 0,   accent = "GluePuddle" },
+	MiniFirecrackers = { scale = 2.4, yLift = 0.05, rotY = 0,   accent = "SparkFuse" },
+	IceStairs        = { scale = 3.2, yLift = 0.04, rotY = 0,   accent = "IceSheet" },
+	DoorTorch        = { scale = 3.1, yLift = 2.2,  rotY = -90, accent = "TorchFlame" },
+	SpringGlove      = { scale = 3.3, yLift = 1.6,  rotY = 90,  accent = "SpringStand" },
+	PaintCan         = { scale = 3.1, yLift = 5.4,  rotY = 0,   accent = "OverheadRope" },
+	FallingIron      = { scale = 3.2, yLift = 5.6,  rotY = 90,  accent = "OverheadRope" },
+}
+
+local function addPlacedAccent(parentModel: Model, accent: string?, surfaceCF: CFrame, targetCenter: Vector3, meshSize: Vector3)
+	if not accent then return end
+	if accent == "OverheadRope" then
+		local rope = Instance.new("Part")
+		rope.Name = "TrapRope"
+		rope.Size = Vector3.new(0.14, 8.0, 0.14)
+		rope.Position = targetCenter + Vector3.new(0, meshSize.Y * 0.5 + 3.8, 0)
+		rope.Color = Color3.fromRGB(168, 134, 84)
+		rope.Material = Enum.Material.Fabric
+		rope.Anchored = true; rope.CanCollide = false; rope.CanQuery = false; rope.CastShadow = false
+		rope.Parent = parentModel
+	elseif accent == "GluePuddle" then
+		local puddle = Instance.new("Part")
+		puddle.Name = "GluePuddle"
+		puddle.Shape = Enum.PartType.Cylinder
+		puddle.Size = Vector3.new(0.08, 4.6, 4.6)
+		puddle.CFrame = surfaceCF * CFrame.new(0, 0.04, 0) * CFrame.Angles(0, 0, math.rad(90))
+		puddle.Color = Color3.fromRGB(245, 224, 120)
+		puddle.Material = Enum.Material.Glass
+		puddle.Transparency = 0.35
+		puddle.Anchored = true; puddle.CanCollide = false; puddle.CanQuery = false; puddle.CastShadow = false
+		puddle.Parent = parentModel
+	elseif accent == "IceSheet" then
+		local ice = Instance.new("Part")
+		ice.Name = "IceSheet"
+		ice.Size = Vector3.new(5.2, 0.10, 5.2)
+		ice.CFrame = surfaceCF * CFrame.new(0, 0.05, 0)
+		ice.Color = Color3.fromRGB(168, 226, 255)
+		ice.Material = Enum.Material.Ice
+		ice.Transparency = 0.32
+		ice.Anchored = true; ice.CanCollide = false; ice.CanQuery = false; ice.CastShadow = false
+		ice.Parent = parentModel
+	elseif accent == "TorchFlame" then
+		local flame = Instance.new("Part")
+		flame.Name = "TorchFlame"
+		flame.Shape = Enum.PartType.Ball
+		flame.Size = Vector3.new(0.55, 0.55, 0.55)
+		flame.CFrame = surfaceCF * CFrame.new(0, 2.75, -0.9)
+		flame.Color = Color3.fromRGB(80, 185, 255)
+		flame.Material = Enum.Material.Neon
+		flame.Anchored = true; flame.CanCollide = false; flame.CanQuery = false; flame.CastShadow = false
+		flame.Parent = parentModel
+	elseif accent == "SpringStand" then
+		local stand = Instance.new("Part")
+		stand.Name = "SpringStand"
+		stand.Size = Vector3.new(0.35, 1.8, 0.35)
+		stand.CFrame = surfaceCF * CFrame.new(0, 0.9, 0.4)
+		stand.Color = Color3.fromRGB(54, 58, 66)
+		stand.Material = Enum.Material.Metal
+		stand.Anchored = true; stand.CanCollide = false; stand.CanQuery = false; stand.CastShadow = false
+		stand.Parent = parentModel
+	end
+end
+
+function PropModelFactory.SpawnPlacedTrapAtCFrame(surfaceCF: CFrame, trapId: string, parentModel: Model): BasePart
+	local tune = PLACED_TUNING[trapId] or { scale = 2.8, yLift = 0.05, rotY = 0, accent = nil }
+
 	local anchor = Instance.new("Part")
 	anchor.Name = "Visual"
 	anchor.Size = Vector3.new(1.2, 1.2, 1.2)
@@ -196,9 +267,7 @@ function PropModelFactory.SpawnPlacedTrapVisual(slot: BasePart, trapId: string, 
 	anchor.CanTouch = false
 	anchor.CanQuery = false
 	anchor.CastShadow = false
-
-	local yLift = if (trapId == "PaintCan" or trapId == "FallingIron") then 4.5 else 0.25
-	anchor.CFrame = slot.CFrame * CFrame.new(0, yLift, 0)
+	anchor.CFrame = surfaceCF * CFrame.new(0, tune.yLift + 0.6, 0)
 	anchor.Parent = parentModel
 
 	local src = findSourceModel(trapId)
@@ -211,32 +280,26 @@ function PropModelFactory.SpawnPlacedTrapVisual(slot: BasePart, trapId: string, 
 	local clone = src:Clone()
 	clone.Name = "TrapMesh"
 	styleMeshes(clone, true)
-	clone:ScaleTo(3.8)
+	clone:ScaleTo(tune.scale)
 
+	local _, yaw, _ = surfaceCF:ToEulerAnglesYXZ()
+	clone:PivotTo(CFrame.new(surfaceCF.Position) * CFrame.Angles(0, yaw + math.rad(tune.rotY), 0))
 	local cf, size = clone:GetBoundingBox()
 	local targetCenter = Vector3.new(
-		slot.Position.X,
-		slot.Position.Y + (slot.Size.Y * 0.5) + yLift + (size.Y * 0.5),
-		slot.Position.Z
+		surfaceCF.Position.X,
+		surfaceCF.Position.Y + tune.yLift + (size.Y * 0.5),
+		surfaceCF.Position.Z
 	)
 	clone:PivotTo(clone:GetPivot() + (targetCenter - cf.Position))
 	clone.Parent = parentModel
 
-	if trapId == "PaintCan" or trapId == "FallingIron" then
-		local rope = Instance.new("Part")
-		rope.Name = "TrapRope"
-		rope.Size = Vector3.new(0.14, 7.5, 0.14)
-		rope.Position = targetCenter + Vector3.new(0, size.Y * 0.5 + 3.5, 0)
-		rope.Color = Color3.fromRGB(168, 134, 84)
-		rope.Material = Enum.Material.Fabric
-		rope.Anchored = true
-		rope.CanCollide = false
-		rope.CanQuery = false
-		rope.CastShadow = false
-		rope.Parent = parentModel
-	end
-
+	addPlacedAccent(parentModel, tune.accent, surfaceCF, targetCenter, size)
 	return anchor
+end
+
+function PropModelFactory.SpawnPlacedTrapVisual(slot: BasePart, trapId: string, parentModel: Model): BasePart
+	local surfaceCF = CFrame.new(slot.Position.X, slot.Position.Y + slot.Size.Y * 0.5, slot.Position.Z) * (slot.CFrame - slot.CFrame.Position)
+	return PropModelFactory.SpawnPlacedTrapAtCFrame(surfaceCF, trapId, parentModel)
 end
 
 return PropModelFactory

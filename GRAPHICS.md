@@ -7,6 +7,9 @@ The visual target is the approved deep red-brick house concept with warm windows
 a snowy front garden, garage wing, and a lit side path. The existing Team Create
 house remains the active map. Local Studio `Place1` has a scaled, recolored,
 collision-equipped candidate named `Workspace.LeftAloneHolidayHouse`.
+A second layout, `Workspace.LeftAloneChaseLayoutV2`, is staged beside it. The
+first manual test found the 60 × 70 stud interior too cramped for trap placement
+during a chase.
 
 ## Implementation Notes
 
@@ -31,6 +34,11 @@ collision-equipped candidate named `Workspace.LeftAloneHolidayHouse`.
   point lights. Global Lighting values are separate: ClockTime 18.75,
   Brightness 2, ExposureCompensation 0.05, Ambient (78, 85, 118),
   OutdoorAmbient (95, 108, 146).
+
+- Run `tools/studio/build_house_chase_layout.luau` in an unpublished test
+  place's Edit DataModel to rebuild v2. It creates a 108 × 120 stud footprint,
+  two indoor ramps, a garden balcony ramp, and 14 placeholder trap markers.
+  The script adds a test spawn and disables the original root-level spawn.
 
 ## Audit Log
 
@@ -72,6 +80,23 @@ collision-equipped candidate named `Workspace.LeftAloneHolidayHouse`.
   must be applied separately if the house is moved to another place.
 - **Next:** Save Place1 locally, test actual gameplay and mobile FPS, then
   transfer the model after map alignment and spawn review.
+
+### 2026-11-29 — Chase layout v2 blockout
+
+- **Scope:** Added a standalone chase blockout in local `Place1` at X=260.
+  The previous winter house remains available for comparison.
+- **Implementation:** `tools/studio/build_house_chase_layout.luau` creates
+  108 × 120 stud floors, 12-stud-wide routes between floors, alternating
+  doorways, side yard paths, and 14 visible trap placement markers.
+- **Verification:** Captured the layout in Studio and checked Play Mode spawn.
+  A 5-stud-high, 1.5-stud-radius pathfinding agent with jumping disabled used
+  all three ramps directly (40, 40, and 26 studs respectively). The foyer to
+  rear hall route measured 114 studs and the side-to-rear yard route 176.
+- **Performance:** Not measured.
+- **Limitations:** Primitives are a playable layout preview; traps are
+  markers only. Multiplayer pursuit balance and mobile performance are untested.
+- **Next:** Run one defender versus four thieves on this layout and compare
+  placement opportunities and escape routes before rebuilding the facade.
 
 ## Next Priorities
 

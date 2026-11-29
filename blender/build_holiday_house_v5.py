@@ -955,6 +955,10 @@ def build(c):
     world.node_tree.nodes["Background"].inputs[1].default_value=.39
     c["scene"].view_settings.look='AgX - Medium High Contrast'
     c["scene"].cycles.samples=18
+    if "FINISH_GROUND_FLOOR" in globals():
+        FINISH_GROUND_FLOOR(c, block=block, shape=shape, orb=orb, band=band, texture=texture,
+                            lamp=lamp, cabinet=cabinet, light_shade=light_shade,
+                            bookshelf=bookshelf)
 
 
 def review(c):
@@ -1030,8 +1034,8 @@ def cutaway(c):
 
 
 runpy.run_path(str(HERE/"build_holiday_house_v2.py"),init_globals={
-    "OUTPUT_NAME":"left_alone_holiday_house_v5",
+    "OUTPUT_NAME":globals().get("OUTPUT_NAME","left_alone_holiday_house_v5"),
     "BUILD_ART":build,
-    "RENDER_ART":review,
-    "RENDER_CUTAWAY":cutaway,
+    "RENDER_ART":globals().get("RENDER_ART",review),
+    "RENDER_CUTAWAY":globals().get("RENDER_CUTAWAY",cutaway),
 })

@@ -26,6 +26,8 @@ The previous Team Create house, slot folder, yard decoration and attic zone
 are under `ServerStorage.LeftAloneHouseBeforeV5`.
 The attic roof is visible from inside in the Team Create version.
 Solo Studio play starts with a character and follows the normal shop-to-house round flow.
+The Blender v6 review candidate updates the ground-floor interior. It uses
+the same house shell and circulation as v5.
 
 ## Implementation Notes
 
@@ -118,6 +120,12 @@ Solo Studio play starts with a character and follows the normal shop-to-house ro
 - Team Create avatar setup uses `ReplicatedStorage.Shared.Looks` and
   `ServerScriptService.Core.OutfitService`. If the HUD advances over a
   gray view, check player character creation and the client camera target.
+- Rebuild the ground-floor art pass using
+  `blender --background --factory-startup -P blender/build_holiday_house_v6.py`.
+  The supplied ground-floor close-up is the reference for the workshop,
+  mudroom, double-stair foyer, kitchen, dining room and fireplace lounge.
+  Blender exports the complete assembled house. The floor cutaway is
+  rendered after save and export, and temporarily removes its ceiling.
 
 ## Audit Log
 
@@ -463,9 +471,35 @@ Solo Studio play starts with a character and follows the normal shop-to-house ro
 - **Limitations:** Tested one local Studio player.
 - **Next:** Include initial spawn and outfit switching in the multiplayer test.
 
+### 2026-11-30 — Ground-floor furnishings Blender v6
+
+- **Scope:** Ground-floor interior art only. Existing silhouette, openings,
+  stairs and upper floors provide the base for this revision.
+- **Implementation:** `blender/build_holiday_house_v6.py` adds interior
+  plaster and a painted ceiling, refined foyer stairs and arch molding,
+  a pedestal table and patterned rugs, workshop bench hardware and
+  tiles, coat storage, sage kitchen and fixtures, dining drapery and
+  hutch, rear glazed leaves and a dressed mantel. Saved
+  `blender/left_alone_holiday_house_v6.blend` and
+  `exports/left_alone_holiday_house_v6.glb`.
+- **Verification:** Rendered the ground-floor cutaway and six room views.
+  All 81 opening rays and all five stair checks passed. The overlap audit
+  passed for 1,128 selected structural faces. Matched 295 non-ground-floor
+  GLB meshes to v5 by triangle positions and material name. Blender reimport
+  confirmed 407 meshes, 280,570 triangles, 9,284 maximum per mesh, and 10
+  embedded images. The GLB is 14,154,596 bytes, SHA-256
+  `9149b49507a1edae04d643fd7e80d31d955e17452f2d786260adaacf81567a3d`.
+- **Performance:** Not measured.
+- **Limitations:** Furnishings and unseen surfaces are interpreted from the
+  illustration. Studio material appearance and furniture collision were
+  not tested in this pass.
+- **Next:** Review the first-floor renders before the upper-floor pass.
+  When staging v6, align new furnishing proxies with the preview and
+  playtest the preserved routes.
+
 ## Next Priorities
 
-1. Save the staged Place1 locally after the player walkthrough and check
-   garage access, indoor camera clearances and night lighting.
-2. Place the role spawns and trap slots, then test a five-minute 1v4 round
-   and profile on mobile before replacing the active map.
+1. Review v6 ground-floor rooms and stage the approved art in a Studio
+   test place, with particular attention to furniture and camera clearances.
+2. Continue with the second-floor interior after the ground-floor review.
+3. Test a five-minute 1v4 round and profile on mobile before publication.

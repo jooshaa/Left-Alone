@@ -1,0 +1,50 @@
+{
+  "01 House shell": {
+    "source_objects": 186,
+    "export_meshes": 35,
+    "triangles": 4452,
+    "max_export_mesh_triangles": 1496
+  },
+  "03 Ground floor": {
+    "source_objects": 1421,
+    "export_meshes": 112,
+    "triangles": 69554,
+    "max_export_mesh_triangles": 8440
+  },
+  "04 Second floor": {
+    "source_objects": 1208,
+    "export_meshes": 70,
+    "triangles": 59878,
+    "max_export_mesh_triangles": 7432
+  },
+  "05 Playable attic": {
+    "source_objects": 794,
+    "export_meshes": 18,
+    "triangles": 35906,
+    "max_export_mesh_triangles": 9276
+  },
+  "06 Yard and snow": {
+    "source_objects": 515,
+    "export_meshes": 37,
+    "triangles": 20020,
+    "max_export_mesh_triangles": 3264
+  },
+  "07 Holiday decoration": {
+    "source_objects": 1766,
+    "export_meshes": 61,
+    "triangles": 66174,
+    "max_export_mesh_triangles": 9284
+  },
+  "09 Ground facade": {
+    "source_objects": 353,
+    "export_meshes": 35,
+    "triangles": 12700,
+    "max_export_mesh_triangles": 3146
+  },
+  "10 Upper facade": {
+    "source_objects": 353,
+    "export_meshes": 39,
+    "triangles": 11886,
+    "max_export_mesh_triangles": 2376
+  }
+}

@@ -25,6 +25,7 @@ imported model, collision, restored materials, and a spawn in the front yard.
 The previous Team Create house, slot folder, yard decoration and attic zone
 are under `ServerStorage.LeftAloneHouseBeforeV5`.
 The attic roof is visible from inside in the Team Create version.
+Solo Studio play starts with a character and follows the normal shop-to-house round flow.
 
 ## Implementation Notes
 
@@ -114,6 +115,9 @@ The attic roof is visible from inside in the Team Create version.
   scale and orientation, and stages it separately from both earlier layouts.
   It restores solid colors and glass opacity from the GLB and checks that
   textured parts received texture IDs.
+- Team Create avatar setup uses `ReplicatedStorage.Shared.Looks` and
+  `ServerScriptService.Core.OutfitService`. If the HUD advances over a
+  gray view, check player character creation and the client camera target.
 
 ## Audit Log
 
@@ -438,6 +442,26 @@ The attic roof is visible from inside in the Team Create version.
 - **Limitations:** The interior uses the slate underside material. Wood
   lining and attic finishing remain future art work.
 - **Next:** Review attic finish when work resumes.
+
+### 2026-11-30 — Studio gray screen during round startup
+
+- **Scope:** Left Alone Team Create avatar setup, local character animations,
+  and the outfit selector's status text.
+- **Implementation:** Corrected `ShouldersAccessory` in
+  `ReplicatedStorage.Shared.Looks`. The failed description used to stop
+  the custom spawn while `CharacterAutoLoads` was disabled. Fixed the
+  `CharacterMotion` statement error and removed the Rojo instruction from
+  `LookPreview`. Mirrored the three scripts and their `MotionPacks`
+  dependency under `src/shared/` and `src/client/`.
+- **Verification:** Reproduced a running Prep phase with no character.
+  After the fix, all three descriptions constructed, the camera followed
+  the spawned defender in the shop, Invasion moved the defender into the
+  v5 house, and changing to look 3 restored the character at its location.
+  A fresh Play also loaded the corrected `CharacterMotion` without the
+  ambiguous-statement error.
+- **Performance:** Not measured.
+- **Limitations:** Tested one local Studio player.
+- **Next:** Include initial spawn and outfit switching in the multiplayer test.
 
 ## Next Priorities
 

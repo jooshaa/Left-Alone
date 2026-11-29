@@ -14,6 +14,64 @@ local function meshKey(name)
     return string.lower(name):gsub("[^a-z0-9]", "")
 end
 
+local function linearToSrgb(channel)
+    if channel <= .0031308 then
+        return 12.92 * channel
+    end
+    return 1.055 * channel ^ (1 / 2.4) - .055
+end
+
+local function matchAppearance(name, originals)
+    if originals[name] then
+        return originals[name]
+    end
+    local split = name:find("...", 1, true)
+    if not split then
+        return nil
+    end
+    local prefix, suffix = name:sub(1, split - 1), name:sub(split + 3)
+    local match
+    for originalName, material in originals do
+        if originalName:sub(1, #prefix) == prefix and originalName:sub(-#suffix) == suffix then
+            if match then
+                return nil
+            end
+            match = material
+        end
+    end
+    return match
+end
+
+local function applyAppearance(meshes, originals)
+    local applied = {tinted = 0, glazing = 0, missingTexture = 0, unmatched = 0}
+    for _, part in meshes do
+        local material = matchAppearance(part.Name, originals)
+            or matchAppearance((part.Parent.Name:gsub("_Node$", "")), originals)
+        if not material then
+            applied.unmatched += 1
+            continue
+        end
+        local rgba = material.rgba
+        if material.textured then
+            local surface = part:FindFirstChildOfClass("SurfaceAppearance")
+            if part.TextureID == "" and (not surface or surface.ColorMap == "") then
+                applied.missingTexture += 1
+            end
+        else
+            part.Color = Color3.new(linearToSrgb(rgba[1]), linearToSrgb(rgba[2]), linearToSrgb(rgba[3]))
+            applied.tinted += 1
+        end
+        if rgba[4] < 1 then
+            part.Transparency = 1 - rgba[4]
+            applied.glazing += 1
+        end
+        if material.emissive then
+            part.Material = Enum.Material.Neon
+        end
+    end
+    return applied
+end
+
 local stageName = "LeftAloneHolidayHouseV5Test"
 assert(not workspace:FindFirstChild(stageName), "The v5 test house is already staged")
 local imported
@@ -173,8 +231,10 @@ for _, spawnInPlace in workspace:GetDescendants() do
 end
 imported.Name = "House visuals"
 imported.Parent = stage
+local appearanceReport = applyAppearance(meshes, layout.appearance)
 stage.Parent = workspace
 workspace.CurrentCamera.CFrame = CFrame.lookAt(origin + Vector3.new(31, 31, 115), origin + Vector3.new(-8, 13, 0))
 ChangeHistoryService:SetWaypoint("Stage playable v5 holiday house")
 return {meshCount = #meshes, matchedLandmarks = #matches, scaleCorrection = 1 / scale,
-    collisionParts = #collision:GetChildren(), lights = #lights:GetChildren(), origin = tostring(origin)}
+    collisionParts = #collision:GetChildren(), lights = #lights:GetChildren(), origin = tostring(origin),
+    appearance = appearanceReport}

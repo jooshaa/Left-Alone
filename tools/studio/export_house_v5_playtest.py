@@ -57,23 +57,31 @@ def wall_sheet(obj):
                                                 round(max(.14, y), 5)], 0]
 
 
-def anchors():
+def glb_specs():
     data = (ROOT / "exports/left_alone_holiday_house_v5.glb").read_bytes()
     length, kind = struct.unpack_from("<I4s", data, 12)
     assert kind == b"JSON"
     gltf = json.loads(data[20:20 + length])
     sample = {}
+    appearance = {}
     for node in gltf["nodes"]:
         primitive = gltf["meshes"][node["mesh"]]["primitives"][0]
         bounds = gltf["accessors"][primitive["attributes"]["POSITION"]]
         assert all(key not in node for key in ("translation", "rotation", "scale", "matrix"))
         name = node["name"]
+        material = gltf["materials"][primitive["material"]]
+        surface = material["pbrMetallicRoughness"]
+        appearance[name] = {
+            "rgba": [round(c, 6) for c in surface.get("baseColorFactor", [1, 1, 1, 1])],
+            "textured": "baseColorTexture" in surface,
+            "emissive": any(material.get("emissiveFactor", [])),
+        }
         if name.startswith(("Yard and snow Winter residential asphalt", "Yard and snow Snow swept pavement",
                             "House shell Hand-laid slate", "Ground floor Cream and sage checker",
                             "Upper facade Red brick and recessed mortar", "Ground facade Red brick and recessed mortar")):
             sample[name] = [round((lo + hi) / (2 * STUD), 5) for lo, hi in zip(bounds["min"], bounds["max"])]
     assert len(sample) >= 8
-    return sample
+    return sample, appearance
 
 
 def main():
@@ -107,7 +115,8 @@ def main():
                  ("West loft stair", -30, -34, 0, 14, 27.5, 10),
                  ("East loft stair", 30, -34, 0, 14, 27.5, 10),
                  ("Right garden stair", 62.3, 9, 43, 14, 0, 9.6))]
-    layout = {"anchors": anchors(), "boxes": boxes, "ramps": ramps, "lamps": lamps}
+    anchors, appearance = glb_specs()
+    layout = {"anchors": anchors, "appearance": appearance, "boxes": boxes, "ramps": ramps, "lamps": lamps}
     destination = Path("/tmp/left-alone-v5-playtest.json")
     destination.write_text(json.dumps(layout, separators=(",", ":")) + "\n")
     print(f"{len(boxes)} boxes, {len(ramps)} ramps, {len(lamps)} lights")

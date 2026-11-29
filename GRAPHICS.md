@@ -19,8 +19,9 @@ The latest furnished candidate is `blender/left_alone_holiday_house_v5.blend`.
 It follows the approved three-level composition in
 `docs/concepts/holiday_house_interior_cutaway_v2.png` and uses the measured
 stepped footprint under `docs/concepts/holiday_house_blueprint/`. The exterior
-garden stair is on the right, as in the cutaway. The v5 GLB and verified
-collision proxies are ready to combine in the local Studio test place.
+garden stair is on the right, as in the cutaway. Unsaved local Studio
+`Place1` now contains `Workspace.LeftAloneHolidayHouseV5Test` with the
+imported model, collision, restored materials, and a spawn in the front yard.
 
 ## Implementation Notes
 
@@ -108,6 +109,8 @@ collision proxies are ready to combine in the local Studio test place.
   `tools/studio/stage_house_v5_playtest.luau` in the Edit DataModel.
   The helper identifies the import by mesh names and counts, calibrates
   scale and orientation, and stages it separately from both earlier layouts.
+  It restores solid colors and glass opacity from the GLB and checks that
+  textured parts received texture IDs.
 
 ## Audit Log
 
@@ -377,9 +380,29 @@ collision proxies are ready to combine in the local Studio test place.
 - **Next:** Complete the local GLB import, run staging, and walk the routes
   as a Roblox avatar.
 
+### 2026-11-29 — V5 staged in local Place1
+
+- **Scope:** Local Studio `Place1`, model `Workspace.LeftAloneHolidayHouseV5Test`.
+- **Implementation:** The importer placed the 354 meshes under `Scene` in
+  Edit. Staging corrected scale by 3.571428, placed the house at
+  (620, 0.35, 0), and added 329 collision parts and 63 local lights.
+  The front-yard spawn is at (620, 0.77, 84). Extended the export and stage
+  helpers to restore 296 solid colors and 14 transparent glass meshes.
+- **Verification:** All 24 calibration landmarks aligned within 0.001 stud.
+  All 58 textured meshes have their expected color texture references and
+  all 354 meshes matched their GLB materials. Reviewed the restored exterior
+  with a Studio capture. The test player spawned in the front yard. With
+  jumping disabled, pathfinding passed the front entrance and all five
+  stair flights.
+- **Performance:** Not measured.
+- **Limitations:** The place is unsaved and local. Human chase balance and
+  mobile performance remain untested.
+- **Next:** Walk the rooms and escapes with the player camera, save the test
+  place locally, and set up a five-minute 1v4 test.
+
 ## Next Priorities
 
-1. Stage v5 with its checked collision after the local GLB import and check
-   stairs, thresholds, garage access, camera, glazing and night lighting.
+1. Save the staged Place1 locally after the player walkthrough and check
+   garage access, indoor camera clearances and night lighting.
 2. Place the role spawns and trap slots, then test a five-minute 1v4 round
    and profile on mobile before replacing the active map.

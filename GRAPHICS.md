@@ -15,8 +15,9 @@ has a playable attic, a continuous exterior shell at the original corners,
 eight extra room connections, and ten furniture-cover previews.
 The small winter house Blender source and GLB now have corrected garage, main
 wall, and roof seams. The existing Studio import still uses the previous GLB.
-The wider layout has a furnished cutaway art reference in
-`docs/concepts/holiday_house_interior_cutaway.png`.
+The wider layout now has its own furnished Blender model and GLB. The approved
+art reference with extra passages and cover is
+`docs/concepts/holiday_house_interior_cutaway_v2.png`.
 
 ## Implementation Notes
 
@@ -63,6 +64,15 @@ The wider layout has a furnished cutaway art reference in
 
 - After adding the attic, run `tools/studio/add_house_chase_shortcuts.luau`
   to add eight 10-stud links and ten two-sided hiding spots to the blockout.
+
+- The furnished 108 × 120 stud house is
+  `blender/left_alone_holiday_house_v2.blend` and
+  `exports/left_alone_holiday_house_v2.glb`. Rebuild with
+  `blender/build_holiday_house_v2.py` using its versioned layout JSON
+  captured from local `Place1`. Blender Z-up, entrance faces negative Y,
+  0.28 m per stud. Visual mesh collections correspond to the separate floors,
+  facade, joinery, roof, and yard. Retain blockout-derived Roblox collision
+  proxies and stage the GLB independently before updating the live game.
 
 ## Audit Log
 
@@ -199,6 +209,31 @@ The wider layout has a furnished cutaway art reference in
   1v4 balance are pending.
 - **Next:** Playtest hiding and room transitions, then match the tested cover
   and clearances in the furnished model.
+
+### 2026-11-29 — Furnished larger winter house Blender v2
+
+- **Scope:** New standalone Blender scene and GLB for the 108 × 120 stud
+  house, 76 × 96 stud attic, garage wing, garden, fence, and winter street.
+- **Implementation:** `blender/build_holiday_house_v2.py` reads
+  `blender/holiday_house_v2_layout.json`. Added distinct furnished rooms,
+  five stairs, warm architectural lights, window and garage joinery,
+  perimeter routes, trees, and a rear pergola. Window grids use horizontal
+  bars segmented at mullions. Export batches evaluated geometry by floor,
+  material and spatial cell. Simplified small snow and bulb meshes.
+- **Verification:** Rendered front, rear, both three-quarter views and the
+  furnished cutaway. Audited 6,924 faces on selected facade, window, roof
+  course and path objects with zero overlapping same-facing coplanar pairs.
+  Clear centerline probes at eight room links and six shell openings.
+  Counted 20 steps on each of five stairs. Reimported 272 meshes, 196,408
+  triangles, max 9,288 per mesh, and two packed brick textures. GLB size
+  9,321,008 bytes. SHA-256
+  `2480de5da8fa3364d670b423fb7ad540e958b45b44f59dad0eed24e9c029239d`.
+- **Performance:** Not measured.
+- **Limitations:** The furnished scene approximates the approved art, with
+  simplified silhouettes and props. Collision, camera and mobile performance
+  of the exported visuals are not verified in Studio.
+- **Next:** Import the v2 visuals into the separate test place, align to the
+  blockout, then playtest with the existing collision and trap marker layout.
 
 ## Next Priorities
 

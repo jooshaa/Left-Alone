@@ -15,11 +15,12 @@ has a playable attic, a continuous exterior shell at the original corners,
 eight extra room connections, and ten furniture-cover previews.
 The small winter house Blender source and GLB now have corrected garage, main
 wall, and roof seams. The existing Studio import still uses the previous GLB.
-The wider layout has furnished Blender releases through v4. V4 adds projecting
-front bays, curved interior arches, transparent glazing, and revised lighting. The approved
-art reference with extra passages and cover is
-`docs/concepts/holiday_house_interior_cutaway_v2.png`. The scope of the next
-silhouette pass is captured in `docs/concepts/holiday_house_blueprint/`.
+The latest furnished candidate is `blender/left_alone_holiday_house_v5.blend`.
+It follows the approved three-level composition in
+`docs/concepts/holiday_house_interior_cutaway_v2.png` and uses the measured
+stepped footprint under `docs/concepts/holiday_house_blueprint/`. The exterior
+garden stair is on the right, as in the cutaway. The v5 GLB is ready for
+staging in a separate Studio place.
 
 ## Implementation Notes
 
@@ -87,13 +88,18 @@ silhouette pass is captured in `docs/concepts/holiday_house_blueprint/`.
   frames. The GLB uses alpha blending for the new glass. Check visual
   materials and lighting separately when staging the Roblox import.
 
-- Use `docs/concepts/holiday_house_blueprint/geometry.json` for the next
-  silhouette pass. Street is negative Y. The garage front is at Y −45, the
-  outer wings at −52, and the projecting hall at −60. On the garden elevation
-  the wings stop at +54 and the center projects to +60. Dimensions are design
-  choices inferred from the cutaway. Preserve the eight existing shortcuts,
-  five stair routes and ten cover locations. The blueprint images show the
-  same envelope from plan, elevation and oblique views.
+- Rebuild v5 with `blender --background --factory-startup -P blender/build_holiday_house_v5.py`.
+  The principal footprint is 108 × 120 studs at 0.28 m/stud. Street is
+  negative Y. The garage front is at Y −45, the outer wings at −52, and the
+  projecting hall at −60. The rear wings end at +54 and the center at +60.
+  The source scene is assembled. The exploded render is generated after the
+  source and GLB are saved.
+- V5 uses the cutaway's room placement and stair positions. The foyer double
+  stairs are centered at X ±17, the loft stairs at X ±30, and the exterior
+  stair lands along the eastern path at X 62.3. The four rear upper rooms
+  share a front gallery and six openings through room dividers. Existing
+  Studio blockout collision was authored for a different layout. Rebuild
+  floor, wall, doorway and stair collision to the v5 scene before playtesting.
 
 ## Audit Log
 
@@ -323,9 +329,31 @@ silhouette pass is captured in `docs/concepts/holiday_house_blueprint/`.
 - **Next:** Build the house envelope to the coordinate sheet, compare the
   front and rear silhouettes, then apply the render materials and dressing.
 
+### 2026-11-29 — Three-level winter house Blender v5
+
+- **Scope:** Standalone Blender scene, GLB, mesh report, and seven review renders.
+  The approved house cutaway supplies the room layout and exterior composition.
+- **Implementation:** `blender/build_holiday_house_v5.py` builds the stepped
+  masonry envelope, paired dormers, arched openings, clear glazing, furnished
+  rooms, five stair flights, and winter street. The facade and garage wall
+  courses use butt joints. The gallery slab and wall bands have different
+  surface heights at their intersection. Small beveled details use one segment.
+- **Verification:** 81 clear ray probes across 27 openings and 20 overhead
+  samples across five flights. No overlapping same-facing coplanar pairs
+  among 1,128 selected wall, floor and roof faces. Blender GLB reimport
+  confirmed 354 meshes, 252,138 triangles, maximum 9,284 per mesh, eight
+  embedded images, and alpha-blended glazing. GLB: 12,578,412 bytes.
+  SHA-256 `97295e79e298c84d42efae7353ac304e9fae526357868edb008681405dd32ec6`.
+- **Performance:** Not measured.
+- **Limitations:** Furniture, materials and lighting are simplified relative
+  to the illustration. Studio collision, night lighting, mobile rendering
+  and chase balance are pending.
+- **Next:** Stage v5 in a separate Studio place, fit collision to the new
+  layout, and test escape routes and trap placement in a 1v4 round.
+
 ## Next Priorities
 
-1. Validate both stair approaches, thresholds, and the garage-to-yard route
-   with a Roblox avatar and its default chase camera.
-2. Place the role spawns and trap slots against the tested routes. Check both
-   exit routes when defenders and thieves split across floors.
+1. Rebuild collision against v5 in a separate Studio place and check stairs,
+   thresholds, garage access, camera, glazing and night lighting.
+2. Place the role spawns and trap slots, then test a five-minute 1v4 round
+   and profile on mobile before replacing the active map.

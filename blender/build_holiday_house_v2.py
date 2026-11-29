@@ -725,25 +725,28 @@ render("front",(0,-79,17),(-3,-5,6),70)
 render("rear",(26,77,27),(-2,1,6),70)
 render("garage",(-57,-57,24),(-6,0,6),70)
 
-# Review render only: explode the slabs without modifying the saved scene.
-shell.hide_render=True
-exterior_upper.hide_render=True
-for obj in joinery.objects:
-    obj.hide_render=True
-for obj in decor.objects:
-    if "snow drift" in obj.name or "Roof crest snow" in obj.name:
+if "RENDER_CUTAWAY" in globals():
+    RENDER_CUTAWAY(globals())
+else:
+    # Review render only: explode the slabs without modifying the saved scene.
+    shell.hide_render=True
+    exterior_upper.hide_render=True
+    for obj in joinery.objects:
         obj.hide_render=True
-for group,offset in [(upper,12.3),(attic,25.2)]:
-    for obj in group.objects:
-        obj.location.z+=offset
-for group,offset in [(upper,12.3),(attic,25.2)]:
-    for loc,z in [((-9,-4),4 if group==upper else 8),((9,4),4 if group==upper else 8)]:
-        light("Cutaway fill",(*loc,z+offset+4.5),430,(1,.72,.46),1.9)
-# Keep the entry wall in the image, and remove the remaining visual barriers
-# whose only purpose would be to obscure foreground rooms from this view.
-for obj in exterior_ground.objects:
-    if "flank" in obj.name and "front" not in obj.name:
-        obj.hide_render=True
-scene.render.resolution_x = 1400
-scene.render.resolution_y = 1280
-render("cutaway",(13,-106,51),(-3,-2,16),100)
+    for obj in decor.objects:
+        if "snow drift" in obj.name or "Roof crest snow" in obj.name:
+            obj.hide_render=True
+    for group,offset in [(upper,12.3),(attic,25.2)]:
+        for obj in group.objects:
+            obj.location.z+=offset
+    for group,offset in [(upper,12.3),(attic,25.2)]:
+        for loc,z in [((-9,-4),4 if group==upper else 8),((9,4),4 if group==upper else 8)]:
+            light("Cutaway fill",(*loc,z+offset+4.5),430,(1,.72,.46),1.9)
+    # Keep the entry wall in the image, and remove the remaining visual barriers
+    # whose only purpose would be to obscure foreground rooms from this view.
+    for obj in exterior_ground.objects:
+        if "flank" in obj.name and "front" not in obj.name:
+            obj.hide_render=True
+    scene.render.resolution_x = 1400
+    scene.render.resolution_y = 1280
+    render("cutaway",(13,-106,51),(-3,-2,16),100)

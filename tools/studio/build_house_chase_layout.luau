@@ -87,12 +87,12 @@ ramp("Garden staircase", Vector3.new(0, 0, 87), Vector3.new(0, 14, 70), 12, pale
 -- a third way to change levels through the garden balcony.
 wall("Front exterior", "X", -60, -54, 54, 0.5, palette.brick, {{-7, 7}})
 wall("Rear exterior", "X", 60, -54, 54, 0.5, palette.brick, {{-35, -24}, {22, 34}})
-wall("West exterior", "Z", -54, -60, 60, 0.5, palette.brick, {{16, 28}})
-wall("East exterior", "Z", 54, -60, 60, 0.5, palette.brick, {{-35, -23}})
+wall("West exterior", "Z", -54, -59.5, 59.5, 0.5, palette.brick, {{16, 28}})
+wall("East exterior", "Z", 54, -59.5, 59.5, 0.5, palette.brick, {{-35, -23}})
 wall("Upper front exterior", "X", -60, -54, 54, 14, palette.brick, {})
 wall("Upper rear exterior", "X", 60, -54, 54, 14, palette.brick, {{-7, 7}})
-wall("Upper west exterior", "Z", -54, -60, 60, 14, palette.brick, {})
-wall("Upper east exterior", "Z", 54, -60, 60, 14, palette.brick, {})
+wall("Upper west exterior", "Z", -54, -59.5, 59.5, 14, palette.brick, {})
+wall("Upper east exterior", "Z", 54, -59.5, 59.5, 14, palette.brick, {})
 
 for _, level in {0.5, 14} do
 	-- Short walls create rooms with two approaches and interrupt long sightlines.
@@ -101,9 +101,9 @@ for _, level in {0.5, 14} do
 	wall("East rooms", "Z", 19, -51, 53, level, palette.wall,
 		{{-33, -22}, {-3, 9}, {26, 37}})
 	wall("Front crosswall", "X", -22, -53, 53, level, palette.wall,
-		{{-48, -34}, {-11, 2}, {25, 40}})
+		{{-48, -34}, {-19.5, -18.5}, {-11, 2}, {18.5, 19.5}, {25, 40}})
 	wall("Rear crosswall", "X", 23, -53, 53, level, palette.wall,
-		{{-43, -29}, {-2, 11}, {34, 48}})
+		{{-43, -29}, {-19.5, -18.5}, {-2, 11}, {18.5, 19.5}, {34, 48}})
 end
 
 for _, x in {-42, -30, 30, 42} do
@@ -143,8 +143,8 @@ for _, y in {10, 23} do
 		holder.CanQuery = false
 		local light = Instance.new("PointLight", holder)
 		light.Color = Color3.fromRGB(255, 221, 180)
-		light.Range = 40
-		light.Brightness = 2
+		light.Range = 30
+		light.Brightness = 0.78
 	end
 end
 

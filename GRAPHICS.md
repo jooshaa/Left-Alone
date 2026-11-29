@@ -9,7 +9,8 @@ house remains the active map. Local Studio `Place1` has a scaled, recolored,
 collision-equipped candidate named `Workspace.LeftAloneHolidayHouse`.
 A second layout, `Workspace.LeftAloneChaseLayoutV2`, is staged beside it. The
 first manual test found the 60 × 70 stud interior too cramped for trap placement
-during a chase.
+during a chase. Eight interior wall intersections and six exterior side
+segments in the v2 blockout now use edge-to-edge joins.
 
 ## Implementation Notes
 
@@ -39,6 +40,8 @@ during a chase.
   place's Edit DataModel to rebuild v2. It creates a 108 × 120 stud footprint,
   two indoor ramps, a garden balcony ramp, and 14 placeholder trap markers.
   The script adds a test spawn and disables the original root-level spawn.
+  Crosswalls and side walls stop at adjoining faces to avoid overlapping
+  coplanar surfaces. Layout point lights use brightness 0.78 and range 30.
 
 ## Audit Log
 
@@ -97,6 +100,21 @@ during a chase.
   markers only. Multiplayer pursuit balance and mobile performance are untested.
 - **Next:** Run one defender versus four thieves on this layout and compare
   placement opportunities and escape routes before rebuilding the facade.
+
+### 2026-11-29 — Blockout wall seams and lighting
+
+- **Scope:** Local `Place1`, `LeftAloneChaseLayoutV2.Architecture`.
+- **Implementation:** Split eight overlapping crosswall joints at X=241/279
+  and trimmed six exterior side segments to Z ±59.5. Reduced ten layout
+  PointLights to brightness 0.78 and range 30. Updated the blockout script.
+- **Verification:** Studio capture showed the upper hall after light adjustment.
+  Checked all pairs of 54 wall segments for volume overlap. None were found.
+  All three stair routes still passed jump-disabled pathfinding.
+- **Performance:** Not measured.
+- **Limitations:** Checked the blockout walls; the final Blender shell and
+  interior materials are pending.
+- **Next:** Build the final facade and interior modules around the tested
+  footprint, keeping visible joins and collision proxies separate.
 
 ## Next Priorities
 

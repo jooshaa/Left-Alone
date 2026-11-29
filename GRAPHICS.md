@@ -14,6 +14,8 @@ segments in the v2 blockout now use edge-to-edge joins. The local blockout
 has a playable attic and a continuous exterior shell at the original corners.
 The small winter house Blender source and GLB now have corrected garage, main
 wall, and roof seams. The existing Studio import still uses the previous GLB.
+The wider layout has a furnished cutaway art reference in
+`docs/concepts/holiday_house_interior_cutaway.png`.
 
 ## Implementation Notes
 
@@ -49,6 +51,14 @@ wall, and roof seams. The existing Studio import still uses the previous GLB.
 - After building v2, run `tools/studio/extend_house_chase_attic.luau` in the
   same Edit DataModel. It adds the attic and finishes the blockout corners and
   the lower-to-upper exterior seam.
+
+- Furnished cutaway art direction for the 108 × 120 stud blockout:
+  ground floor foyer, living room with fireplace, dining room, kitchen,
+  mudroom and garage workshop; upstairs blue and green bedrooms,
+  playroom and library; 76 × 96 stud attic with storage and hobby area.
+  Match the actual stair openings and balcony to the Studio blockout.
+  Keep main passages 10–12 studs clear of furniture and leave turn space
+  beside the placement markers. Dimensions and routes come from the blockout.
 
 ## Audit Log
 
@@ -156,6 +166,20 @@ wall, and roof seams. The existing Studio import still uses the previous GLB.
   checked from the reported play camera angle.
 - **Next:** Reimport the corrected visual mesh and check the west garage
   corner while moving the play camera along the exterior.
+
+### 2026-11-29 — Furnished chase-house cutaway
+
+- **Scope:** Visual reference for exterior character and three furnished levels.
+- **Implementation:** Generated the concept with ImageGen and saved it to
+  `docs/concepts/holiday_house_interior_cutaway.png`.
+- **Verification:** Reviewed the visible floor count, room identities, garage
+  and attic access against the layout brief.
+- **Performance:** Not measured.
+- **Limitations:** The cutaway is illustrative. Exact stair and balcony
+  positions come from the playable blockout. Studio and Blender scenes were
+  not modified.
+- **Next:** Lay out the furnished modules over the blockout dimensions and
+  retain tested escape routes.
 
 ## Next Priorities
 

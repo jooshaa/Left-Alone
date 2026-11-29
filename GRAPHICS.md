@@ -26,8 +26,10 @@ The previous Team Create house, slot folder, yard decoration and attic zone
 are under `ServerStorage.LeftAloneHouseBeforeV5`.
 The attic roof is visible from inside in the Team Create version.
 Solo Studio play starts with a character and follows the normal shop-to-house round flow.
-The Blender v6 review candidate updates the ground-floor interior. It uses
-the same house shell and circulation as v5.
+The Blender v7 review candidate implements the six ground-floor room sheets
+of the approved blueprint PDF. The shell and upper floors use the v6
+geometry. The new right-hand lounge arch joins the rear dining-side
+circulation band. Team Create still uses v5.
 
 ## Implementation Notes
 
@@ -126,6 +128,20 @@ the same house shell and circulation as v5.
   mudroom, double-stair foyer, kitchen, dining room and fireplace lounge.
   Blender exports the complete assembled house. The floor cutaway is
   rendered after save and export, and temporarily removes its ceiling.
+- Rebuild the six ground-floor room sheets with Blender in background mode
+  using `-P blender/build_holiday_house_v7.py`. It composes the v6 pass and
+  a ground-floor refinement. Source basis: the seven-sheet
+  `Left-Alone-ground-floor-blueprints.pdf` and the supplied ground-floor
+  close-up of `docs/concepts/holiday_house_interior_cutaway_v2.png`.
+  The principal 108 × 120 stud footprint is 30.24 × 33.60 m. Negative Y
+  faces the street. The room renders are at player height. The separate
+  section view omits the ceiling and upper floors for inspection.
+- Rebuild targeted Studio collision before testing v7. The 7.7-stud right
+  lounge opening is centered at (X 46.6, Y 9) in Blender plan coordinates,
+  next to the existing left opening. The garage route goes around the end
+  of the workbench screen, and both garden door leaves are fixed partially
+  open in the GLB. Roblox collision should use separate floor, wall, stair
+  and furnishing proxies. Decorative meshes should use no collision.
 
 ## Audit Log
 
@@ -497,9 +513,37 @@ the same house shell and circulation as v5.
   When staging v6, align new furnishing proxies with the preview and
   playtest the preserved routes.
 
+### 2026-11-30 — Blueprint room reconstruction Blender v7
+
+- **Scope:** First-floor garage workshop, mudroom, foyer, kitchen, dining
+  room and fireplace lounge. Added a new editable v7 and GLB candidate.
+- **Implementation:** `blender/build_holiday_house_v7.py` adds a supported
+  workshop tool wall, tiled floor, arched coat niche, continuous stair
+  runners, turned ivory balusters, paneled wall trim, loaded kitchen
+  shelves, porcelain dining hutch, angled French leaves, and a freestanding
+  bookcase between the two lounge arches. The sofa faces the coffee table
+  and fireplace. Saved `blender/left_alone_holiday_house_v7.blend` and
+  `exports/left_alone_holiday_house_v7.glb`.
+- **Verification:** Captured six room views, a first-floor section, and four
+  exterior angles for comparison. All 90 doorway rays and 20 extended
+  route rays passed. Checked all five stair flights and 1,128 selected walls,
+  floor and roof faces for coplanar overlap. Matched 5,175 source meshes
+  outside the ground floor to v6 by transform, vertices, face topology and
+  material. The GLB reimport contains 426 meshes, 318,898 triangles, at
+  most 9,284 per mesh, and 10 embedded images. GLB: 15,513,428 bytes.
+  SHA-256 `b206843b1679c975871d74ecc404ae6992de2fc41d0325acdbb3604c8edaf5d3`.
+- **Performance:** Not measured.
+- **Limitations:** The right lounge arch continues into the existing
+  dining-side rear zone in this candidate. Its continuation is hidden in
+  the reference. Furniture proportions and materials use modeled
+  approximations of the illustration. Roblox import and collisions are
+  untested for v7.
+- **Next:** Review the six room renders, confirm the rear passage
+  connection, then set up collision for v7 in a separate Studio place.
+
 ## Next Priorities
 
-1. Review v6 ground-floor rooms and stage the approved art in a Studio
+1. Review v7 ground-floor rooms and stage the approved art in a Studio
    test place, with particular attention to furniture and camera clearances.
 2. Continue with the second-floor interior after the ground-floor review.
 3. Test a five-minute 1v4 round and profile on mobile before publication.

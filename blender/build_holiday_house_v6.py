@@ -385,9 +385,10 @@ def ground_cutaway(c):
     render("ground_cutaway",(3.1,-68,46),(-4.2,-.6,1.27),100)
 
 
-runpy.run_path(str(HERE/"build_holiday_house_v5.py"),init_globals={
-    "OUTPUT_NAME":"left_alone_holiday_house_v6",
-    "FINISH_GROUND_FLOOR":finish,
-    "RENDER_ART":room_views,
-    "RENDER_CUTAWAY":ground_cutaway,
-})
+if __name__ == "__main__":
+    runpy.run_path(str(HERE/"build_holiday_house_v5.py"),init_globals={
+        "OUTPUT_NAME":"left_alone_holiday_house_v6",
+        "FINISH_GROUND_FLOOR":finish,
+        "RENDER_ART":room_views,
+        "RENDER_CUTAWAY":ground_cutaway,
+    })

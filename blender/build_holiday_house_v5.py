@@ -959,6 +959,10 @@ def build(c):
         FINISH_GROUND_FLOOR(c, block=block, shape=shape, orb=orb, band=band, texture=texture,
                             lamp=lamp, cabinet=cabinet, light_shade=light_shade,
                             bookshelf=bookshelf)
+    if "REFINE_GROUND_FLOOR" in globals():
+        REFINE_GROUND_FLOOR(c, block=block, shape=shape, orb=orb, band=band, texture=texture,
+                            lamp=lamp, cabinet=cabinet, light_shade=light_shade, bookshelf=bookshelf,
+                            partition=partition, chair=chair, table=table)
 
 
 def review(c):

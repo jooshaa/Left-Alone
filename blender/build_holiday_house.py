@@ -106,13 +106,21 @@ def mesh(group, name, vertices, faces, mat):
     group.objects.link(obj)
     data.materials.append(mat)
     if mat==brick:
-        uv=data.uv_layers.new(name="Brick UV")
-        for poly in data.polygons:
-            axis=1 if abs(poly.normal.x)>abs(poly.normal.y) else 0
-            for loop_index in poly.loop_indices:
-                point=data.vertices[data.loops[loop_index].vertex_index].co
-                uv.data[loop_index].uv=(point[axis]/3.68,point.z/1.2)
+        map_brick_uv(obj)
     return obj
+
+def map_brick_uv(obj):
+    data = obj.data
+    uv = data.uv_layers.get("Brick UV") or data.uv_layers.new(name="Brick UV")
+    rotation = obj.rotation_euler.to_matrix()
+    for poly in data.polygons:
+        normal = rotation @ poly.normal
+        axis = 1 if abs(normal.x) > abs(normal.y) else 0
+        for loop_index in poly.loop_indices:
+            vertex = data.vertices[data.loops[loop_index].vertex_index]
+            point = rotation @ vertex.co + obj.location
+            uv.data[loop_index].uv = (point[axis] / 3.68, point.z / 1.2)
+
 
 def box(group, name, position, size, mat, angle=0, bevel=0):
     a,b,c = (v*.5 for v in size)
@@ -122,6 +130,8 @@ def box(group, name, position, size, mat, angle=0, bevel=0):
                                  (2,3,7,6),(3,0,4,7),(4,5,6,7)],mat)
     obj.location = position
     obj.rotation_euler.z = angle
+    if mat == brick:
+        map_brick_uv(obj)
     if bevel:
         mod = obj.modifiers.new("Edge radius", 'BEVEL')
         mod.width = min(bevel, min(size)*.28)
@@ -196,7 +206,7 @@ for level in range(2):
         if sign==-1 and not level:
             side_holes = [h for h in side_holes if h[0]!=6]
             side_holes.append((6,1.75,.48,3.1))
-        wall("Side brick",19.6,(sign*8.25,0),angle,base,base+3.8,side_holes)
+        wall("Side brick",19.3,(sign*8.25,0),angle,base,base+3.8,side_holes)
         for p,w,b,t in side_holes:
             if w<1.5:
                 window("Side sash",sign*8.43,p*sign,(b+t)/2,w,t-b,angle)
@@ -218,11 +228,13 @@ def roof(name,x,y,width,depth,z,rise, snow_cover=True):
     mesh(shell,name+" slopes",vertices,[(0,1,5,4),(4,5,2,3)],slate[0])
     slope=math.atan2(rise,b)
     for sign in (-1,1):
-        for row in range(max(4,int(b/.43))):
-            step=b/max(4,int(b/.43))
+        rows = max(4, int(b / .43))
+        for row in range(rows):
+            step = b / rows
             distance=b-(row+.5)*step
+            ridge_clearance = .09 if row == rows - 1 else 0
             tile=box(shell,name+" slate course",(x,y+sign*distance,z+rise*(1-distance/b)+.024),
-                     (width+.05,step/math.cos(slope)*1.06,.055),random.choice(slate))
+                     (width+.05,step/math.cos(slope)-ridge_clearance,.055),random.choice(slate))
             tile.rotation_euler.x=-sign*slope
         if snow_cover:
             # Irregular drifts run across courses. Keep exposed slate between them.
@@ -287,9 +299,9 @@ for step in range(3):
 
 # Attached garage, linked to the west opening in the main shell.
 box(shell,"Garage floor",(-11.65,-5.95,.23),(6.7,7.4,.46),stone)
-wall("Garage front",6.7,(-11.65,-9.5),0,.45,3.79,[])
-wall("Garage back",6.7,(-11.65,-2.37),0,.45,3.79,[(1.0,1.65,.46,2.92)])
-wall("Garage west",7.4,(-14.9,-5.95),-math.pi/2,.45,3.79,[])
+wall("Garage front",6.65,(-11.725,-9.5),0,.45,3.79,[])
+wall("Garage back",6.65,(-11.725,-2.37),0,.45,3.79,[(1.075,1.65,.46,2.92)])
+wall("Garage west",6.83,(-14.9,-5.935),-math.pi/2,.45,3.79,[])
 roof("Garage roof",-11.65,-5.95,6.94,7.63,3.80,1.73)
 box(joinery,"Garage door",(-11.65,-9.68,1.70),(5.1,.15,2.51),cream,bevel=.03)
 for row in range(4):

@@ -12,6 +12,8 @@ first manual test found the 60 × 70 stud interior too cramped for trap placemen
 during a chase. Eight interior wall intersections and six exterior side
 segments in the v2 blockout now use edge-to-edge joins. The local blockout
 has a playable attic and a continuous exterior shell at the original corners.
+The small winter house Blender source and GLB now have corrected garage, main
+wall, and roof seams. The existing Studio import still uses the previous GLB.
 
 ## Implementation Notes
 
@@ -136,6 +138,24 @@ has a playable attic and a continuous exterior shell at the original corners.
   still awaits the final roof and Blender finishing, plus a 1v4 playtest.
 - **Next:** Compare attic and yard escape routes in pursuit before committing
   the final roof, floor materials, and trap locations.
+
+### 2026-11-29 — Brick garage and roof z-fighting
+
+- **Scope:** Original 60 × 70 stud winter house Blender source and GLB.
+- **Implementation:** In `blender/build_holiday_house.py`, shortened the
+  garage west wall to 6.83 m and the main side walls to 19.3 m. Rebuilt garage
+  front and rear spans at 6.65 m, aligned brick UVs in world space, and fit
+  adjacent slate courses edge-to-edge with 0.09 m clearance at ridge courses.
+- **Verification:** Comparison of coplanar face pairs on the selected wall and
+  slate modules found 317 overlaps before and zero after. Reviewed the garage
+  render and reimported the GLB: 154 meshes, 124,310 triangles, two brick maps,
+  and seven clear geometry probes. GLB: 4,410,548 bytes.
+  SHA-256: `0a1916bcf7a152169dc1d76bf8b7fb5118e8ec2fb7dd480b8018f06b7b7c7cbe`.
+- **Performance:** Not measured.
+- **Limitations:** The corrected GLB has yet to be swapped into Studio and
+  checked from the reported play camera angle.
+- **Next:** Reimport the corrected visual mesh and check the west garage
+  corner while moving the play camera along the exterior.
 
 ## Next Priorities
 

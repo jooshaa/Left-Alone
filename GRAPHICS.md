@@ -5,7 +5,8 @@
 The winter house v1 is authored in Blender as a separate replacement candidate.
 The visual target is the approved deep red-brick house concept with warm windows,
 a snowy front garden, garage wing, and a lit side path. The existing Team Create
-house remains the active map.
+house remains the active map. Local Studio `Place1` has a scaled, recolored,
+collision-equipped candidate named `Workspace.LeftAloneHolidayHouse`.
 
 ## Implementation Notes
 
@@ -24,6 +25,12 @@ house remains the active map.
 - Use separate Studio collision proxies for floors, walls, thresholds, and
   stair ramps. Keep decorative geometry noncollidable; the joined visual meshes
   span multiple components and should not own doorway or stair collision.
+
+- Studio transfer: copy `Workspace.LeftAloneHolidayHouse` as a unit. It owns
+  its anchored visuals, invisible `Collision` proxies, and `Windows and Lanterns`
+  point lights. Global Lighting values are separate: ClockTime 18.75,
+  Brightness 2, ExposureCompensation 0.05, Ambient (78, 85, 118),
+  OutdoorAmbient (95, 108, 146).
 
 ## Audit Log
 
@@ -47,6 +54,24 @@ house remains the active map.
   Studio scale, collision and chase balance are unverified.
 - **Next:** Import into a separate test place, calibrate scale, build collision
   proxies, and test 1 defender versus 4 thieves.
+
+### 2026-11-29 — Local Studio house setup
+
+- **Scope:** Local unsaved `Place1`, imported winter house and test spawn.
+- **Implementation:** Scaled the imported model by 3.5714286. Recolored 154
+  anchored visual meshes by source material, disabled their collision, built
+  176 collision proxies from the source geometry, and added 15 warm lights.
+  Set evening Lighting and moved the test spawn to the front path.
+- **Verification:** Captured the evening exterior in Studio. Ray checks
+  cleared five doorways and both stair openings. In Play, spawn worked and
+  PathfindingService returned Success for the front entry, both stairs, and
+  the route from the yard through the garage to the house.
+- **Performance:** Not measured.
+- **Limitations:** Studio requires the initial Save to File dialog for Place1.
+  Manual chase and mobile FPS remain untested. Global Lighting and spawn
+  must be applied separately if the house is moved to another place.
+- **Next:** Save Place1 locally, test actual gameplay and mobile FPS, then
+  transfer the model after map alignment and spawn review.
 
 ## Next Priorities
 

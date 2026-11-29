@@ -1,0 +1,487 @@
+{
+  "metres_per_stud": 0.28,
+  "camera": {
+    "eye": [
+      0,
+      -230,
+      115
+    ],
+    "target": [
+      0,
+      0,
+      8
+    ],
+    "lens": 58,
+    "image": [
+      1710,
+      598
+    ]
+  },
+  "geometry": {
+    "Architecture": {
+      "meshes": 12,
+      "triangles": 13296,
+      "max_triangles": 3156
+    },
+    "01 Workshop": {
+      "meshes": 17,
+      "triangles": 10092,
+      "max_triangles": 2244
+    },
+    "02 Mudroom": {
+      "meshes": 16,
+      "triangles": 8172,
+      "max_triangles": 2172
+    },
+    "03 Entrance hall": {
+      "meshes": 17,
+      "triangles": 20164,
+      "max_triangles": 9240
+    },
+    "04 Kitchen": {
+      "meshes": 20,
+      "triangles": 17066,
+      "max_triangles": 4064
+    },
+    "05 Dining": {
+      "meshes": 18,
+      "triangles": 17190,
+      "max_triangles": 3880
+    },
+    "06 Fireplace lounge": {
+      "meshes": 25,
+      "triangles": 24812,
+      "max_triangles": 3952
+    },
+    "Winter setting": {
+      "meshes": 15,
+      "triangles": 54904,
+      "max_triangles": 9292
+    },
+    "Ceiling and stair head openings": {
+      "meshes": 1,
+      "triangles": 108,
+      "max_triangles": 108
+    },
+    "Door leaves": {
+      "meshes": 5,
+      "triangles": 4296,
+      "max_triangles": 1944
+    },
+    "Upper stair treads beyond cut line": {
+      "meshes": 4,
+      "triangles": 6344,
+      "max_triangles": 4016
+    },
+    "Front paneled entry leaf": {
+      "meshes": 7,
+      "triangles": 3200,
+      "max_triangles": 800
+    }
+  },
+  "furniture_anchors_studs": {
+    "Workbench and tool board": {
+      "from": [
+        -63.4,
+        -15.6,
+        0.5
+      ],
+      "to": [
+        -63.5,
+        29.15,
+        0.5
+      ],
+      "parts": 66
+    },
+    "Workshop side shelving": {
+      "from": [
+        -80.4,
+        -22,
+        0.5
+      ],
+      "to": [
+        -72.55,
+        12.4,
+        0.5
+      ],
+      "parts": 98
+    },
+    "Oak entry bench and coats": {
+      "from": [
+        -43.4,
+        5.75,
+        0.5
+      ],
+      "to": [
+        -40.9,
+        25.25,
+        0.5
+      ],
+      "parts": 47
+    },
+    "Sideboard lamp": {
+      "from": [
+        -31.4,
+        -4.5,
+        0.5
+      ],
+      "to": [
+        -33.4,
+        17.75,
+        0.5
+      ],
+      "parts": 9
+    },
+    "Patterned mudroom runner": {
+      "from": [
+        -40,
+        -22,
+        0.5
+      ],
+      "to": [
+        -39.5,
+        4.7,
+        0.5
+      ],
+      "parts": 1
+    },
+    "Small side cubby": {
+      "from": [
+        -51.68,
+        2.2,
+        0.5
+      ],
+      "to": [
+        -47.75,
+        20.8,
+        0.5
+      ],
+      "parts": 30
+    },
+    "Entrance rug": {
+      "from": [
+        0,
+        -36,
+        0.5
+      ],
+      "to": [
+        0.55,
+        1.9,
+        0.5
+      ],
+      "parts": 1
+    },
+    "Round pedestal and poinsettias": {
+      "from": [
+        0,
+        -36,
+        0.5
+      ],
+      "to": [
+        0.42,
+        6.25,
+        0.5
+      ],
+      "parts": 36
+    },
+    "Paired chests, pictures, lamps": {
+      "from": [
+        0,
+        8.27,
+        0.5
+      ],
+      "to": [
+        0,
+        15.45,
+        0.5
+      ],
+      "parts": 32
+    },
+    "Lighted classical crown chandelier": {
+      "from": [
+        0,
+        -34,
+        10.5
+      ],
+      "to": [
+        0.25,
+        11.9,
+        9.97
+      ],
+      "parts": 32
+    },
+    "Centered sink tap": {
+      "from": [
+        -42,
+        50,
+        0.5
+      ],
+      "to": [
+        -21.6,
+        53.48,
+        0.5
+      ],
+      "parts": 2
+    },
+    "Left stove and sage return": {
+      "from": [
+        -50.0,
+        44,
+        0.5
+      ],
+      "to": [
+        -38.55,
+        48.7,
+        0.5
+      ],
+      "parts": 35
+    },
+    "Right tall pantry": {
+      "from": [
+        -16.35,
+        50.7,
+        0.5
+      ],
+      "to": [
+        -8.15,
+        52.55,
+        0.5
+      ],
+      "parts": 58
+    },
+    "Left pantry crockery": {
+      "from": [
+        -51.2,
+        36.4,
+        0.5
+      ],
+      "to": [
+        -39.65,
+        40.95,
+        0.5
+      ],
+      "parts": 48
+    },
+    "Three stools, island, fruit and pendant": {
+      "from": [
+        -30,
+        33,
+        0.5
+      ],
+      "to": [
+        -20.5,
+        45.0,
+        0.5
+      ],
+      "parts": 23
+    },
+    "Three island seats": {
+      "from": [
+        -30,
+        33,
+        0.5
+      ],
+      "to": [
+        -20.5,
+        45.0,
+        0.5
+      ],
+      "parts": 27
+    },
+    "Kitchen window curtains": {
+      "from": [
+        -42,
+        53.05,
+        0.5
+      ],
+      "to": [
+        -21.6,
+        56.35,
+        2.0
+      ],
+      "parts": 17
+    },
+    "Dining table, rug, six seats and chandelier": {
+      "from": [
+        34.1,
+        34.8,
+        0.5
+      ],
+      "to": [
+        32.9,
+        46.2,
+        0.5
+      ],
+      "parts": 106
+    },
+    "Walnut hutch and nine displayed plates": {
+      "from": [
+        26,
+        52.9,
+        0.5
+      ],
+      "to": [
+        14.4,
+        55.55,
+        0.5
+      ],
+      "parts": 31
+    },
+    "Dining corner ficus": {
+      "from": [
+        50.5,
+        47.2,
+        0.5
+      ],
+      "to": [
+        44.5,
+        53.05,
+        0.5
+      ],
+      "parts": 33
+    },
+    "Dining window curtains": {
+      "from": [
+        42,
+        53,
+        0.5
+      ],
+      "to": [
+        30.5,
+        56.3,
+        0.5
+      ],
+      "parts": 17
+    },
+    "Yard door potted foliage": {
+      "from": [
+        7.29,
+        52.5,
+        0.5
+      ],
+      "to": [
+        8.35,
+        54.1,
+        0.5
+      ],
+      "parts": 23
+    },
+    "Low walnut bookshelf between arches": {
+      "from": [
+        39.95,
+        1.3,
+        0.5
+      ],
+      "to": [
+        44.8,
+        8.42,
+        0.5
+      ],
+      "parts": 123
+    },
+    "Lounge wall bookshelf": {
+      "from": [
+        51.35,
+        -12.8,
+        0.5
+      ],
+      "to": [
+        69.72,
+        19.5,
+        0.5
+      ],
+      "parts": 101
+    },
+    "Knee-height coffee table and decor": {
+      "from": [
+        44.9,
+        -33.55,
+        0.5
+      ],
+      "to": [
+        52.4,
+        3.06,
+        0.5
+      ],
+      "parts": 8
+    },
+    "Woven fireside rug": {
+      "from": [
+        41.05,
+        -32.3,
+        0.5
+      ],
+      "to": [
+        58.5,
+        3.5,
+        0.5
+      ],
+      "parts": 1
+    },
+    "Fireplace surround, stockings and original garland": {
+      "from": [
+        52.29,
+        -31.7,
+        0.5
+      ],
+      "to": [
+        70.15,
+        7.53,
+        0.5
+      ],
+      "parts": 66
+    },
+    "Lounge Christmas tree": {
+      "from": [
+        47,
+        -16,
+        0
+      ],
+      "to": [
+        64.65,
+        18.6,
+        0.5
+      ],
+      "parts": 73
+    },
+    "Wrapped tree gifts": {
+      "from": [
+        45,
+        -21,
+        0.5
+      ],
+      "to": [
+        62.2,
+        19.1,
+        0.5
+      ],
+      "parts": 8
+    },
+    "Fireplace end table and linen lamp": {
+      "from": [
+        48,
+        -38,
+        0.5
+      ],
+      "to": [
+        67.35,
+        -7.15,
+        0.5
+      ],
+      "parts": 9
+    },
+    "Rear terrace table": {
+      "from": [
+        -34,
+        72,
+        0.14
+      ],
+      "to": [
+        -54.5,
+        47.8,
+        5.81
+      ],
+      "parts": 42
+    }
+  }
+}

@@ -15,7 +15,8 @@ has a playable attic, a continuous exterior shell at the original corners,
 eight extra room connections, and ten furniture-cover previews.
 The small winter house Blender source and GLB now have corrected garage, main
 wall, and roof seams. The existing Studio import still uses the previous GLB.
-The latest furnished candidate is `blender/left_alone_holiday_house_v5.blend`.
+The furnished candidate installed in Team Create is
+`blender/left_alone_holiday_house_v5.blend`.
 It follows the approved three-level composition in
 `docs/concepts/holiday_house_interior_cutaway_v2.png` and uses the measured
 stepped footprint under `docs/concepts/holiday_house_blueprint/`. The exterior
@@ -30,6 +31,10 @@ The Blender v7 review candidate implements the six ground-floor room sheets
 of the approved blueprint PDF. The shell and upper floors use the v6
 geometry. The new right-hand lounge arch joins the rear dining-side
 circulation band. Team Create still uses v5.
+V8 is the separate first-floor study measured against the frontal concept
+crop. It has a shallower rebuilt ground plan, a new rear arcade, a garage
+arch visible from the comparison camera, and two-stage stairs to the
+existing 14-stud upper floor datum.
 
 ## Implementation Notes
 
@@ -142,6 +147,16 @@ circulation band. Team Create still uses v5.
   of the workbench screen, and both garden door leaves are fixed partially
   open in the GLB. Roblox collision should use separate floor, wall, stair
   and furnishing proxies. Decorative meshes should use no collision.
+- Rebuild v8 with Blender in background mode and
+  `-P blender/build_holiday_house_v8.py`. It reads v7 as a palette and
+  furniture library and constructs its own room geometry. The reference
+  is the seven-sheet `Left-Alone-ground-floor-blueprints.pdf` and its
+  1710 × 598 source crop. The comparison camera uses a 58 mm lens at
+  (0, −230, 115) looking at (0, 0, 8), all positions in studs. The
+  principal facade is 121 studs wide and 91 studs deep. The garage extends
+  24 more studs left. Scale is 0.28 m per stud, and the street faces
+  negative Y. The visible stair flights end at Z 9.95, continuing to Z 14
+  in the assembled asset. Use separate collision proxies if staged.
 
 ## Audit Log
 
@@ -541,9 +556,38 @@ circulation band. Team Create still uses v5.
 - **Next:** Review the six room renders, confirm the rear passage
   connection, then set up collision for v7 in a separate Studio place.
 
+### 2026-11-30 — Reference-matched first-floor reconstruction Blender v8
+
+- **Scope:** Rebuilt all six first-floor rooms with independent architecture,
+  facade, entry and a small winter setting. Left the v7 candidate available.
+- **Implementation:** `blender/build_holiday_house_v8.py` builds
+  `blender/left_alone_holiday_house_v8.blend` and
+  `exports/left_alone_holiday_house_v8.glb`. Reprojected the source's
+  facade steps, workshop arch and furniture anchors. Made arched partitions
+  and new stair geometry, built a new fireplace seating group, aligned
+  the kitchen sink with the rear window, and moved the foyer table to
+  Y 6.25, about 10 studs in front of the central arcade. Reused finished
+  v7 furniture meshes where their shapes served the new layout.
+- **Verification:** Rendered the reference view and six eye-level room
+  views. Checked 44 clear opening rays and 12 tread and landing samples.
+  Measured the main facade step, garage arch crown and foyer table against
+  the source crop. Source and export were checked for finite vertices and
+  degenerate faces or edges. Reimported 157 meshes, 179,644 triangles,
+  maximum 9,292 per mesh, and eight embedded images. GLB: 8,073,028 bytes.
+  SHA-256 `45c001e0de4abab9498d648828896f88b2d012c05ff31150b40ce9618a441baf`.
+- **Performance:** Not measured.
+- **Limitations:** The far sides of rooms and continuation of the stairs
+  are designed from the visible geometry. Render ornament and lighting vary
+  from the illustration. The cutaway shows the closed door pose and omits
+  the ceiling and short upper stair segments. The Blender scene contains
+  those parts. V8 is a first-floor study. Upper-floor connection and
+  Roblox collision are yet to be staged.
+- **Next:** Review the comparison, then align the second-floor geometry and
+  run a separate Studio traversal test when the layout is approved.
+
 ## Next Priorities
 
-1. Review v7 ground-floor rooms and stage the approved art in a Studio
-   test place, with particular attention to furniture and camera clearances.
+1. Review v8 alongside the source. Check both upper stair connections,
+   furniture clearances and collision in an isolated Studio place when staged.
 2. Continue with the second-floor interior after the ground-floor review.
 3. Test a five-minute 1v4 round and profile on mobile before publication.

@@ -251,8 +251,9 @@ def render_art(c):
     camera.data.lens=48
 
 
-runpy.run_path(str(Path(__file__).with_name("build_holiday_house_v2.py")), init_globals={
-    "OUTPUT_NAME": "left_alone_holiday_house_v3",
-    "BUILD_ART": art_pass,
-    "RENDER_ART": render_art,
-})
+if __name__ == "__main__":
+    runpy.run_path(str(Path(__file__).with_name("build_holiday_house_v2.py")), init_globals={
+        "OUTPUT_NAME": "left_alone_holiday_house_v3",
+        "BUILD_ART": art_pass,
+        "RENDER_ART": render_art,
+    })

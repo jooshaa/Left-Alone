@@ -15,8 +15,8 @@ has a playable attic, a continuous exterior shell at the original corners,
 eight extra room connections, and ten furniture-cover previews.
 The small winter house Blender source and GLB now have corrected garage, main
 wall, and roof seams. The existing Studio import still uses the previous GLB.
-The wider layout now has furnished Blender v2 and v3 releases. V3 adds the
-reference-matching material, facade, interior, and street pass. The approved
+The wider layout has furnished Blender releases through v4. V4 adds projecting
+front bays, curved interior arches, transparent glazing, and revised lighting. The approved
 art reference with extra passages and cover is
 `docs/concepts/holiday_house_interior_cutaway_v2.png`.
 
@@ -79,6 +79,12 @@ art reference with extra passages and cover is
   v2 layout and exports `left_alone_holiday_house_v3.blend` and GLB. V2 can
   still be rebuilt separately. V3 retains 0.28 m per stud and the same wall,
   room, stair, and hideout coordinates. Seven packed textures are included.
+
+- `blender/build_holiday_house_v4.py` builds the facade and interior pass
+  on the measured layout. Each clear opening remains connected to the
+  blockout route. The transparent panes are single surfaces, separate from
+  frames. The GLB uses alpha blending for the new glass. Check visual
+  materials and lighting separately when staging the Roblox import.
 
 ## Audit Log
 
@@ -262,6 +268,29 @@ art reference with extra passages and cover is
   import have yet to be tested.
 - **Next:** Stage this visual set in the local test scene and repeat
   camera, collision, and mobile checks.
+
+### 2026-11-29 — Winter house v4 facade and room finish
+
+- **Scope:** Editable Blender v4 scene, GLB, and render set. Added projecting
+  masonry bays, stone corners, roof caps, arch geometry, windows, lamps,
+  curtains, bedside cabinets, and small room and yard dressing.
+- **Implementation:** `blender/build_holiday_house_v4.py` builds on the
+  v3 material pass. Two wings project 1.27 m from the base front wall. Replaced
+  46 opaque pane boxes with single-sheet glazing and built 14 interior
+  openings with curved casing, spandrels, and separate jambs.
+- **Verification:** Audited 6,762 selected structural faces with zero
+  overlapping same-facing coplanar pairs. Checked 24 width rays in eight
+  shortcuts, four attic arches, six shell openings, and five stair assemblies.
+  Rendered exterior, cutaway, living room, kitchen and arches. Reimport
+  confirmed 347 meshes and 285,556 triangles. Maximum mesh 9,288 triangles.
+  GLB contains seven packed images and an alpha-blended glass material.
+  GLB: 14,110,188 bytes. SHA-256
+  `b33ba45c6632ee0fc37f29c0023644fda458d3505b3dc6596163a80b6abda114`.
+- **Performance:** Not measured.
+- **Limitations:** Furniture and room lighting still have stylized detail.
+  Roblox look, glass sorting, collision, and mobile performance are untested.
+- **Next:** Stage the visuals in a separate Studio test place and compare
+  exterior window views and chase-camera behavior against this render set.
 
 ## Next Priorities
 

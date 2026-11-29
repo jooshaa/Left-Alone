@@ -45,6 +45,9 @@ end
 local function applyAppearance(meshes, originals)
     local applied = {tinted = 0, glazing = 0, missingTexture = 0, unmatched = 0}
     for _, part in meshes do
+        if part.Name:find("House shell Hand-laid slate courses ", 1, true) == 1 then
+            part.DoubleSided = true
+        end
         local material = matchAppearance(part.Name, originals)
             or matchAppearance((part.Parent.Name:gsub("_Node$", "")), originals)
         if not material then

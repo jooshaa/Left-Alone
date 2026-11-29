@@ -24,6 +24,7 @@ garden stair is on the right, as in the cutaway. Unsaved local Studio
 imported model, collision, restored materials, and a spawn in the front yard.
 The previous Team Create house, slot folder, yard decoration and attic zone
 are under `ServerStorage.LeftAloneHouseBeforeV5`.
+The attic roof is visible from inside in the Team Create version.
 
 ## Implementation Notes
 
@@ -423,6 +424,20 @@ are under `ServerStorage.LeftAloneHouseBeforeV5`.
 - **Limitations:** Only the Team Create edit was updated. The Roblox release
   and human multiplayer balance were not tested.
 - **Next:** Play a full 1v4 round on the new map and profile on mobile.
+
+### 2026-11-29 — Attic roof interior rendering
+
+- **Scope:** Five slate roof meshes in `Workspace.Map.McCallisterHouse.House visuals`.
+- **Implementation:** Set `MeshPart.DoubleSided` to true for the
+  `House shell Hand-laid slate courses` meshes. Preserved the setting in
+  `tools/studio/stage_house_v5_playtest.luau` and
+  `tools/studio/install_house_v5.luau`.
+- **Verification:** Before-and-after Studio captures from inside the attic
+  show the sky replaced by the slate roof beneath the ridge.
+- **Performance:** Not measured.
+- **Limitations:** The interior uses the slate underside material. Wood
+  lining and attic finishing remain future art work.
+- **Next:** Review attic finish when work resumes.
 
 ## Next Priorities
 

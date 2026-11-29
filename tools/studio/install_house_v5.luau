@@ -156,6 +156,11 @@ for _, row in spawnTargets do
 end
 
 history:SetWaypoint("Before replacing the Left Alone house with v5")
+for _, mesh in staging["House visuals"]:GetDescendants() do
+    if mesh:IsA("MeshPart") and mesh.Name:find("House shell Hand-laid slate courses ", 1, true) == 1 then
+        mesh.DoubleSided = true
+    end
+end
 archive.Parent = storage
 collision.Parent, lights.Parent, slots.Parent = staging, staging, staging
 staging:PivotTo(CFrame.new(origin) * staging:GetPivot())

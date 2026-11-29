@@ -11,7 +11,8 @@ A second layout, `Workspace.LeftAloneChaseLayoutV2`, is staged beside it. The
 first manual test found the 60 × 70 stud interior too cramped for trap placement
 during a chase. Eight interior wall intersections and six exterior side
 segments in the v2 blockout now use edge-to-edge joins. The local blockout
-has a playable attic and a continuous exterior shell at the original corners.
+has a playable attic, a continuous exterior shell at the original corners,
+eight extra room connections, and ten furniture-cover previews.
 The small winter house Blender source and GLB now have corrected garage, main
 wall, and roof seams. The existing Studio import still uses the previous GLB.
 The wider layout has a furnished cutaway art reference in
@@ -59,6 +60,9 @@ The wider layout has a furnished cutaway art reference in
   Match the actual stair openings and balcony to the Studio blockout.
   Keep main passages 10–12 studs clear of furniture and leave turn space
   beside the placement markers. Dimensions and routes come from the blockout.
+
+- After adding the attic, run `tools/studio/add_house_chase_shortcuts.luau`
+  to add eight 10-stud links and ten two-sided hiding spots to the blockout.
 
 ## Audit Log
 
@@ -180,6 +184,21 @@ The wider layout has a furnished cutaway art reference in
   not modified.
 - **Next:** Lay out the furnished modules over the blockout dimensions and
   retain tested escape routes.
+
+### 2026-11-29 — Room shortcuts and hiding cover
+
+- **Scope:** Local `Place1`, `LeftAloneChaseLayoutV2`.
+- **Implementation:** `tools/studio/add_house_chase_shortcuts.luau` cuts eight
+  10-stud passages through West/East rooms partitions and adds ten physical
+  L-shaped cover pieces across both main levels and the attic.
+- **Verification:** Captured the upstairs shortcut. Play Mode ray probes
+  cleared all eight openings, confirmed direct cover from the front and two
+  clear directions at each nook, and all five stair paths succeeded.
+- **Performance:** Not measured.
+- **Limitations:** Cover is blockout furniture. Human playtest and timed
+  1v4 balance are pending.
+- **Next:** Playtest hiding and room transitions, then match the tested cover
+  and clearances in the furnished model.
 
 ## Next Priorities
 

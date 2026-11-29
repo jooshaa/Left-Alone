@@ -19,8 +19,8 @@ The latest furnished candidate is `blender/left_alone_holiday_house_v5.blend`.
 It follows the approved three-level composition in
 `docs/concepts/holiday_house_interior_cutaway_v2.png` and uses the measured
 stepped footprint under `docs/concepts/holiday_house_blueprint/`. The exterior
-garden stair is on the right, as in the cutaway. The v5 GLB is ready for
-staging in a separate Studio place.
+garden stair is on the right, as in the cutaway. The v5 GLB and verified
+collision proxies are ready to combine in the local Studio test place.
 
 ## Implementation Notes
 
@@ -98,8 +98,16 @@ staging in a separate Studio place.
   stairs are centered at X ±17, the loft stairs at X ±30, and the exterior
   stair lands along the eastern path at X 62.3. The four rear upper rooms
   share a front gallery and six openings through room dividers. Existing
-  Studio blockout collision was authored for a different layout. Rebuild
-  floor, wall, doorway and stair collision to the v5 scene before playtesting.
+  Studio blockout collision was authored for a different layout. Use the
+  v5 playtest helpers for this model's own floors, walls and stairs.
+- In the local test place, import the v5 GLB with Add to Workspace enabled
+  and Upload to Roblox disabled. From the repo root, run Blender in
+  background mode on `blender/left_alone_holiday_house_v5.blend` with
+  `-P tools/studio/export_house_v5_playtest.py`. Pass the decoded
+  `/tmp/left-alone-v5-playtest.json` table to
+  `tools/studio/stage_house_v5_playtest.luau` in the Edit DataModel.
+  The helper identifies the import by mesh names and counts, calibrates
+  scale and orientation, and stages it separately from both earlier layouts.
 
 ## Audit Log
 
@@ -351,9 +359,27 @@ staging in a separate Studio place.
 - **Next:** Stage v5 in a separate Studio place, fit collision to the new
   layout, and test escape routes and trap placement in a 1v4 round.
 
+### 2026-11-29 — V5 Studio walkthrough preparation
+
+- **Scope:** Local test-place staging tools for the v5 winter house.
+- **Implementation:** `tools/studio/export_house_v5_playtest.py` derives
+  314 boxes, five ramps and 63 preview lights from the authored layout.
+  `tools/studio/stage_house_v5_playtest.luau` calibrates the local import
+  from GLB landmarks, anchors its meshes, and prepares collision and a
+  front-yard spawn at the v5 staging area near world X 620.
+- **Verification:** Ran 101 ray probes in Place1 Edit against 329 temporary
+  collision parts. All 81 doorway samples and all 20 ramp samples passed.
+  Removed the temporary instance. The staging script loaded and reported
+  that the v5 mesh was still pending.
+- **Performance:** Not measured.
+- **Limitations:** Combined mesh alignment, imported materials, runtime
+  movement and multiplayer balance still require the actual GLB import.
+- **Next:** Complete the local GLB import, run staging, and walk the routes
+  as a Roblox avatar.
+
 ## Next Priorities
 
-1. Rebuild collision against v5 in a separate Studio place and check stairs,
-   thresholds, garage access, camera, glazing and night lighting.
+1. Stage v5 with its checked collision after the local GLB import and check
+   stairs, thresholds, garage access, camera, glazing and night lighting.
 2. Place the role spawns and trap slots, then test a five-minute 1v4 round
    and profile on mobile before replacing the active map.

@@ -4,8 +4,8 @@
 
 The winter house v1 is authored in Blender as a separate replacement candidate.
 The visual target is the approved deep red-brick house concept with warm windows,
-a snowy front garden, garage wing, and a lit side path. The existing Team Create
-house remains the active map. Local Studio `Place1` has a scaled, recolored,
+a snowy front garden, garage wing, and a lit side path. V5 is active in
+the Left Alone Team Create editor. Local Studio `Place1` has a scaled, recolored,
 collision-equipped candidate named `Workspace.LeftAloneHolidayHouse`.
 A second layout, `Workspace.LeftAloneChaseLayoutV2`, is staged beside it. The
 first manual test found the 60 × 70 stud interior too cramped for trap placement
@@ -22,6 +22,8 @@ stepped footprint under `docs/concepts/holiday_house_blueprint/`. The exterior
 garden stair is on the right, as in the cutaway. Unsaved local Studio
 `Place1` now contains `Workspace.LeftAloneHolidayHouseV5Test` with the
 imported model, collision, restored materials, and a spawn in the front yard.
+The previous Team Create house, slot folder, yard decoration and attic zone
+are under `ServerStorage.LeftAloneHouseBeforeV5`.
 
 ## Implementation Notes
 
@@ -399,6 +401,28 @@ imported model, collision, restored materials, and a spawn in the front yard.
   mobile performance remain untested.
 - **Next:** Walk the rooms and escapes with the player camera, save the test
   place locally, and set up a five-minute 1v4 test.
+
+### 2026-11-29 — V5 replaces the house in Left Alone Team Create
+
+- **Scope:** Left Alone `placeId 110357968543226`, Edit. House, adjacent yard
+  dressing, the house spawn markers, trap slots, and escape goal.
+- **Implementation:** Transferred 354 existing mesh references and their
+  appearance from Place1. `tools/studio/install_house_v5.luau` installed them
+  at (0, 1.65, -22) as `Workspace.Map.McCallisterHouse`, with 329 collision
+  parts and 63 lights. Preserved the lobby, shops and thief van. Migrated
+  72 typed trap slots, the defender spawn and four existing entry IDs.
+  The former basement and chimney choices lead to the side and rear doors.
+  The escape trigger now marks the rear-yard refuge.
+- **Verification:** Captured the house and lobby in Studio. Server Play
+  pathfinding with jumping disabled passed all four entries, all five
+  stairs, the route to the rear refuge, and the lobby-to-porch route.
+  All 64 floor, doorway and stair trap markers had collision beneath them.
+  A solo round entered Prep at the shop, teleported the defender to the v5
+  foyer for Invasion, and reached End when the player walked into the refuge.
+- **Performance:** Not measured.
+- **Limitations:** Only the Team Create edit was updated. The Roblox release
+  and human multiplayer balance were not tested.
+- **Next:** Play a full 1v4 round on the new map and profile on mobile.
 
 ## Next Priorities
 

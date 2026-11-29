@@ -23,8 +23,8 @@ GameConfig.StudioSoloTest = true
 GameConfig.EntryPoints = {
 	{ Id = "FrontDoor", Label = "Парадная дверь" },
 	{ Id = "Garage", Label = "Гараж" },
-	{ Id = "Basement", Label = "Подвал" },
-	{ Id = "Chimney", Label = "Дымоход / Задний" },
+	{ Id = "Basement", Label = "Боковой вход" },
+	{ Id = "Chimney", Label = "Задняя дверь" },
 }
 
 -- 10 ловушек в Магазине Защитника

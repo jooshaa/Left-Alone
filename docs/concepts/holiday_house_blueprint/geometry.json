@@ -1,0 +1,186 @@
+{
+  "units": "Roblox studs",
+  "metres_per_stud": 0.28,
+  "axes": "Blender coordinates before scale: X right from street, Y toward garden, Z up. Ground level Z=0.",
+  "base_playable_layout": "../../../blender/holiday_house_v2_layout.json",
+  "principal_floor_footprint_xy": [
+    [
+      -54,
+      -52
+    ],
+    [
+      -26,
+      -52
+    ],
+    [
+      -26,
+      -60
+    ],
+    [
+      26,
+      -60
+    ],
+    [
+      26,
+      -52
+    ],
+    [
+      54,
+      -52
+    ],
+    [
+      54,
+      54
+    ],
+    [
+      25,
+      54
+    ],
+    [
+      25,
+      60
+    ],
+    [
+      -25,
+      60
+    ],
+    [
+      -25,
+      54
+    ],
+    [
+      -54,
+      54
+    ]
+  ],
+  "ground_floor_z": 0.5,
+  "second_floor_z": 14,
+  "attic_floor_z": 27.5,
+  "attic_playable_box_xy": [
+    -38,
+    -48,
+    38,
+    48
+  ],
+  "garage_wing_xy": [
+    -82,
+    -45,
+    -54,
+    -2
+  ],
+  "garage_ridge_z": 19,
+  "garage_to_mudroom_opening": {
+    "wall_x": -54,
+    "y_range": [
+      -38,
+      -26
+    ]
+  },
+  "portico_xy": [
+    -9,
+    -64,
+    9,
+    -60
+  ],
+  "main_roof": {
+    "xmin": -56,
+    "xmax": 56,
+    "front_eave_y": -62,
+    "back_eave_y": 62,
+    "eave_z": 29,
+    "ridge_y": 1,
+    "ridge_z": 53,
+    "outer_front_eave_y": -54,
+    "outer_rear_eave_y": 56,
+    "front_step_x": 26,
+    "rear_step_x": 25
+  },
+  "center_cross_gable": {
+    "xmin": -17,
+    "xmax": 17,
+    "front_y": -62,
+    "valley_limit_y": -19,
+    "eaves_z": 29,
+    "ridge_z": 44
+  },
+  "windows": {
+    "front_grid_x": [
+      -44,
+      -31,
+      -15,
+      0,
+      15,
+      31,
+      44
+    ],
+    "ground_sill_z": 3.5,
+    "upper_sill_z": 17.5,
+    "standard_width": 5.6,
+    "standard_height": 6.4,
+    "center_ground_bay": "entry instead of window",
+    "center_attic_bay": "one triple sash in the cross gable"
+  },
+  "exterior_regions": {
+    "rear_balcony_xy": [
+      -17,
+      60,
+      17,
+      70
+    ],
+    "garden_stair_xy": [
+      -6,
+      70,
+      6,
+      89
+    ],
+    "patio_xy": [
+      -43,
+      61,
+      -19,
+      78
+    ],
+    "garden_path_clearance_proposed": 12,
+    "rear_side_door_x_ranges": [
+      [
+        -37,
+        -26
+      ],
+      [
+        26,
+        38
+      ]
+    ]
+  },
+  "route_contract": {
+    "target_shortcut_width": 10,
+    "shortcut_wall_x": [
+      -19,
+      19
+    ],
+    "shortcut_center_y": [
+      -45,
+      45
+    ],
+    "main_stair_centers_x": [
+      -36,
+      36
+    ],
+    "main_stair_clear_width": 12,
+    "attic_stair_centers_x": [
+      -47,
+      47
+    ],
+    "attic_stair_clear_width": 10,
+    "retained_hideouts": 10
+  },
+  "front_depth_by_volume": {
+    "garage_y": -45,
+    "outer_wings_y": -52,
+    "center_hall_y": -60,
+    "entry_steps": 2
+  },
+  "rear_depth_by_volume": {
+    "outer_wings_y": 54,
+    "center_y": 60
+  }
+}

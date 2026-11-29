@@ -18,7 +18,8 @@ wall, and roof seams. The existing Studio import still uses the previous GLB.
 The wider layout has furnished Blender releases through v4. V4 adds projecting
 front bays, curved interior arches, transparent glazing, and revised lighting. The approved
 art reference with extra passages and cover is
-`docs/concepts/holiday_house_interior_cutaway_v2.png`.
+`docs/concepts/holiday_house_interior_cutaway_v2.png`. The scope of the next
+silhouette pass is captured in `docs/concepts/holiday_house_blueprint/`.
 
 ## Implementation Notes
 
@@ -85,6 +86,14 @@ art reference with extra passages and cover is
   blockout route. The transparent panes are single surfaces, separate from
   frames. The GLB uses alpha blending for the new glass. Check visual
   materials and lighting separately when staging the Roblox import.
+
+- Use `docs/concepts/holiday_house_blueprint/geometry.json` for the next
+  silhouette pass. Street is negative Y. The garage front is at Y −45, the
+  outer wings at −52, and the projecting hall at −60. On the garden elevation
+  the wings stop at +54 and the center projects to +60. Dimensions are design
+  choices inferred from the cutaway. Preserve the eight existing shortcuts,
+  five stair routes and ten cover locations. The blueprint images show the
+  same envelope from plan, elevation and oblique views.
 
 ## Audit Log
 
@@ -291,6 +300,28 @@ art reference with extra passages and cover is
   Roblox look, glass sorting, collision, and mobile performance are untested.
 - **Next:** Stage the visuals in a separate Studio test place and compare
   exterior window views and chase-camera behavior against this render set.
+
+### 2026-11-29 — Stepped-house modeling reference
+
+- **Scope:** Reference drawings only. Blender and Studio scene geometry
+  were not changed.
+- **Implementation:** Added `floor_plans.png`, `elevations.png`,
+  `massing.png`, and shared `geometry.json` under
+  `docs/concepts/holiday_house_blueprint/`. Corrected the earlier recessed
+  center interpretation using the close-up cutaway. The center projects
+  8 studs from the front wings and 6 from the rear wings. The garage front
+  is a further 7 studs back from the front wings. Two entry treads are shown
+  separately from the horizontal footprint steps.
+- **Verification:** Inspected all drawing sheets and checked the shared
+  108 × 120 stud outline, the stepped wall depths, eight retained room
+  openings, garage-to-mudroom connection, and ten retained cover positions
+  against the source layout.
+- **Performance:** Not measured.
+- **Limitations:** Step depths, rear openings, terrace and roof intersections
+  are working design decisions based on the cutaway and tested layout.
+  Future geometry and avatar clearance remain untested.
+- **Next:** Build the house envelope to the coordinate sheet, compare the
+  front and rear silhouettes, then apply the render materials and dressing.
 
 ## Next Priorities
 

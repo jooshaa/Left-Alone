@@ -10,7 +10,8 @@ collision-equipped candidate named `Workspace.LeftAloneHolidayHouse`.
 A second layout, `Workspace.LeftAloneChaseLayoutV2`, is staged beside it. The
 first manual test found the 60 × 70 stud interior too cramped for trap placement
 during a chase. Eight interior wall intersections and six exterior side
-segments in the v2 blockout now use edge-to-edge joins.
+segments in the v2 blockout now use edge-to-edge joins. The local blockout
+has a playable attic and a continuous exterior shell at the original corners.
 
 ## Implementation Notes
 
@@ -42,6 +43,10 @@ segments in the v2 blockout now use edge-to-edge joins.
   The script adds a test spawn and disables the original root-level spawn.
   Crosswalls and side walls stop at adjoining faces to avoid overlapping
   coplanar surfaces. Layout point lights use brightness 0.78 and range 30.
+
+- After building v2, run `tools/studio/extend_house_chase_attic.luau` in the
+  same Edit DataModel. It adds the attic and finishes the blockout corners and
+  the lower-to-upper exterior seam.
 
 ## Audit Log
 
@@ -115,6 +120,22 @@ segments in the v2 blockout now use edge-to-edge joins.
   interior materials are pending.
 - **Next:** Build the final facade and interior modules around the tested
   footprint, keeping visible joins and collision proxies separate.
+
+### 2026-11-29 — Playable attic and exterior seams
+
+- **Scope:** Local `Place1`, `LeftAloneChaseLayoutV2` only.
+- **Implementation:** `tools/studio/extend_house_chase_attic.luau` adds a
+  76 × 96 stud attic, two 10-stud-wide ramps, storage partitions, guardrails,
+  and six markers (20 total). Extended front/rear corners by 0.5 stud and
+  closed the 0.5-stud horizontal band on nine lower exterior segments.
+- **Verification:** Captured attic and shell in Studio. Twelve corner/band
+  ray probes hit the exterior. Play Mode pathfinding with jumping disabled
+  confirmed routes up both attic ramps and between both landings.
+- **Performance:** Not measured.
+- **Limitations:** First house remains a reference. The updated blockout
+  still awaits the final roof and Blender finishing, plus a 1v4 playtest.
+- **Next:** Compare attic and yard escape routes in pursuit before committing
+  the final roof, floor materials, and trap locations.
 
 ## Next Priorities
 

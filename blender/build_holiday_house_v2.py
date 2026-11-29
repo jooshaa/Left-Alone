@@ -8,7 +8,7 @@ import bmesh
 from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "left_alone_holiday_house_v2"
+NAME = globals().get("OUTPUT_NAME", "left_alone_holiday_house_v2")
 random.seed(23)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -646,6 +646,8 @@ scene.cycles.use_denoising=True
 scene.render.resolution_x=1400
 scene.render.resolution_y=900
 scene.view_settings.view_transform='AgX'
+if "BUILD_ART" in globals():
+    BUILD_ART(globals())
 view((40,-74,22),(-2,-5,6))
 bpy.ops.object.select_all(action='DESELECT')
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/"blender"/f"{NAME}.blend"))
@@ -692,7 +694,9 @@ for group in export_groups:
             obj = mesh(modules,name,vertices,faces,mat)
             for face,flag in zip(obj.data.polygons,smooth):
                 face.use_smooth = flag
-            if mat == brick:
+            if mat == brick or mat.get("house_detail_uv"):
+                if not obj.data.uv_layers.active:
+                    obj.data.uv_layers.new(name="Surface UV")
                 for index,uv in enumerate(texcoords):
                     obj.data.uv_layers.active.data[index].uv=uv
             obj.select_set(True)
@@ -713,7 +717,10 @@ def render(name,position,target,percentage):
     scene.render.filepath=str(ROOT/"exports"/f"{NAME}_{name}.png")
     bpy.ops.render.render(write_still=True)
 
-render("hero",(40,-74,22),(-2,-5,6),100)
+if "RENDER_ART" in globals():
+    RENDER_ART(globals())
+else:
+    render("hero",(40,-74,22),(-2,-5,6),100)
 render("front",(0,-79,17),(-3,-5,6),70)
 render("rear",(26,77,27),(-2,1,6),70)
 render("garage",(-57,-57,24),(-6,0,6),70)
@@ -724,7 +731,7 @@ exterior_upper.hide_render=True
 for obj in joinery.objects:
     obj.hide_render=True
 for obj in decor.objects:
-    if "snow drift" in obj.name:
+    if "snow drift" in obj.name or "Roof crest snow" in obj.name:
         obj.hide_render=True
 for group,offset in [(upper,12.3),(attic,25.2)]:
     for obj in group.objects:

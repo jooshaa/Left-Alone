@@ -15,7 +15,8 @@ has a playable attic, a continuous exterior shell at the original corners,
 eight extra room connections, and ten furniture-cover previews.
 The small winter house Blender source and GLB now have corrected garage, main
 wall, and roof seams. The existing Studio import still uses the previous GLB.
-The wider layout now has its own furnished Blender model and GLB. The approved
+The wider layout now has furnished Blender v2 and v3 releases. V3 adds the
+reference-matching material, facade, interior, and street pass. The approved
 art reference with extra passages and cover is
 `docs/concepts/holiday_house_interior_cutaway_v2.png`.
 
@@ -73,6 +74,11 @@ art reference with extra passages and cover is
   0.28 m per stud. Visual mesh collections correspond to the separate floors,
   facade, joinery, roof, and yard. Retain blockout-derived Roblox collision
   proxies and stage the GLB independently before updating the live game.
+
+- `blender/build_holiday_house_v3.py` builds the detailed art pass using the
+  v2 layout and exports `left_alone_holiday_house_v3.blend` and GLB. V2 can
+  still be rebuilt separately. V3 retains 0.28 m per stud and the same wall,
+  room, stair, and hideout coordinates. Seven packed textures are included.
 
 ## Audit Log
 
@@ -234,6 +240,28 @@ art reference with extra passages and cover is
   of the exported visuals are not verified in Studio.
 - **Next:** Import the v2 visuals into the separate test place, align to the
   blockout, then playtest with the existing collision and trap marker layout.
+
+### 2026-11-29 — Winter house v3 reference art pass
+
+- **Scope:** Standalone Blender v3 house, ground-floor interiors, and winter
+  street set. Roblox scenes were not modified.
+- **Implementation:** `blender/build_holiday_house_v3.py` reuses the
+  measured v2 structure. Added central gable, entrance garland, textured
+  slate, oak, tartan, carpet and checker tile, wainscot, lamp and fireplace
+  accents, neighboring houses, plowed snow banks, and street lamps.
+- **Verification:** Captured exterior, exploded cutaway, living room, and
+  kitchen. Audited 6,876 selected structural faces with zero matching
+  same-facing overlaps. All eight room-link and six exterior centerline
+  probes cleared. Five stairs have 20 treads each. Validated 306 GLB
+  meshes, 228,052 triangles, largest 9,288, and seven packed images.
+  GLB: 11,385,856 bytes. SHA-256
+  `ff8c79ebd7f83cc37a3bc66d66284093df58ed39bf71e02a47caaae6d3c10171`.
+- **Performance:** Not measured.
+- **Limitations:** Stylized geometry and simplified props differ from the
+  illustrative cutaway. Mobile performance and avatar clearances after
+  import have yet to be tested.
+- **Next:** Stage this visual set in the local test scene and repeat
+  camera, collision, and mobile checks.
 
 ## Next Priorities
 

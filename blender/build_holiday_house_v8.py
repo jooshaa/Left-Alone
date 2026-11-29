@@ -217,7 +217,7 @@ def wall(c,name,a,b,top,m,holes=(),thickness=.82,bottom=BASE,lining=None):
     span(cursor,length,bottom,top)
 
 
-def arch(c,name,x,y,w,spring,rise,top,angle=0,m=paint,solid=True):
+def arch(c,name,x,y,w,spring,rise,top,angle=0,m=paint,solid=True,base=BASE):
     count=28
     dz=.45
     ca,sa=math.cos(angle),math.sin(angle)
@@ -245,9 +245,9 @@ def arch(c,name,x,y,w,spring,rise,top,angle=0,m=paint,solid=True):
             faces=[f[::-1] for f in faces]
         mesh(c,name+" molded arch face",pts,faces,cream)
         for s in (-1,1):
-            box(c,name+" casing",p(s*(w/2+.26),side*.51,(BASE+spring)/2),
-                (.52,.24,spring-BASE),cream,.07,angle)
-            box(c,name+" paneled base",p(s*(w/2+.26),side*.57,.89),(.70,.30,.76),cream,.07,angle)
+            box(c,name+" casing",p(s*(w/2+.26),side*.51,(base+spring)/2),
+                (.52,.24,spring-base),cream,.07,angle)
+            box(c,name+" paneled base",p(s*(w/2+.26),side*.57,base+.39),(.70,.30,.76),cream,.07,angle)
             box(c,name+" spring cap",p(s*(w/2+.26),side*.55,spring),(.70,.30,.26),cream,.035,angle)
 
 
@@ -729,20 +729,20 @@ def reset_view():
     scene.render.resolution_y=H
 
 
-def rendered(suffix,width,height,samples):
+def rendered(suffix,width,height,samples,output_name=NAME):
     scene.cycles.samples=samples
     scene.render.resolution_x=width
     scene.render.resolution_y=height
-    scene.render.filepath=str(ROOT/"exports"/f"{NAME}_{suffix}.png")
+    scene.render.filepath=str(ROOT/"exports"/f"{output_name}_{suffix}.png")
     bpy.ops.render.render(write_still=True)
 
 
-def export():
+def export(groups=None, output_name=NAME):
     bpy.context.view_layer.update()
     deps=bpy.context.evaluated_depsgraph_get()
     out=group("Temporary glTF batches")
     report={}
-    for c in (*model_groups,*doors.children):
+    for c in (groups if groups is not None else (*model_groups,*doors.children)):
         batches={}
         for obj in c.objects:
             evaluated=obj.evaluated_get(deps)
@@ -782,7 +782,7 @@ def export():
                 ob.select_set(True)
         if counts:
             report[c.name]={"meshes":len(counts),"triangles":sum(counts),"max_triangles":max(counts)}
-    bpy.ops.export_scene.gltf(filepath=str(ROOT/"exports"/f"{NAME}.glb"),use_selection=True,export_apply=True)
+    bpy.ops.export_scene.gltf(filepath=str(ROOT/"exports"/f"{output_name}.glb"),use_selection=True,export_apply=True)
     bpy.data.batch_remove(ids=list(out.objects))
     bpy.data.collections.remove(out)
     return report
@@ -825,42 +825,48 @@ def verify_routes():
     print("APERTURE_RAYS 44; WALKABLE_STAIR_SAMPLES 12; MAX_STEP_RISE 0.675; MIN_STEP_RUN 1.13",flush=True)
 
 
-floorplan()
-stairs()
-furnishings()
-doorway()
-winter_setting()
-lighting()
-bpy.data.scenes.remove(base_scene)
-scene.render.engine="CYCLES"
-scene.view_settings.view_transform="AgX"
-scene.view_settings.look="AgX - Medium High Contrast"
-scene.cycles.use_denoising=True
-ceiling.hide_render=True
-upper_flights.hide_render=True
-reset_view()
-verify_routes()
-if not QUICK:
-    bpy.ops.object.select_all(action="DESELECT")
-    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/"blender"/f"{NAME}.blend"))
-    audit=export()
-    (ROOT/"exports"/f"{NAME}_report.json").write_text(json.dumps({
-        "metres_per_stud":STUD,"camera":{"eye":CAMERA,"target":TARGET,"lens":LENS,"image":[W,H]},
-        "geometry":audit,"furniture_anchors_studs":placements,
-    },indent=2)+"\n")
-    print("EXPORT",json.dumps(audit),flush=True)
-    rendered("ground_cutaway",W,H,29)
-    ceiling.hide_render=False
-    upper_flights.hide_render=False
-    for n,p,t,l in [
-        ("workshop",(-56,-11,6.85),(-65.5,28,5.2),29),
-        ("mudroom",(-43.0,-15,6.7),(-41.1,22,5.5),27),
-        ("foyer",(0,-29.5,6.7),(0,15,5.2),25),
-        ("kitchen",(-11.5,28,6.65),(-25.2,51,5.0),23.5),
-        ("dining",(9.6,33,6.72),(32,52,5.2),26),
-        ("living",(34.9,-17,6.7),(57,10,5.6),24.5),
-    ]:
-        set_camera(p,t,l)
-        rendered(n,1160,760,18)
-else:
-    rendered("draft",1254,440,12)
+
+def build_base():
+    floorplan()
+    stairs()
+    furnishings()
+    doorway()
+    winter_setting()
+    lighting()
+    bpy.data.scenes.remove(base_scene)
+    scene.render.engine="CYCLES"
+    scene.view_settings.view_transform="AgX"
+    scene.view_settings.look="AgX - Medium High Contrast"
+    scene.cycles.use_denoising=True
+    ceiling.hide_render=True
+    upper_flights.hide_render=True
+    reset_view()
+    verify_routes()
+
+
+if __name__ == "__main__":
+    build_base()
+    if not QUICK:
+        bpy.ops.object.select_all(action="DESELECT")
+        bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/"blender"/f"{NAME}.blend"))
+        audit=export()
+        (ROOT/"exports"/f"{NAME}_report.json").write_text(json.dumps({
+            "metres_per_stud":STUD,"camera":{"eye":CAMERA,"target":TARGET,"lens":LENS,"image":[W,H]},
+            "geometry":audit,"furniture_anchors_studs":placements,
+        },indent=2)+"\n")
+        print("EXPORT",json.dumps(audit),flush=True)
+        rendered("ground_cutaway",W,H,29)
+        ceiling.hide_render=False
+        upper_flights.hide_render=False
+        for n,p,t,l in [
+            ("workshop",(-56,-11,6.85),(-65.5,28,5.2),29),
+            ("mudroom",(-43.0,-15,6.7),(-41.1,22,5.5),27),
+            ("foyer",(0,-29.5,6.7),(0,15,5.2),25),
+            ("kitchen",(-11.5,28,6.65),(-25.2,51,5.0),23.5),
+            ("dining",(9.6,33,6.72),(32,52,5.2),26),
+            ("living",(34.9,-17,6.7),(57,10,5.6),24.5),
+        ]:
+            set_camera(p,t,l)
+            rendered(n,1160,760,18)
+    else:
+        rendered("draft",1254,440,12)

@@ -1,0 +1,149 @@
+{
+  "metres_per_stud": 0.28,
+  "floor_height_studs": 14.0,
+  "camera": {
+    "eye": [
+      7.5,
+      -205,
+      117
+    ],
+    "target": [
+      7.5,
+      32.5,
+      17.2
+    ],
+    "lens": 54,
+    "image_size": [
+      1634,
+      336
+    ]
+  },
+  "stair_landings_x": [
+    -48.0,
+    54.1
+  ],
+  "crossover_y": [
+    20.55,
+    27.74
+  ],
+  "stair_y": [
+    27.74,
+    36.3
+  ],
+  "verification": {
+    "clear_opening_rays": 36,
+    "stair_and_floor_samples": 34
+  },
+  "meshes": {
+    "Architecture": {
+      "meshes": 12,
+      "triangles": 13296,
+      "max_triangles": 3156
+    },
+    "01 Workshop": {
+      "meshes": 17,
+      "triangles": 10092,
+      "max_triangles": 2244
+    },
+    "02 Mudroom": {
+      "meshes": 16,
+      "triangles": 8172,
+      "max_triangles": 2172
+    },
+    "03 Entrance hall": {
+      "meshes": 17,
+      "triangles": 20164,
+      "max_triangles": 9240
+    },
+    "04 Kitchen": {
+      "meshes": 20,
+      "triangles": 17066,
+      "max_triangles": 4064
+    },
+    "05 Dining": {
+      "meshes": 18,
+      "triangles": 17190,
+      "max_triangles": 3880
+    },
+    "06 Fireplace lounge": {
+      "meshes": 25,
+      "triangles": 24812,
+      "max_triangles": 3952
+    },
+    "Winter setting": {
+      "meshes": 15,
+      "triangles": 54904,
+      "max_triangles": 9292
+    },
+    "Ceiling and stair head openings": {
+      "meshes": 1,
+      "triangles": 204,
+      "max_triangles": 204
+    },
+    "Door leaves": {
+      "meshes": 5,
+      "triangles": 4296,
+      "max_triangles": 1944
+    },
+    "Upper stair treads beyond cut line": {
+      "meshes": 5,
+      "triangles": 19200,
+      "max_triangles": 9260
+    },
+    "Front paneled entry leaf": {
+      "meshes": 7,
+      "triangles": 3200,
+      "max_triangles": 800
+    },
+    "II Deck": {
+      "meshes": 3,
+      "triangles": 664,
+      "max_triangles": 408
+    },
+    "II Gallery": {
+      "meshes": 20,
+      "triangles": 53564,
+      "max_triangles": 9292
+    },
+    "II Blue bedroom": {
+      "meshes": 17,
+      "triangles": 10998,
+      "max_triangles": 2184
+    },
+    "II Green bedroom": {
+      "meshes": 20,
+      "triangles": 12660,
+      "max_triangles": 2580
+    },
+    "II Playroom": {
+      "meshes": 20,
+      "triangles": 11114,
+      "max_triangles": 2868
+    },
+    "II Library": {
+      "meshes": 16,
+      "triangles": 27730,
+      "max_triangles": 6412
+    },
+    "II Side landing": {
+      "meshes": 10,
+      "triangles": 9649,
+      "max_triangles": 7596
+    },
+    "II Exterior shell": {
+      "meshes": 6,
+      "triangles": 6156,
+      "max_triangles": 2464
+    },
+    "II Ceiling": {
+      "meshes": 1,
+      "triangles": 36,
+      "max_triangles": 36
+    },
+    "II Door leaves": {
+      "meshes": 4,
+      "triangles": 1088,
+      "max_triangles": 432
+    }
+  }
+}

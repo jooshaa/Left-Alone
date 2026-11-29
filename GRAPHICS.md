@@ -35,6 +35,9 @@ V8 is the separate first-floor study measured against the frontal concept
 crop. It has a shallower rebuilt ground plan, a new rear arcade, a garage
 arch visible from the comparison camera, and two-stage stairs to the
 existing 14-stud upper floor datum.
+V9 assembles the V8 first floor with the furnished second-floor reference.
+It includes paired indoor connections, four rear rooms, the gallery, and
+the right-side balcony stair. The model ends at the second-floor ceiling.
 
 ## Implementation Notes
 
@@ -157,6 +160,19 @@ existing 14-stud upper floor datum.
   24 more studs left. Scale is 0.28 m per stud, and the street faces
   negative Y. The visible stair flights end at Z 9.95, continuing to Z 14
   in the assembled asset. Use separate collision proxies if staged.
+- Rebuild the combined V9 with Blender in background mode and
+  `-P blender/build_holiday_house_v9.py`. The second-floor source is
+  `Left-Alone-second-floor-reference.pdf`, with the split cutaway crop
+  captured 2026-11-30 at 01:57. Second-floor walking level is Z 14 studs.
+  Upper overview camera: 54 mm at (7.5, −205, 117) looking at
+  (7.5, 32.5, 17.2). The photographed gallery deck is about
+  139.3 × 46.85 studs before the balcony, or 39.0 × 13.12 m at 0.28 m/stud.
+  The exterior shell extends the closure to the V8 stepped façade.
+- The V9 lower flights remain at X −21.2 and +21.2. Each meets a crossover
+  at Z 9.95 and Y 20.55–27.74, then turns toward the rooms on a seven-tread
+  flight at X −48 or +54.1. The top lands on the gallery at Y 36.3.
+  Rebuild stair, aperture and balcony collision proxies for Studio using
+  these coordinates. The glazed side door is a separate mesh collection.
 
 ## Audit Log
 
@@ -585,9 +601,38 @@ existing 14-stud upper floor datum.
 - **Next:** Review the comparison, then align the second-floor geometry and
   run a separate Studio traversal test when the layout is approved.
 
+### 2026-11-30 — Furnished second floor and connected stairs in Blender v9
+
+- **Scope:** Blue bedroom, green bedroom, playroom, library, gallery, three
+  arch passages, and the right-side balcony and garden stair. Combined
+  with the existing first floor in a separate candidate.
+- **Implementation:** `blender/build_holiday_house_v9.py` builds
+  `blender/left_alone_holiday_house_v9.blend` and
+  `exports/left_alone_holiday_house_v9.glb`. Added paneled walls, curtains,
+  distinct bed fabrics, toy cubbies, a blue-roof dollhouse, rocking horse,
+  circular rug, red chair and bookcases, and gallery runners and consoles.
+  Cut the V8 ceiling for the upper stair connections. Both ground-floor
+  flights and their visible architecture were retained. The photo cutaway
+  omits the exterior shell, ceiling and ground-floor rooms for review.
+- **Verification:** Rendered the frontal second-floor cutaway, six room
+  views and the assembled model. Passed 36 upper opening rays, 34 stair
+  and landing samples, and two horizontal crossover probes. Matched
+  3,074 protected V8 mesh transforms, vertices, faces and materials.
+  The GLB reimport contained 275 meshes, 326,255 triangles, a maximum
+  of 9,292 triangles per mesh and 14 embedded images. GLB: 15,300,156
+  bytes. SHA-256
+  `bf2436e7b585f2019b7490561f2a3319e5ba2de384a8642d3b8c3db31b784e71`.
+- **Performance:** Not measured.
+- **Limitations:** The hidden stair approach and side passage depths are
+  modeled from the two-floor connection. The exposed rail pattern and
+  some furniture proportions differ from the concept. Studio collision,
+  stair traversal with avatars and mobile performance are pending.
+- **Next:** Compare the photo and second-floor render, then stage the
+  accepted two-floor asset and verify stairs and balcony with an avatar.
+
 ## Next Priorities
 
-1. Review v8 alongside the source. Check both upper stair connections,
-   furniture clearances and collision in an isolated Studio place when staged.
-2. Continue with the second-floor interior after the ground-floor review.
+1. Review v9 alongside the source. Stage the two floors in an isolated
+   Studio place and test stair, balcony and furniture clearances.
+2. Build the attic and roof after review of the two floors.
 3. Test a five-minute 1v4 round and profile on mobile before publication.

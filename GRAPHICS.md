@@ -39,7 +39,9 @@ V9 assembles the V8 first floor with the furnished second-floor reference.
 It includes paired indoor connections, four rear rooms, the gallery, and
 the right-side balcony stair. V10 extends that scene with a furnished attic,
 two interior stair connections, and a complete slate hip roof with front
-and rear dormers. V10 is a Blender candidate for the next Studio test.
+and rear dormers. V11 finishes the assembled model's junctions, eaves,
+garage and rear wing roofs, and supports beneath the upper projections.
+The V11 Blender scene and GLB are ready for an isolated Studio import.
 
 ## Implementation Notes
 
@@ -190,6 +192,18 @@ and rear dormers. V10 is a Blender candidate for the next Studio test.
   a retained slate strip and fill for the stairwells in the disabled
   `III Section detail` collection. The editable scene and GLB use the
   assembled roof. Pendant lights are Blender scene lights.
+- Rebuild V11 from the saved V10 with Blender in background mode and
+  `-P blender/build_holiday_house_v11.py`. The roof drip edge runs along
+  a 142.61 × 88.81 stud plan (39.93 × 24.87 m at 0.28 m/stud). The
+  entrance faces negative Y. V11 extends the brick fascia between Z 13.45
+  and Z 14, fits the attic wall to the roof underside, and adds separate
+  shed roofs over the lower projections. New geometry is grouped under
+  `Facade and wall junctions`, `Main roof eave joinery`,
+  `Garage, rear and side roofs`, and `Joined upper decks`.
+- Use V11's GLB for the isolated Studio test. Rebuild collision proxies
+  for the joined decks, the four rear piers and each exterior route as
+  well as the previously documented stair openings. The GLB carries
+  visual batches and packed textures. Restore local lights during staging.
 
 ## Audit Log
 
@@ -677,10 +691,37 @@ and rear dormers. V10 is a Blender candidate for the next Studio test.
 - **Next:** Review V10 and test an isolated Studio import, both flights,
   room connections and the new roof from inside.
 
+### 2026-11-30 — Close the assembled house junctions in Blender v11
+
+- **Scope:** Finished the wall, floor and roof junctions on the complete
+  three-level V10 house. Added exterior support beneath the rear projections.
+- **Implementation:** `blender/build_holiday_house_v11.py` reads the V10
+  scene and builds `blender/left_alone_holiday_house_v11.blend` and
+  `exports/left_alone_holiday_house_v11.glb`. Added mitered fascia, timber
+  soffits, the slate drip edge, and slate roofs and flashing at the garage,
+  rear projection and east step. Replaced the dark section caps with a brick
+  course, fitted brick and timber walls to the eaves, leveled deck edges,
+  and added four brick piers and exterior rear window trim.
+- **Verification:** Checked 491 samples in Blender across roof edges,
+  wall junctions, roof covers, rear supports and passage, floor contacts,
+  stairs and attic arches. The overlap audit found zero same-facing
+  coplanar overlaps involving new geometry among 14,444 inspected
+  triangles. Matched 8,148 protected V10 mesh transforms, faces,
+  materials and UVs across 33 collections. Reviewed five assembled
+  views. GLB reimport: 369 meshes, 429,199 triangles, at most 9,292 per
+  mesh, and 17 embedded images. GLB: 20,311,000 bytes. SHA-256
+  `428bc6914f12baf53820256e4e441acf0ccfd7881513b469d3c676c15d61f448`.
+- **Performance:** Not measured.
+- **Limitations:** Roblox material appearance, collision and avatar
+  traversal require a Studio test. The side and rear supports are
+  modeled from the assembled geometry.
+- **Next:** Stage the new GLB in an isolated Studio place and confirm
+  scale, route clearance, shadowing and materials at the finished joints.
+
 ## Next Priorities
 
-1. Review the V10 attic against the original cutaway and stage the assembled
-   export in an isolated Studio place when approved.
-2. Build the V10 collision proxies, restore local lighting, and walk both
-   attic flights, the balcony escape and adjacent room routes with avatars.
+1. Stage the assembled V11 GLB in an isolated Studio place. Measure import
+   scale and check materials and shadows along the roof and wall joints.
+2. Build the V11 collision proxies, restore local lighting, and walk both
+   attic flights, the balcony escape, the rear terrace and the room routes.
 3. Test a five-minute 1v4 round and profile on mobile before publication.

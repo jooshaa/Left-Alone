@@ -37,7 +37,9 @@ arch visible from the comparison camera, and two-stage stairs to the
 existing 14-stud upper floor datum.
 V9 assembles the V8 first floor with the furnished second-floor reference.
 It includes paired indoor connections, four rear rooms, the gallery, and
-the right-side balcony stair. The model ends at the second-floor ceiling.
+the right-side balcony stair. V10 extends that scene with a furnished attic,
+two interior stair connections, and a complete slate hip roof with front
+and rear dormers. V10 is a Blender candidate for the next Studio test.
 
 ## Implementation Notes
 
@@ -173,6 +175,21 @@ the right-side balcony stair. The model ends at the second-floor ceiling.
   flight at X −48 or +54.1. The top lands on the gallery at Y 36.3.
   Rebuild stair, aperture and balcony collision proxies for Studio using
   these coordinates. The glazed side door is a separate mesh collection.
+- Rebuild V10 with Blender in background mode and
+  `-P blender/build_holiday_house_v10.py`. It reads the V9 .blend and uses
+  the six-sheet `Left-Alone-third-floor-reference.pdf`. The attic deck
+  is Z 27.78 studs. From the second floor at Z 14, the lower flights
+  start at X ±17.2 and Y 11.44, turn at X ±43.5 and Z 21.28, and reach
+  the deck at Y −6.05. The two rectangular openings span X ±3.95 studs
+  around each stair center and Y −6.05 to 7.945. Step rise reaches
+  0.65 studs and the shortest step run is 1.391 studs.
+- V10 reuses the V8 geometry and export helpers in
+  `blender/holiday_house_geometry.py`. Positive Y faces the rear
+  dormer. Slate and fir share the analytically clipped roof footprint
+  with separate top and underside faces. The illustrated section has
+  a retained slate strip and fill for the stairwells in the disabled
+  `III Section detail` collection. The editable scene and GLB use the
+  assembled roof. Pendant lights are Blender scene lights.
 
 ## Audit Log
 
@@ -630,9 +647,40 @@ the right-side balcony stair. The model ends at the second-floor ceiling.
 - **Next:** Compare the photo and second-floor render, then stage the
   accepted two-floor asset and verify stairs and balcony with an avatar.
 
+### 2026-11-30 — Furnished attic and complete slate roof in Blender v10
+
+- **Scope:** Built the third floor above V9 with two stairs, four arched
+  storage entrances, a shared model workshop, gallery furnishings, and the
+  complete exterior roof. Revised the second-floor ceiling at the stair
+  shafts in the new file.
+- **Implementation:** `blender/build_holiday_house_v10.py` builds
+  `blender/left_alone_holiday_house_v10.blend` and
+  `exports/left_alone_holiday_house_v10.glb`. New scene collections are
+  prefixed `III`. The roof has two dormers, dark slate, timber lining and
+  snow at the eaves. The attic has a divided blue rear window, hobby
+  worktable with scale models, desk, globe, sailboat, racks, boxes and rugs.
+- **Verification:** Reviewed the attic cutaway, exterior, workshop and
+  two storage views. Passed 24 arch rays, 20 tread and landing samples,
+  12 landing approach rays and 9 roof underside rays. Matched 5,977 V9
+  mesh transforms, vertices, faces, materials and UVs across 21 protected
+  collections. V8 still passes its 44 opening rays and 12 stair samples.
+  The GLB reimport contained 358 meshes, 425,035 triangles, up to 9,292
+  triangles per mesh, and 17 embedded images. No zero-length edges or
+  degenerate faces. GLB: 20,069,136 bytes. SHA-256
+  `6c3e232423bee4788446fb025e4adc0fb9df146720730e198f0e83d19853c6a6`.
+- **Performance:** Not measured.
+- **Limitations:** The illustration supplies one view of the attic.
+  The stair routes and hidden roof slopes are reconstructed. Textures and
+  accessory silhouettes are simplified. The section uses a render-only
+  roof strip and stairwell backing. Studio lighting, collisions, avatar
+  movement and mobile performance are pending.
+- **Next:** Review V10 and test an isolated Studio import, both flights,
+  room connections and the new roof from inside.
+
 ## Next Priorities
 
-1. Review v9 alongside the source. Stage the two floors in an isolated
-   Studio place and test stair, balcony and furniture clearances.
-2. Build the attic and roof after review of the two floors.
+1. Review the V10 attic against the original cutaway and stage the assembled
+   export in an isolated Studio place when approved.
+2. Build the V10 collision proxies, restore local lighting, and walk both
+   attic flights, the balcony escape and adjacent room routes with avatars.
 3. Test a five-minute 1v4 round and profile on mobile before publication.

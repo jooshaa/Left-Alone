@@ -41,7 +41,8 @@ the right-side balcony stair. V10 extends that scene with a furnished attic,
 two interior stair connections, and a complete slate hip roof with front
 and rear dormers. V11 finishes the assembled model's junctions, eaves,
 garage and rear wing roofs, and supports beneath the upper projections.
-The V11 Blender scene and GLB are ready for an isolated Studio import.
+V12 fits the interior walls to their ceilings on the assembled house.
+Its Blender scene and GLB are ready for an isolated Studio import.
 
 ## Implementation Notes
 
@@ -200,10 +201,19 @@ The V11 Blender scene and GLB are ready for an isolated Studio import.
   shed roofs over the lower projections. New geometry is grouped under
   `Facade and wall junctions`, `Main roof eave joinery`,
   `Garage, rear and side roofs`, and `Joined upper decks`.
-- Use V11's GLB for the isolated Studio test. Rebuild collision proxies
-  for the joined decks, the four rear piers and each exterior route as
+- When staging the assembled house, rebuild collision proxies for the
+  joined decks, the four rear piers and each exterior route as
   well as the previously documented stair openings. The GLB carries
   visual batches and packed textures. Restore local lights during staging.
+- Rebuild V12 from the saved V11 with Blender in background mode and
+  `-P blender/build_holiday_house_v12.py`. The first-floor ceiling
+  underside is Z 13.22 studs. Its layout follows the lower walls and
+  keeps the six existing stair shaft rectangles. The lower approach
+  ceiling ends at Y 13.73 in both stair slots. Upper walls at the three
+  room arches meet the second-floor ceiling underside at Z 27.10.
+  The coat-niche wall extends along the edge of the left crossover to
+  Z 14.02. Both crossover centerlines remain open at Y 24.
+
 
 ## Audit Log
 
@@ -718,10 +728,37 @@ The V11 Blender scene and GLB are ready for an isolated Studio import.
 - **Next:** Stage the new GLB in an isolated Studio place and confirm
   scale, route clearance, shadowing and materials at the finished joints.
 
+### 2026-11-30 — Fit interior walls and stair ceilings in Blender v12
+
+- **Scope:** Closed unintended ceiling gaps on the first floor and above
+  the three second-floor room arches found during an interior walkthrough.
+- **Implementation:** `blender/build_holiday_house_v12.py` reads V11
+  and saves `blender/left_alone_holiday_house_v12.blend` and
+  `exports/left_alone_holiday_house_v12.glb`. Rebuilt the ground-floor
+  ceiling to the actual footprint. Added 42 wall heads in eight room
+  collections and closed two 0.05-stud joints at the lounge arch jambs.
+  Used separate fits near the garage, coat niche, foyer, dining room,
+  lounge and the three upstairs arches.
+- **Verification:** Compared V11 and V12 from the same inside views.
+  Closed all 14 previously open wall lines in a 15-line sample.
+  Passed 23 ceiling checks, 6 shaft probes, 30 stair headroom probes,
+  72 opening probes, 2 crossover probes and the 491 V11 regressions.
+  Zero same-facing overlaps involving the new surfaces among 13,752
+  selected triangles. Matched 8,270 protected V11 meshes in 37 groups.
+  GLB reimport found 382 meshes, 429,859 triangles, up to 9,292 per mesh,
+  and 17 embedded images. GLB: 20,344,976 bytes. SHA-256
+  `3a48f56ed1c957fdf594f0fff085c92ff8f814cd01b689343504158763909293`.
+- **Performance:** Not measured.
+- **Limitations:** Studio avatar movement, lights and collision proxies
+  still require testing. Intentional stairwell openings remain visible
+  from the stairs and their landings.
+- **Next:** Import V12 into the isolated test place and repeat the
+  interior walkthrough with Roblox collisions.
+
 ## Next Priorities
 
-1. Stage the assembled V11 GLB in an isolated Studio place. Measure import
-   scale and check materials and shadows along the roof and wall joints.
-2. Build the V11 collision proxies, restore local lighting, and walk both
+1. Stage the assembled V12 GLB in an isolated Studio place. Measure import
+   scale and inspect the room ceilings and stair openings from avatar height.
+2. Build the V12 collision proxies, restore local lighting, and walk both
    attic flights, the balcony escape, the rear terrace and the room routes.
 3. Test a five-minute 1v4 round and profile on mobile before publication.

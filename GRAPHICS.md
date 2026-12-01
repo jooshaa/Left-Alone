@@ -43,6 +43,10 @@ and rear dormers. V11 finishes the assembled model's junctions, eaves,
 garage and rear wing roofs, and supports beneath the upper projections.
 V12 fits the interior walls to their ceilings on the assembled house.
 Its Blender scene and GLB are ready for an isolated Studio import.
+V13 adds a bathroom, guest room, linen room and winding front passage
+upstairs. V14 carries that layout forward and adds two pass-through trunk
+rooms and a winding front passage in the attic. V14 is the current
+assembled Blender candidate for review. Team Create uses V5.
 
 ## Implementation Notes
 
@@ -214,6 +218,17 @@ Its Blender scene and GLB are ready for an isolated Studio import.
   The coat-niche wall extends along the edge of the left crossover to
   Z 14.02. Both crossover centerlines remain open at Y 24.
 
+- Rebuild V13 from V12 with `-P blender/build_holiday_house_v13.py`, then
+  rebuild V14 from V13 with `-P blender/build_holiday_house_v14.py`.
+  V13 adds `II Front rooms and winding passage` at Z 14 studs with
+  7-stud door openings and three sightline turns. Railings, rear rooms and
+  the gallery keep their existing plan. The right turn wall sits at X 38.8
+  to clear the attic shaft. V14 adds `III Front trunk rooms and winding
+  passage` at Z 27.78 studs. The pine walls follow the front roof lining
+  and the central cabinet blocks the straight line between stair landings.
+  Facade-facing window casing and review lights are Blender details.
+  Use separate Studio wall, floor, stair, and furnishing collision proxies.
+  The checked GLBs and shape reports are under `exports/`.
 
 ## Audit Log
 
@@ -755,10 +770,62 @@ Its Blender scene and GLB are ready for an isolated Studio import.
 - **Next:** Import V12 into the isolated test place and repeat the
   interior walkthrough with Roblox collisions.
 
+### 2026-12-02 — Furnished winding second-floor passage in Blender V13
+
+- **Scope** — Bathroom, guest room, linen room and front passage inside the
+  assembled house, with a separate editable scene, GLB and five captures.
+- **Implementation** — Added full-height plaster partitions, timber door
+  casings and open guest leaves, interior window trim, floor runners, wall
+  sconces, tile, furnishings and lights in `blender/build_holiday_house_v13.py`.
+  Recessed five overlapping second-floor section rim caps by 0.018 stud.
+  Saved `blender/left_alone_holiday_house_v13.blend` and
+  `exports/left_alone_holiday_house_v13.glb`.
+- **Verification** — All 60 door rays, four sightline blockers, three ceiling
+  contacts and six traversals passed in Blender. Clearance sampled with
+  a 1.45-stud radius. The rear bypass and both attic approaches passed.
+  Compared 8,314 local V12 meshes by coordinates, faces, materials and UVs.
+  Only the five intended rim caps changed. The build used the local V12 that
+  already had a user change to `Tongue and groove main floor.002`.
+  GLB reimport found 418 meshes, 451,793 triangles, up to 9,292 per mesh, and
+  17 packed textures. GLB size 21,425,740 bytes. SHA-256
+  `05be694e03624bc0c626b1cac0da7188ecf62bc894bc4704378741a2cec300ba`.
+- **Performance** — Not measured.
+- **Limitations** — Furnishings, lighting and camera angles approximate the
+  approved concept. Guest leaves are in an open review pose. Physical
+  collisions and trap placement require a Studio playtest.
+- **Next** — Stage the V14 assembled version, then walk the new turns and
+  both room shortcuts with an avatar.
+
+### 2026-12-02 — Winding attic route and trunk rooms in Blender V14
+
+- **Scope** — Two attic trunk rooms and a new route around the center cabinet,
+  assembled with the completed V13 second floor.
+- **Implementation** — `blender/build_holiday_house_v14.py` fits the timber
+  partitions to the existing roof lining and adds four arched openings,
+  crates, lanterns, and a central sightline break. Recessed six attic section
+  rim caps by 0.018 stud to clear the deck surfaces. Saved
+  `blender/left_alone_holiday_house_v14.blend` and
+  `exports/left_alone_holiday_house_v14.glb`.
+- **Verification** — Passed 48 door rays, three sightline blockers, eight
+  roof contacts, both stair landings and six attic traversals. The front
+  route between landings measured 99.28 studs. The workshop bypass measured
+  102.07 studs between its room anchors. V13 clearance checks passed again.
+  Compared 8,720 V13 meshes by coordinates, faces, materials and UVs.
+  Only the six intended rim caps changed. Inspected the assembled exterior,
+  floor cutaways and inside views. GLB reimport found 434 meshes,
+  461,309 triangles, up to 9,292 per mesh, and 17 packed textures. GLB size
+  21,897,416 bytes. SHA-256
+  `cca1deb1dcf2853011df62438ccac1ed667d30036039b1a832a2f0c50fa7eb6e`.
+- **Performance** — Not measured.
+- **Limitations** — Blender validation covers rendered geometry. Studio
+  collision, material appearance and chase balance are unverified.
+- **Next** — Stage V14 in an isolated Roblox Studio place and verify the
+  two front routes and rear bypasses with avatar collisions.
+
 ## Next Priorities
 
-1. Stage the assembled V12 GLB in an isolated Studio place. Measure import
-   scale and inspect the room ceilings and stair openings from avatar height.
-2. Build the V12 collision proxies, restore local lighting, and walk both
-   attic flights, the balcony escape, the rear terrace and the room routes.
+1. Stage the assembled V14 GLB in an isolated Studio place and confirm its
+   scale and materials.
+2. Build collision proxies, restore local lights, and walk both new front
+   routes, the rear bypasses, the stairs and the exterior balcony route.
 3. Test a five-minute 1v4 round and profile on mobile before publication.

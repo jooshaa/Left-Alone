@@ -49,6 +49,9 @@ rooms and a winding front passage in the attic. V14 is the current
 assembled Blender candidate for review. Team Create uses V5.
 V15 Workshop is a separate one-room review candidate based on V14. It
 refines the garage workshop and clears the existing service doorway.
+V16 Mudroom carries forward the approved V15 workshop and adds the room
+finish for the ground-floor coat entry. It is the current assembled
+Blender candidate for room-by-room review.
 
 ## Implementation Notes
 
@@ -237,6 +240,13 @@ refines the garage workshop and clears the existing service doorway.
   Its added mesh details are grouped under `01 Workshop` →
   `V15 Workshop woodworking details`. The service door opening and indoor
   arch remain at their V14 coordinates.
+
+- Rebuild V16 with `-P blender/build_holiday_house_v16_mudroom.py`. It
+  reads the assembled V15 scene and adds the finishes under `02 Mudroom` →
+  `V16 Mudroom fitted joinery and accessories`. Keep the kitchen bypass
+  beside the bench and the thresholds of the garage and hall arches clear.
+  Small accessories and wall trim are visual layers. Use the structural
+  walls and furniture bodies for Studio collision.
 
 ## Audit Log
 
@@ -853,10 +863,32 @@ refines the garage workshop and clears the existing service doorway.
 - **Next** — Review the workshop with the owner before editing the entry
   mudroom.
 
+### 2026-12-02 — Entry mudroom review in Blender V16
+
+- **Scope** — Ground-floor room 1.2, the mudroom and coat niche between
+  the workshop, entrance hall and kitchen.
+- **Implementation** — `blender/build_holiday_house_v16_mudroom.py`
+  adds ivory wainscot, an oak shelf and bench trim, baskets and
+  accessories. It matches the four coat colors to the reference and adds
+  warmer local lighting. The assembled scene is
+  `blender/left_alone_holiday_house_v16_mudroom.blend`.
+- **Verification** — Measured nine clear rays at each of the three arches.
+  All three floor route samples matched V15 at 45.63, 13.0 and 23.9 studs,
+  with a sample radius of 1.45 studs. Mesh geometry, transforms and UVs
+  match V15 for all 8,978 existing meshes. Nine coat meshes have updated
+  materials. Reimported the GLB in Blender and verified 458 meshes with
+  470,969 triangles. The GLB contains 17 embedded images in 22,361,388
+  bytes. SHA-256
+  `1cf96ff0c5afd538677d1117d4731f24059afdabd88b80461469d4c1c85e1973`.
+- **Performance** — Not measured.
+- **Limitations** — Character collisions and light intensity still
+  require a Studio playtest.
+- **Next** — Review the mudroom renders before editing the entrance hall.
+
 ## Next Priorities
 
-1. Review the separate V15 workshop with the owner before editing room 1.2.
-2. Stage the assembled V14 GLB in an isolated Studio place and confirm its
+1. Review the V16 mudroom with the owner before editing room 1.3.
+2. Stage the current assembled GLB in an isolated Studio place and confirm its
    scale and materials.
 3. Build collision proxies, restore local lights, and walk both new front
    routes, the rear bypasses, the stairs and the exterior balcony route.

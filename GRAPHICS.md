@@ -50,8 +50,9 @@ assembled Blender candidate for review. Team Create uses V5.
 V15 Workshop is a separate one-room review candidate based on V14. It
 refines the garage workshop and clears the existing service doorway.
 V16 Mudroom carries forward the approved V15 workshop and adds the room
-finish for the ground-floor coat entry. It is the current assembled
-Blender candidate for room-by-room review.
+finish for the ground-floor coat entry. V17 Foyer carries both rooms
+forward, adds the main entrance hall finish, and clears the two upper
+stair openings. V17 is the current assembled Blender candidate.
 
 ## Implementation Notes
 
@@ -247,6 +248,12 @@ Blender candidate for room-by-room review.
   beside the bench and the thresholds of the garage and hall arches clear.
   Small accessories and wall trim are visual layers. Use the structural
   walls and furniture bodies for Studio collision.
+
+- Rebuild V17 with `-P blender/build_holiday_house_v17_foyer.py`. The
+  script reads the assembled V16 scene, finishes `03 Entrance hall`,
+  and cuts the underside boards around the existing two upper stair
+  shafts. The soffits are in `Facade and wall junctions`. Keep their
+  openings aligned with the `V12 FIRST_STAIR_SHAFTS` coordinates.
 
 ## Audit Log
 
@@ -885,9 +892,32 @@ Blender candidate for room-by-room review.
   require a Studio playtest.
 - **Next** — Review the mudroom renders before editing the entrance hall.
 
+### 2026-12-02 — Main entrance hall review in Blender V17
+
+- **Scope** — Ground-floor room 1.3, with the central arch, two stair
+  entries and upper stair opening clearance.
+- **Implementation** — `blender/build_holiday_house_v17_foyer.py` adds
+  ivory pilasters, crown and wainscot, stair-newel trim and poinsettias.
+  It raises the existing chandelier canopy 0.822 studs to the ceiling
+  and cuts the two existing soffits at the stair openings. The assembled
+  scene is `blender/left_alone_holiday_house_v17_foyer.blend`.
+- **Verification** — Before the soffit cut, six samples on the
+  penultimate upper treads hit trim before the treads. After the cut,
+  all 162 stair and crossover samples reach their surfaces with 5.25
+  studs of sampled headroom. Five floor routes match V16, and the V12
+  assembly and V16 mudroom probes pass. Compared 9,020 unaffected source
+  meshes and inspected three foyer renders. Reimported the GLB in Blender
+  and verified 465 meshes and 477,675 triangles. The file contains
+  17 embedded images in 22,689,176 bytes. SHA-256
+  `874fcf0ddf6095c46513fb4bc1c420118f38fdb922e58b9ae8ccace6cae4046a`.
+- **Performance** — Not measured.
+- **Limitations** — Actual character clearances, lighting and performance
+  still require Roblox Studio testing.
+- **Next** — Review the hall in V17 before starting the kitchen.
+
 ## Next Priorities
 
-1. Review the V16 mudroom with the owner before editing room 1.3.
+1. Review the V17 entrance hall with the owner before editing room 1.4.
 2. Stage the current assembled GLB in an isolated Studio place and confirm its
    scale and materials.
 3. Build collision proxies, restore local lights, and walk both new front

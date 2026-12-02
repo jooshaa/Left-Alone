@@ -47,6 +47,8 @@ V13 adds a bathroom, guest room, linen room and winding front passage
 upstairs. V14 carries that layout forward and adds two pass-through trunk
 rooms and a winding front passage in the attic. V14 is the current
 assembled Blender candidate for review. Team Create uses V5.
+V15 Workshop is a separate one-room review candidate based on V14. It
+refines the garage workshop and clears the existing service doorway.
 
 ## Implementation Notes
 
@@ -229,6 +231,12 @@ assembled Blender candidate for review. Team Create uses V5.
   Facade-facing window casing and review lights are Blender details.
   Use separate Studio wall, floor, stair, and furnishing collision proxies.
   The checked GLBs and shape reports are under `exports/`.
+
+- Rebuild the V15 room review with `-P blender/build_holiday_house_v15_workshop.py`.
+  It reads V14 and stages the garage workshop in a new assembled Blender file.
+  Its added mesh details are grouped under `01 Workshop` →
+  `V15 Workshop woodworking details`. The service door opening and indoor
+  arch remain at their V14 coordinates.
 
 ## Audit Log
 
@@ -822,10 +830,34 @@ assembled Blender candidate for review. Team Create uses V5.
 - **Next** — Stage V14 in an isolated Roblox Studio place and verify the
   two front routes and rear bypasses with avatar collisions.
 
+### 2026-12-02 — Garage workshop review in Blender V15
+
+- **Scope** — First-room art pass on the garage workshop in a separate
+  assembled scene, with entrance, workbench and service-door renders.
+- **Implementation** — `blender/build_holiday_house_v15_workshop.py` shifts
+  the rear bench 1.63 studs toward the wall and the west shelf 5.65 studs
+  toward the garage to clear the existing door. Added a pegboard frame and
+  pattern, stock shelf, bench tools and supplies, warm task lighting and
+  cool light at the service opening. Saved
+  `blender/left_alone_holiday_house_v15_workshop.blend` and its review GLB.
+- **Verification** — Clear service-door span increased from 3.625 to
+  8 studs in the sampled range. Nine rays passed through the indoor arch.
+  All three floor routes passed body probes at radius 1.45 studs.
+  Compared protected V14 geometry and reimported the GLB in Blender.
+  GLB size 22,122,092 bytes with 444 meshes, 465,809 triangles and 17
+  embedded images. SHA-256
+  `11ec51cb7325e8ca90008557eba8921fd39e4e20547d8e76cd7f53aa0d2a6708`.
+- **Performance** — Not measured.
+- **Limitations** — The workshop is awaiting visual approval.
+  Character collisions and light intensity still require a Studio test.
+- **Next** — Review the workshop with the owner before editing the entry
+  mudroom.
+
 ## Next Priorities
 
-1. Stage the assembled V14 GLB in an isolated Studio place and confirm its
+1. Review the separate V15 workshop with the owner before editing room 1.2.
+2. Stage the assembled V14 GLB in an isolated Studio place and confirm its
    scale and materials.
-2. Build collision proxies, restore local lights, and walk both new front
+3. Build collision proxies, restore local lights, and walk both new front
    routes, the rear bypasses, the stairs and the exterior balcony route.
-3. Test a five-minute 1v4 round and profile on mobile before publication.
+4. Test a five-minute 1v4 round and profile on mobile before publication.

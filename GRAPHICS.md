@@ -45,15 +45,15 @@ V12 fits the interior walls to their ceilings on the assembled house.
 Its Blender scene and GLB are ready for an isolated Studio import.
 V13 adds a bathroom, guest room, linen room and winding front passage
 upstairs. V14 carries that layout forward and adds two pass-through trunk
-rooms and a winding front passage in the attic. V14 is the current
-assembled Blender candidate for review. Team Create uses V5.
+rooms and a winding front passage in the attic. Team Create uses V5.
 V15 Workshop is a separate one-room review candidate based on V14. It
 refines the garage workshop and clears the existing service doorway.
 V16 Mudroom carries forward the approved V15 workshop and adds the room
 finish for the ground-floor coat entry. V17 Foyer carries both rooms
 forward, adds the main entrance hall finish, and clears the two upper
-stair openings. V18 adds the kitchen finish and is the current assembled
-Blender candidate.
+stair openings. V18 adds the kitchen finish. V19 adds the dining room
+finish, restores the floor seam to the lounge, and finishes the rear
+French door assembly. V19 is the current assembled Blender candidate.
 
 ## Implementation Notes
 
@@ -261,6 +261,13 @@ Blender candidate.
   retain their positions. Counter accessories, tile and lamp diffusers
   are visual layers, with separate cabinet and island collision planned
   for Studio.
+
+- Rebuild V19 with `-P blender/build_holiday_house_v19_dining.py`. It
+  reads V18 and finishes `05 Dining`. The location of `Tongue and groove
+  main floor.002` must stay at the authored origin to join the rear
+  room floor at Y = 33.8 studs. Keep the rear doors' narrow stiles with
+  their leaves in Studio and use a separate floor collider at the
+  threshold.
 
 ## Audit Log
 
@@ -943,9 +950,33 @@ Blender candidate.
   are still unverified in Roblox Studio.
 - **Next** — Review the kitchen in V18 before starting the dining room.
 
+### 2026-12-02 — Dining room review in Blender V19
+
+- **Scope** — Ground-floor room 1.5, the adjoining rear door threshold
+  and the shared floor joint on the route to the lounge.
+- **Implementation** — `blender/build_holiday_house_v19_dining.py`
+  adds buffet molding, side wall panels, table linen and a winter
+  centerpiece. Adjusts the rug edge and connects the chandelier to
+  the ceiling. Restores `Tongue and groove main floor.002` to its
+  authored origin and adds the rear French door casing and leaf stiles.
+  The assembled scene is `blender/left_alone_holiday_house_v19_dining.blend`.
+- **Verification** — Twenty floor seam samples now hit the floor.
+  The previously interrupted lounge route measures 22.14 studs and
+  the other four dining and six kitchen samples match V18. All nine
+  closed-door seam rays meet trim. Fifteen rays through the opening
+  pass with the leaves hidden. Inspected three renders and compared
+  9,231 unaffected source meshes. The GLB reimported with 496 meshes
+  and 491,663 triangles. It includes 17 embedded images in 23,331,692
+  bytes. SHA-256
+  `fed429fb949550187f75f42cde7f472910c11bd03290b34727e5c25cb3350d70`.
+- **Performance** — Not measured.
+- **Limitations** — Character collision and interactive door behavior
+  still require Studio testing.
+- **Next** — Review the dining room in V19 before finishing the lounge.
+
 ## Next Priorities
 
-1. Review the V18 kitchen with the owner before editing room 1.5.
+1. Review the V19 dining room with the owner before editing room 1.6.
 2. Stage the current assembled GLB in an isolated Studio place and confirm its
    scale and materials.
 3. Build collision proxies, restore local lights, and walk both new front

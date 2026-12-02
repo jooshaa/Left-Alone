@@ -52,7 +52,8 @@ refines the garage workshop and clears the existing service doorway.
 V16 Mudroom carries forward the approved V15 workshop and adds the room
 finish for the ground-floor coat entry. V17 Foyer carries both rooms
 forward, adds the main entrance hall finish, and clears the two upper
-stair openings. V17 is the current assembled Blender candidate.
+stair openings. V18 adds the kitchen finish and is the current assembled
+Blender candidate.
 
 ## Implementation Notes
 
@@ -254,6 +255,12 @@ stair openings. V17 is the current assembled Blender candidate.
   and cuts the underside boards around the existing two upper stair
   shafts. The soffits are in `Facade and wall junctions`. Keep their
   openings aligned with the `V12 FIRST_STAIR_SHAFTS` coordinates.
+
+- Rebuild V18 with `-P blender/build_holiday_house_v18_kitchen.py`.
+  The script reads V17 and finishes `04 Kitchen`. The island and stools
+  retain their positions. Counter accessories, tile and lamp diffusers
+  are visual layers, with separate cabinet and island collision planned
+  for Studio.
 
 ## Audit Log
 
@@ -915,9 +922,30 @@ stair openings. V17 is the current assembled Blender candidate.
   still require Roblox Studio testing.
 - **Next** — Review the hall in V17 before starting the kitchen.
 
+### 2026-12-02 — Kitchen review in Blender V18
+
+- **Scope** — Ground-floor room 1.4, including the L-shaped worktop,
+  sink, stove, pantry shelves and island pendant.
+- **Implementation** — `blender/build_holiday_house_v18_kitchen.py` adds
+  a glazed tile backsplash, finishes the worktop corner, and fits a new
+  brass tap, sink lining, oven, spice shelf and countertop details. The
+  island pendant canopy was raised 0.28 studs. The assembled scene is
+  `blender/left_alone_holiday_house_v18_kitchen.blend`.
+- **Verification** — All six kitchen route samples match V17 using
+  1.45-stud clearance offsets. V17 foyer, stair and mudroom checks also
+  pass. Compared 9,127 unaffected source meshes, inspected three renders,
+  and checked the four lower spice labels for occlusion. The GLB
+  reimported with 481 meshes and 486,703 triangles. It includes 17
+  embedded images in 23,098,732 bytes. SHA-256
+  `e4f0cd75068b466b9bd9317ded422279b81139b533f3ded3435b772fe55e71d4`.
+- **Performance** — Not measured.
+- **Limitations** — Character collision, working door states and lighting
+  are still unverified in Roblox Studio.
+- **Next** — Review the kitchen in V18 before starting the dining room.
+
 ## Next Priorities
 
-1. Review the V17 entrance hall with the owner before editing room 1.4.
+1. Review the V18 kitchen with the owner before editing room 1.5.
 2. Stage the current assembled GLB in an isolated Studio place and confirm its
    scale and materials.
 3. Build collision proxies, restore local lights, and walk both new front

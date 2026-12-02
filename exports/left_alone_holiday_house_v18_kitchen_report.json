@@ -1,0 +1,358 @@
+{
+  "source": "left_alone_holiday_house_v17_foyer.blend",
+  "source_sha256": "e42c08c1dffba0babfcc06647418af6995f31791d6c077edc23899c8959f819d",
+  "collection": "04 Kitchen",
+  "detail_objects": 123,
+  "replaced": [
+    "V8 Kitchen tap neck",
+    "V8 Kitchen tap spout",
+    "Rear stone splash course",
+    "V8 Kitchen return backsplash",
+    "V8 Sage side base cabinets raised oak panel.001",
+    "V8 Sage side base cabinets brass knob.001"
+  ],
+  "pendant_canopy_raise_studs": 0.28,
+  "sampled_route_radius_studs": 1.45,
+  "route_before_studs": {
+    "west_side_of_island": 18.66,
+    "behind_island": 17.0,
+    "east_side_of_island": 14.73,
+    "stool_approach": 17.0,
+    "kitchen_to_hall": 34.97,
+    "rear_door_approach": 15.07
+  },
+  "route_after_studs": {
+    "west_side_of_island": 18.66,
+    "behind_island": 17.0,
+    "east_side_of_island": 14.73,
+    "stool_approach": 17.0,
+    "kitchen_to_hall": 34.97,
+    "rear_door_approach": 15.07
+  },
+  "protected_foyer_checks": {
+    "stairs_and_crossovers": 162,
+    "paths_studs": {
+      "entry_to_west_stair": 33.11,
+      "entry_to_east_stair": 32.7,
+      "entry_to_back_arch": 53.31,
+      "hall_to_lounge_front": 15.0,
+      "hall_to_lounge_rear": 7.0
+    },
+    "assembly": {
+      "ceiling_samples": 23,
+      "stair_shaft_samples": 6,
+      "stair_headroom_samples": 30,
+      "room_opening_samples": 72,
+      "crossover_samples": 2
+    },
+    "mudroom": {
+      "arch_samples": {
+        "garage_arch": 9,
+        "hall_arch": 9,
+        "kitchen_arch": 9
+      },
+      "path_radius_studs": 1.45,
+      "paths_studs": {
+        "garage_to_mudroom": 45.63,
+        "mudroom_to_hall": 13.0,
+        "mudroom_to_kitchen": 23.9
+      }
+    },
+    "blocked": []
+  },
+  "geometry": {
+    "meshes": 481,
+    "triangles": 486703,
+    "max_triangles": 9292,
+    "embedded_images": 17,
+    "bytes": 23098732,
+    "sha256": "e4f0cd75068b466b9bd9317ded422279b81139b533f3ded3435b772fe55e71d4",
+    "collections": {
+      "Architecture": {
+        "meshes": 12,
+        "triangles": 13128,
+        "max_triangles": 3156
+      },
+      "01 Workshop": {
+        "meshes": 17,
+        "triangles": 10092,
+        "max_triangles": 2244
+      },
+      "I 01 Workshop ceiling junctions": {
+        "meshes": 2,
+        "triangles": 70,
+        "max_triangles": 60
+      },
+      "V15 Workshop woodworking details": {
+        "meshes": 10,
+        "triangles": 4500,
+        "max_triangles": 1008
+      },
+      "02 Mudroom": {
+        "meshes": 16,
+        "triangles": 8172,
+        "max_triangles": 2172
+      },
+      "I 02 Mudroom ceiling junctions": {
+        "meshes": 2,
+        "triangles": 60,
+        "max_triangles": 40
+      },
+      "V16 Mudroom fitted joinery and accessories": {
+        "meshes": 14,
+        "triangles": 5160,
+        "max_triangles": 1408
+      },
+      "03 Entrance hall": {
+        "meshes": 15,
+        "triangles": 18702,
+        "max_triangles": 9240
+      },
+      "I 03 Entrance hall ceiling junctions": {
+        "meshes": 2,
+        "triangles": 70,
+        "max_triangles": 60
+      },
+      "V17 Foyer finish and holiday centerpiece": {
+        "meshes": 9,
+        "triangles": 8104,
+        "max_triangles": 2452
+      },
+      "04 Kitchen": {
+        "meshes": 20,
+        "triangles": 16810,
+        "max_triangles": 4020
+      },
+      "V18 Kitchen fitted finishes and counter accessories": {
+        "meshes": 16,
+        "triangles": 9284,
+        "max_triangles": 1492
+      },
+      "05 Dining": {
+        "meshes": 18,
+        "triangles": 17190,
+        "max_triangles": 3880
+      },
+      "I 05 Dining ceiling junctions": {
+        "meshes": 2,
+        "triangles": 46,
+        "max_triangles": 26
+      },
+      "06 Fireplace lounge": {
+        "meshes": 25,
+        "triangles": 24812,
+        "max_triangles": 3952
+      },
+      "I 06 Fireplace lounge ceiling junctions": {
+        "meshes": 2,
+        "triangles": 100,
+        "max_triangles": 60
+      },
+      "Winter setting": {
+        "meshes": 15,
+        "triangles": 54904,
+        "max_triangles": 9292
+      },
+      "Ceiling and stair head openings": {
+        "meshes": 1,
+        "triangles": 428,
+        "max_triangles": 428
+      },
+      "Door leaves": {
+        "meshes": 5,
+        "triangles": 4296,
+        "max_triangles": 1944
+      },
+      "Front paneled entry leaf": {
+        "meshes": 7,
+        "triangles": 3200,
+        "max_triangles": 800
+      },
+      "Upper stair treads beyond cut line": {
+        "meshes": 5,
+        "triangles": 19200,
+        "max_triangles": 9260
+      },
+      "II Deck": {
+        "meshes": 3,
+        "triangles": 664,
+        "max_triangles": 408
+      },
+      "II Gallery": {
+        "meshes": 20,
+        "triangles": 53564,
+        "max_triangles": 9292
+      },
+      "II Blue bedroom": {
+        "meshes": 17,
+        "triangles": 10998,
+        "max_triangles": 2184
+      },
+      "II Blue bedroom ceiling junctions": {
+        "meshes": 1,
+        "triangles": 30,
+        "max_triangles": 30
+      },
+      "II Green bedroom": {
+        "meshes": 20,
+        "triangles": 12660,
+        "max_triangles": 2580
+      },
+      "II Green bedroom ceiling junctions": {
+        "meshes": 1,
+        "triangles": 30,
+        "max_triangles": 30
+      },
+      "II Playroom": {
+        "meshes": 20,
+        "triangles": 11114,
+        "max_triangles": 2868
+      },
+      "II Playroom ceiling junctions": {
+        "meshes": 1,
+        "triangles": 30,
+        "max_triangles": 30
+      },
+      "II Library": {
+        "meshes": 16,
+        "triangles": 27730,
+        "max_triangles": 6412
+      },
+      "II Side landing": {
+        "meshes": 10,
+        "triangles": 9649,
+        "max_triangles": 7596
+      },
+      "II Exterior shell": {
+        "meshes": 6,
+        "triangles": 6156,
+        "max_triangles": 2464
+      },
+      "II Ceiling": {
+        "meshes": 1,
+        "triangles": 180,
+        "max_triangles": 180
+      },
+      "II Door leaves": {
+        "meshes": 4,
+        "triangles": 1088,
+        "max_triangles": 432
+      },
+      "III Attic deck and gallery": {
+        "meshes": 8,
+        "triangles": 21734,
+        "max_triangles": 9284
+      },
+      "III Stairs from the second floor": {
+        "meshes": 6,
+        "triangles": 29544,
+        "max_triangles": 9260
+      },
+      "III Supports and arches": {
+        "meshes": 3,
+        "triangles": 6150,
+        "max_triangles": 5812
+      },
+      "III Left storage": {
+        "meshes": 13,
+        "triangles": 9104,
+        "max_triangles": 1896
+      },
+      "III Model workshop": {
+        "meshes": 21,
+        "triangles": 13076,
+        "max_triangles": 3320
+      },
+      "III Right storage": {
+        "meshes": 13,
+        "triangles": 10332,
+        "max_triangles": 1744
+      },
+      "III Front roof": {
+        "meshes": 2,
+        "triangles": 44,
+        "max_triangles": 22
+      },
+      "III Rear roof": {
+        "meshes": 3,
+        "triangles": 1164,
+        "max_triangles": 1104
+      },
+      "III Front dormer": {
+        "meshes": 4,
+        "triangles": 2386,
+        "max_triangles": 2244
+      },
+      "III Rear dormer": {
+        "meshes": 5,
+        "triangles": 2430,
+        "max_triangles": 2244
+      },
+      "Facade and wall junctions": {
+        "meshes": 5,
+        "triangles": 3384,
+        "max_triangles": 1488
+      },
+      "Main roof eave joinery": {
+        "meshes": 4,
+        "triangles": 2436,
+        "max_triangles": 1856
+      },
+      "Garage, rear and side roofs": {
+        "meshes": 6,
+        "triangles": 1068,
+        "max_triangles": 776
+      },
+      "Joined upper decks": {
+        "meshes": 1,
+        "triangles": 180,
+        "max_triangles": 180
+      },
+      "V13 Bathroom": {
+        "meshes": 6,
+        "triangles": 1940,
+        "max_triangles": 808
+      },
+      "V13 Guest room": {
+        "meshes": 8,
+        "triangles": 3266,
+        "max_triangles": 840
+      },
+      "V13 Linen room": {
+        "meshes": 7,
+        "triangles": 2916,
+        "max_triangles": 1056
+      },
+      "V13 Corridor details": {
+        "meshes": 9,
+        "triangles": 6032,
+        "max_triangles": 2376
+      },
+      "V14 Roof-fitted pine partitions": {
+        "meshes": 2,
+        "triangles": 4192,
+        "max_triangles": 3696
+      },
+      "V14 West trunk room": {
+        "meshes": 5,
+        "triangles": 1752,
+        "max_triangles": 1012
+      },
+      "V14 Attic corridor furniture": {
+        "meshes": 4,
+        "triangles": 1820,
+        "max_triangles": 800
+      },
+      "V14 East linen trunk room": {
+        "meshes": 5,
+        "triangles": 1752,
+        "max_triangles": 1012
+      },
+      "V13 architecture and trim": {
+        "meshes": 6,
+        "triangles": 7780,
+        "max_triangles": 6248
+      }
+    }
+  }
+}

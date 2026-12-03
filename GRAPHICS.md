@@ -53,7 +53,9 @@ finish for the ground-floor coat entry. V17 Foyer carries both rooms
 forward, adds the main entrance hall finish, and clears the two upper
 stair openings. V18 adds the kitchen finish. V19 adds the dining room
 finish, restores the floor seam to the lounge, and finishes the rear
-French door assembly. V19 is the current assembled Blender candidate.
+French door assembly. V20 finishes the fireplace lounge, garden
+threshold, second floor and attic. V20 is the current three-floor
+Blender candidate.
 
 ## Implementation Notes
 
@@ -268,6 +270,13 @@ French door assembly. V19 is the current assembled Blender candidate.
   room floor at Y = 33.8 studs. Keep the rear doors' narrow stiles with
   their leaves in Studio and use a separate floor collider at the
   threshold.
+
+- Rebuild V20 with `-P blender/build_holiday_house_v20_interiors.py`.
+  The script adds the remaining interior details to V19 and preserves
+  the source architecture. To generate the review frames, run the same
+  script with `-- --render` after a successful build. The GLB is the
+  geometry and material transfer. Recreate the local lights in Studio
+  around the existing furniture collider layout.
 
 ## Audit Log
 
@@ -974,10 +983,36 @@ French door assembly. V19 is the current assembled Blender candidate.
   still require Studio testing.
 - **Next** — Review the dining room in V19 before finishing the lounge.
 
+### 2026-12-03 — Complete three-floor interior review in Blender V20
+
+- **Scope** — Room 1.6, the rear garden threshold, second-floor rooms
+  and balcony, and the attic workshop, storage rooms and passage.
+- **Implementation** — `blender/build_holiday_house_v20_interiors.py`
+  adds fireside mantel trim, artwork, layered flames, shelf and table
+  details, two exterior threshold steps and three glazed rear door
+  leaves. Adds upstairs finish details and attic workshop and trunk
+  fittings. The room layout and opening dimensions are retained. Saved
+  `blender/left_alone_holiday_house_v20_interiors.blend`.
+- **Verification** — The V19 sampled circulation results match on all
+  three floors. Verified eight lounge routes, 18 rays through its paired
+  arches, 15 rays through the rear opening with the leaves hidden and
+  12 rear stair samples. Six samples hit the recessed rear door panes
+  from the exterior. The V13 and V14 hallway, shortcut, landing and
+  roof-fit checks pass. Inspected the exterior and room renders across
+  three review sheets. Reimported the GLB in Blender and validated its
+  567 meshes, 508,591 triangles and rear glass alpha. The GLB contains
+  17 embedded images in 24,078,188 bytes. SHA-256
+  `1cea21366e1f350c07ab84ac79c9aea642eb9c687f33c9a04c37c3f0332868fe`.
+- **Performance** — Not measured.
+- **Limitations** — Roblox avatar collisions, interactive door behavior,
+  lighting parity and live round balance require Studio testing.
+- **Next** — Review the completed house, then stage V20 in an isolated
+  Roblox Studio place for scale and traversal checks.
+
 ## Next Priorities
 
-1. Review the V19 dining room with the owner before editing room 1.6.
-2. Stage the current assembled GLB in an isolated Studio place and confirm its
+1. Review the completed V20 house with the owner.
+2. Stage the V20 GLB in an isolated Studio place and confirm its
    scale and materials.
 3. Build collision proxies, restore local lights, and walk both new front
    routes, the rear bypasses, the stairs and the exterior balcony route.

@@ -183,7 +183,7 @@ def props(groups, lights, materials):
     lamp(right,"East corridor lantern",21.46,-5.05,6.8,206,(20.86,-5.05))
 
 
-def verify_attic(scene):
+def verify_attic(scene, original_flights=True):
     cast=geometry_bvh(scene)
     doors=0
     for name,start,end,gaps in WALLS:
@@ -219,13 +219,14 @@ def verify_attic(scene):
     lengths={name:find_route(cast,start,end,limits,Z) for name,start,end,limits in routes}
     # The landing and underlying final tread for each attic flight must survive
     # the new dividing walls and the cabinets beside the stairs.
-    for x in (-43.5,43.5):
-        floor,p=cast((x,-8.35,Z+.45),(x,-8.35,Z-.15))
-        tread,_=cast((x,-5.35,Z+.45),(x,-5.35,Z-1.5))
-        assert p is not None and abs(p.z-Z)<.07,(x,floor,p)
-        assert tread.startswith("Attic last flight"),(x,tread)
+    if original_flights:
+        for x in (-43.5,43.5):
+            floor,p=cast((x,-8.35,Z+.45),(x,-8.35,Z-.15))
+            tread,_=cast((x,-5.35,Z+.45),(x,-5.35,Z-1.5))
+            assert p is not None and abs(p.z-Z)<.07,(x,floor,p)
+            assert tread.startswith("Attic last flight"),(x,tread)
     return {"door_clearance_rays":doors,"sightlines_blocked":3,"roof_fit_samples":roof_count,
-            "stair_landings_preserved":2,"route_lengths_studs":lengths}
+            "stair_landings_preserved":2 if original_flights else 0,"route_lengths_studs":lengths}
 
 
 def render(scene,cameras,output):

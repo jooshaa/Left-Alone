@@ -54,8 +54,8 @@ forward, adds the main entrance hall finish, and clears the two upper
 stair openings. V18 adds the kitchen finish. V19 adds the dining room
 finish, restores the floor seam to the lounge, and finishes the rear
 French door assembly. V20 finishes the fireplace lounge, garden
-threshold, second floor and attic. V20 is the current three-floor
-Blender candidate.
+threshold, second floor and attic. V21 replaces the winding indoor
+stairs with four straight flights and is the current Blender candidate.
 
 ## Implementation Notes
 
@@ -277,6 +277,13 @@ Blender candidate.
   script with `-- --render` after a successful build. The GLB is the
   geometry and material transfer. Recreate the local lights in Studio
   around the existing furniture collider layout.
+
+- Rebuild V21 with `-P blender/build_holiday_house_v21_straight_stairs.py`.
+  The ground-floor flights run through the original left and right hall
+  stair entries to the second floor. The attic flights begin at the
+  original upper gallery approaches and continue straight to their new
+  landings. Use the V21 floor holes and railing bounds when matching
+  the stair and deck collision proxies in Studio.
 
 ## Audit Log
 
@@ -1009,10 +1016,34 @@ Blender candidate.
 - **Next** — Review the completed house, then stage V20 in an isolated
   Roblox Studio place for scale and traversal checks.
 
+### 2026-12-03 — Straight indoor stairs in Blender V21
+
+- **Scope** — Both ground-to-second-floor and both second-floor-to-attic
+  stairs, their ceiling and deck openings, and their landing guards.
+- **Implementation** — `blender/build_holiday_house_v21_straight_stairs.py`
+  removes the lateral crossovers and attic elbows. It installs four
+  straight, 22-step flights, closes the superseded openings, and trims
+  the decks and ceilings at the new shafts. Two attic runners were
+  moved clear of the openings, and two local lights mark the attic
+  landings. Saved `blender/left_alone_holiday_house_v21_straight_stairs.blend`.
+- **Verification** — All 264 tread probes, 72 approach clearance rays
+  and eight rail probes passed. Minimum sampled headroom was 6.836
+  studs. Each attic exit connects to the front passage and workshop.
+  Ground-floor room routes and second-floor and attic shortcuts passed.
+  Compared 7,686 unchanged meshes to V20 and reimported the GLB in
+  Blender. It contains 547 meshes, 426,311 triangles and 17 embedded
+  images in 21,635,076 bytes. SHA-256
+  `a6414e4a870a06a01002126a3cfbdf48f70296168d03846d6f9cd675ac3bc515`.
+- **Performance** — Not measured.
+- **Limitations** — Player collision, two-way rush traffic and how the
+  shorter interior stairs affect chase balance require Studio playtesting.
+- **Next** — Review the four stair views and stage V21 for an isolated
+  Studio traversal test.
+
 ## Next Priorities
 
-1. Review the completed V20 house with the owner.
-2. Stage the V20 GLB in an isolated Studio place and confirm its
+1. Review the V21 stairs with the owner.
+2. Stage the V21 GLB in an isolated Studio place and confirm its
    scale and materials.
 3. Build collision proxies, restore local lights, and walk both new front
    routes, the rear bypasses, the stairs and the exterior balcony route.

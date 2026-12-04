@@ -55,7 +55,8 @@ stair openings. V18 adds the kitchen finish. V19 adds the dining room
 finish, restores the floor seam to the lounge, and finishes the rear
 French door assembly. V20 finishes the fireplace lounge, garden
 threshold, second floor and attic. V21 replaces the winding indoor
-stairs with four straight flights and is the current Blender candidate.
+stairs with four straight flights. V22 is the first-floor reference review candidate.
+It opens on a cutaway and also contains the full assembled house.
 
 ## Implementation Notes
 
@@ -284,6 +285,12 @@ stairs with four straight flights and is the current Blender candidate.
   original upper gallery approaches and continue straight to their new
   landings. Use the V21 floor holes and railing bounds when matching
   the stair and deck collision proxies in Studio.
+
+- Rebuild V22 with `blender -b -P blender/build_holiday_house_v22_reference_floor.py`.
+  It uses the assembled V21 and saves the reference review and the full house
+  in separate Blender scenes. The first-floor cutaway uses a Y = 20.58 stud
+  section through copies of the visible stairs. Ground-floor room assets
+  are shared between the scenes. Use the assembled scene for traversal.
 
 ## Audit Log
 
@@ -1040,9 +1047,30 @@ stairs with four straight flights and is the current Blender candidate.
 - **Next** — Review the four stair views and stage V21 for an isolated
   Studio traversal test.
 
+### 2026-12-04 — First-floor reference revision in Blender V22
+
+- **Scope:** First-floor visual review on the V21 assembly.
+- **Implementation:** `blender/build_holiday_house_v22_reference_floor.py`
+  replaces the opaque front sash material with tinted glazing, adds five
+  sash reveals and curtains, centers the existing fireplace-room bookcase
+  by 1.12 studs, and finishes the stair skirting. The separate first-floor
+  scene matches the reference camera and clips only its visible stair
+  sections. Saved `blender/left_alone_holiday_house_v22_reference_floor.blend`
+  and `exports/left_alone_holiday_house_v22_reference_floor_cutaway.png`.
+- **Verification:** Reviewed the front section in Blender and reopened
+  the file. Six kitchen routes, eight lounge routes, 18 lounge opening
+  probes, 12 garden step probes, 264 stair tread probes and 72 approach
+  rays passed. Minimum sampled headroom was 6.836 studs.
+- **Performance:** Not measured.
+- **Limitations:** Textures, fixtures and landscape approximate the
+  reference illustration. This is a Blender review. Studio has not
+  been updated or playtested.
+- **Next:** Review the first-floor section against the reference and walk
+  the complete assembly in Blender.
+
 ## Next Priorities
 
-1. Review the V21 stairs with the owner.
+1. Review the V22 first-floor reference pass with the owner.
 2. Stage the V21 GLB in an isolated Studio place and confirm its
    scale and materials.
 3. Build collision proxies, restore local lights, and walk both new front

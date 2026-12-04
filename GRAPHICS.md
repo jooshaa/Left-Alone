@@ -56,7 +56,9 @@ finish, restores the floor seam to the lounge, and finishes the rear
 French door assembly. V20 finishes the fireplace lounge, garden
 threshold, second floor and attic. V21 replaces the winding indoor
 stairs with four straight flights. V22 is the first-floor reference review candidate.
-It opens on a cutaway and also contains the full assembled house.
+It opens on a cutaway and also contains the full assembled house. V23 extends
+the garden hall walls to the rear door and adds open side doors into the
+kitchen and dining room in the existing V22 model.
 
 ## Implementation Notes
 
@@ -291,6 +293,12 @@ It opens on a cutaway and also contains the full assembled house.
   in separate Blender scenes. The first-floor cutaway uses a Y = 20.58 stud
   section through copies of the visible stairs. Ground-floor room assets
   are shared between the scenes. Use the assembled scene for traversal.
+
+- Rebuild V23 with `blender -b -P blender/build_holiday_house_v23_garden_hall.py`.
+  The continuous garden hall walls run at X ±8.65 studs to Y 56.50.
+  The 8.45-stud side openings have pivoted door leaves in an open review
+  pose. The existing kitchen tiles end under the west wall and meet the
+  hall at the door threshold.
 
 ## Audit Log
 
@@ -1068,9 +1076,26 @@ It opens on a cutaway and also contains the full assembled house.
 - **Next:** Review the first-floor section against the reference and walk
   the complete assembly in Blender.
 
+### 2026-12-04 — Garden hall walls and doors in Blender V23
+
+- **Scope:** First-floor passage from the central arch to the garden doors.
+- **Implementation:** `blender/build_holiday_house_v23_garden_hall.py` extends
+  both existing return walls to the rear facade. Added an open paneled
+  side door to the kitchen and another to the dining room. Trimmed the
+  existing tile mesh at the west doorway, fit the pantry beside the
+  kitchen counter and moved the potted plant into the dining room.
+  Saved `blender/left_alone_holiday_house_v23_garden_hall.blend`.
+- **Verification:** Checked 24 opening rays, six wall rays, 20 wood floor
+  samples and four routes in Blender, including a kitchen-to-dining
+  connection. Reopened V23 and inspected the interior and cutaway renders.
+- **Performance:** Not measured.
+- **Limitations:** The new door leaves are editable meshes in an open pose.
+  Character collision and door interaction have not been tested in Studio.
+- **Next:** Review the garden hall and kitchen threshold in Blender.
+
 ## Next Priorities
 
-1. Review the V22 first-floor reference pass with the owner.
+1. Review the V23 garden hall and both side doors with the owner.
 2. Stage the V21 GLB in an isolated Studio place and confirm its
    scale and materials.
 3. Build collision proxies, restore local lights, and walk both new front
